@@ -196,10 +196,30 @@ function T.targets(s)
       add(out, "edit", 8, 40, 144, 64, function() s:editName() end)
       button(out, s, "ok", 8, 116, 64, 12, "a", "OK")
     elseif stage == "role" then
-      for n = 1, 2 do
-        add(out, "role:" .. n, 8, 44 + (n - 1) * 16, 144, 16,
+      local rows = s.roleRows and s:roleRows() or { {}, {} }
+      for n = 1, #rows do
+        add(out, "role:" .. n, 8, 44 + (n - 1) * 12, 144, 12,
           function() s.roleCursor = n T.action(s, "a") end)
       end
+    elseif stage == "joinPick" then
+      local rows = s.joinRows and s:joinRows() or {}
+      local visible = 5
+      local first = s.pickScroll or 1
+      local selected = s.pickIndex or 1
+      first = math.max(1, math.min(first, selected))
+      if selected > first + visible - 1 then first = selected - visible + 1 end
+      s.pickScroll = first
+      for n = first, math.min(#rows, first + visible - 1) do
+        add(out, "row:" .. n, 8, 44 + (n - first) * 11, 144, 11,
+          function() s.pickIndex = n T.action(s, "a") end)
+      end
+    elseif stage == "portEntry" then
+      for n = 1, 5 do
+        add(out, "digit:" .. n, 48 + (n - 1) * 12, 48, 12, 20, function() s.portPos = n end)
+      end
+      button(out, s, "up", 8, 72, 64, 16, "up", "UP")
+      button(out, s, "down", 88, 72, 64, 16, "down", "DOWN")
+      button(out, s, "ok", 8, 128, 64, 12, "a", "OK")
     elseif stage == "ipEntry" then
       for n = 1, 12 do
         add(out, "digit:" .. n, 16 + (n - 1) * 9 + math.floor((n - 1) / 3) * 6,
@@ -313,6 +333,9 @@ function T.scroll(s, delta)
     local rows = join and s:joinRows() or menuRows(s)
     local field = join and "pickIndex" or "index"
     s[field] = math.max(1, math.min(#rows, (s[field] or 1) + delta))
+  elseif kind == "lobby" and s.stage == "joinPick" then
+    local rows = s.joinRows and s:joinRows() or {}
+    s.pickIndex = math.max(1, math.min(#rows, (s.pickIndex or 1) + delta))
   elseif kind == "list" then
     s.index = math.max(1, math.min(#s.items, s.index + delta)) s:clampScroll()
   elseif kind == "dex" or kind == "souls" then
@@ -415,7 +438,11 @@ function T.draw(s)
     end
   elseif s.touchKind == "lobby" and not T.keyboard(s) then
     clear(8, 116, 144, 24)
-    if s.stage == "ipEntry" then clear(8, 68, 144, 40) end
+    if s.stage == "ipEntry" then clear(8, 68, 144, 40)
+    elseif s.stage == "portEntry" then
+      clear(8, 72, 144, 32)
+      g.setColor(0, 0, 0, 1) F.draw("TAP A DIGIT", 8, 92)
+    end
   elseif s.touchKind == "team" or s.touchKind == "dex" then clear(8, 128, 144, 12)
   end
   local lh = (F.raw and F.raw.glyphHeight and F.raw.glyphHeight()) or 8

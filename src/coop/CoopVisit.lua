@@ -91,6 +91,24 @@ function CoopVisit.startServer(port)
   return true
 end
 
+local function refreshDiscord()
+  local CD = package.loaded["src.coop.CoopDiscord"]
+  if CD and CD.refresh then pcall(CD.refresh, false) end
+end
+
+function CoopVisit.visitorCount()
+  local srv = CoopVisit.server
+  if not (srv and type(srv.visitors) == "table") then return 0 end
+  local n = 0
+  for _ in pairs(srv.visitors) do n = n + 1 end
+  return n
+end
+
+function CoopVisit.hostName()
+  local c = CoopVisit.client
+  return c and c.hostName or nil
+end
+
 function CoopVisit.stopServer()
   local srv = CoopVisit.server
   if not srv then return end
@@ -99,6 +117,7 @@ function CoopVisit.stopServer()
   pcall(srv.enetHost.destroy, srv.enetHost)
   CoopVisit.server = nil
   CoopVisit.others = {}
+  refreshDiscord()
 end
 
 local function visitorList(except)
@@ -162,6 +181,7 @@ local function serveOnce(game, ow)
       local v = srv.visitors[ev.peer]
       srv.visitors[ev.peer] = nil
       if v and v.named then CoopManager.showStatus(v.name .. " left", 3) end
+      refreshDiscord()
     elseif ev.type == "receive" then
       local v = srv.visitors[ev.peer]
       local m = v and decode(ev.data)
@@ -178,6 +198,7 @@ local function serveOnce(game, ow)
             v.named = true
             CoopManager.showStatus(v.name .. " is visiting!", 3)
             sendTo(ev.peer, { t = "chat", from = "*", text = "Welcome to " .. tostring(CoopManager.getLocalPlayerName(game)) .. "'s world!" }, true)
+            refreshDiscord()
           end
         elseif m.t == "pos" and (tonumber(m.n) or 0) > (v.posN or 0) then
           v.posN = tonumber(m.n)
@@ -273,6 +294,7 @@ function CoopVisit.leave()
   CoopVisit.client = nil
   CoopVisit.others = {}
   CoopManager.chatRoute = nil
+  refreshDiscord()
 end
 
 local function visitOnce(game, ow, dt)
@@ -285,6 +307,7 @@ local function visitOnce(game, ow, dt)
       sendTo(c.peer, { t = "hi", name = CoopManager.getLocalPlayerName(game),
                        sprite = ow and CoopManager.localSpriteId(ow.player), game = myVersion(),
                        proto = CoopManager.PROTOCOL, ver = CoopManager.modVersion() }, true)
+      refreshDiscord()
     elseif ev.type == "disconnect" then
       CoopManager.showStatus(c.linked and "The visit ended" or "Host not found", 3)
       CoopVisit.leave()
@@ -297,11 +320,24 @@ local function visitOnce(game, ow, dt)
           if type(e) == "table" and e.id then others[e.id] = e end
         end
         CoopVisit.others = others
+        local hostEntry = others["h"]
+        if hostEntry and type(hostEntry.name) == "string" and hostEntry.name ~= "" and c.hostName ~= hostEntry.name then
+          c.hostName = hostEntry.name
+          refreshDiscord()
+        end
         if not c.welcomed then
           c.welcomed = true
           CoopManager.showStatus("Visiting!", 3)
+          refreshDiscord()
         end
       elseif m and m.t == "chat" then
+        if m.from == "*" and not c.hostName and type(m.text) == "string" then
+          local who = m.text:match("^Welcome to (.+)'s world!$")
+          if who and who ~= "" then
+            c.hostName = who
+            refreshDiscord()
+          end
+        end
         CoopManager.onChatReceived(m.from == "*" and "HOST" or m.from, m.text, false)
       elseif m and m.t == "full" then
         CoopManager.showStatus("That world is full", 3)
@@ -398,6 +434,14 @@ function CoopVisit.updateAvatars(game, ow, dt)
       end
       if a then
         a.entry = e
+        if e.e then
+          if a.emoteId ~= e.e then
+            a.emoteId = e.e
+            a.emoteSince = now()
+          end
+        else
+          a.emoteId, a.emoteSince = nil, nil
+        end
         local dx, dy = e.px - a.x, e.py - a.y
         local dist = math.sqrt(dx * dx + dy * dy)
         local moved = 0
@@ -440,7 +484,8 @@ CoopManager.worldDrawers.visit = function(ow)
     MicroFont.draw(name, bx + 3, by + 2)
     love.graphics.setColor(1, 1, 1, 1)
     if e.e then
-      pcall(function() require("src.coop.CoopEmotes").draw(game, e.e, sx, sy, 0.5) end)
+      local age = a.emoteSince and math.max(0, now() - a.emoteSince) or 0.5
+      pcall(function() require("src.coop.CoopEmotes").draw(game, e.e, sx, sy, age) end)
     end
   end
 end

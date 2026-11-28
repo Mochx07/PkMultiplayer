@@ -328,22 +328,74 @@ end
 
 -- ------------------------------------------------------------ finding
 
--- one step in FIND_ONE_IN, for a lead this friendly or more
-FollowMon.FIND_ONE_IN = 192
+-- Balanced HGSS-inspired follower finds:
+--   * probability scales with friendship (1/640 at 100..149, 1/512 at
+--     150..199, 1/384 at 200+);
+--   * minimum step cooldown after claiming a find (FIND_COOLDOWN_STEPS) so
+--     back-to-back finds never happen;
+--   * daily cap (FIND_DAILY_MAX per real calendar day) so pacing in town
+--     cannot farm infinite money/items;
+--   * loot tiers unlock sensibly with badges (no Nuggets at 0 badges).
+FollowMon.FIND_ONE_IN = 512
 FollowMon.FIND_HAPPINESS = 100
+FollowMon.FIND_COOLDOWN_STEPS = 250
+FollowMon.FIND_DAILY_MAX = 4
+
+function FollowMon.findOdds(happiness)
+  local h = tonumber(happiness) or 70
+  if h < FollowMon.FIND_HAPPINESS then return nil end
+  if h >= 200 then return math.max(1, math.floor(FollowMon.FIND_ONE_IN * 0.75)) end
+  if h >= 150 then return FollowMon.FIND_ONE_IN end
+  return math.max(1, math.floor(FollowMon.FIND_ONE_IN * 1.25))
+end
+
+local function todayKey()
+  local okCM, CM = pcall(require, "src.coop.CoopManager")
+  local dateFn = (okCM and CM and CM.realDate) or os.date
+  local ok, day = pcall(dateFn, "%Y-%m-%d")
+  return (ok and type(day) == "string") and day or "0000-00-00"
+end
+FollowMon.todayKey = todayKey
+
+function FollowMon.findsToday(save)
+  local rec = type(save) == "table" and save.pkmFollowerDay
+  if type(rec) == "table" and rec.date == todayKey() then
+    return tonumber(rec.count) or 0
+  end
+  return 0
+end
+
+local function noteFindClaimed(save)
+  if type(save) ~= "table" then return end
+  local today = todayKey()
+  local rec = type(save.pkmFollowerDay) == "table" and save.pkmFollowerDay or {}
+  if rec.date ~= today then
+    rec = { date = today, count = 0 }
+  end
+  rec.count = (tonumber(rec.count) or 0) + 1
+  save.pkmFollowerDay = rec
+  save.pkmFollowerCooldown = FollowMon.FIND_COOLDOWN_STEPS
+end
+
 -- { item key, weight, badges needed }
 FollowMon.FINDS = {
-  { "POTION", 20, 0 }, { "POKE_BALL", 14, 0 }, { "BERRY", 14, 0 },
-  { "ANTIDOTE", 7, 0 }, { "PARLYZ_HEAL", 6, 0 }, { "AWAKENING", 6, 0 },
-  { "PSNCUREBERRY", 6, 0 }, { "PRZCUREBERRY", 6, 0 }, { "REPEL", 7, 0 },
-  { "ESCAPE_ROPE", 4, 0 }, { "TINYMUSHROOM", 4, 0 }, { "NUGGET", 1, 0 },
-  { "SUPER_POTION", 14, 3 }, { "GREAT_BALL", 10, 3 }, { "SUPER_REPEL", 5, 3 },
-  { "MINT_BERRY", 5, 3 }, { "ICE_BERRY", 3, 3 }, { "BURNT_BERRY", 3, 3 },
-  { "BITTER_BERRY", 3, 3 }, { "PEARL", 3, 3 }, { "STARDUST", 3, 3 }, { "ETHER", 3, 3 },
-  { "HYPER_POTION", 8, 6 }, { "ULTRA_BALL", 6, 6 }, { "MAX_REPEL", 3, 6 },
-  { "REVIVE", 3, 6 }, { "FULL_HEAL", 4, 6 }, { "MIRACLEBERRY", 2, 6 },
-  { "GOLD_BERRY", 3, 6 }, { "BIG_PEARL", 1, 6 }, { "STAR_PIECE", 1, 6 },
-  { "BIG_MUSHROOM", 1, 6 },
+  -- 0 badges: berries and basic early-game supplies (no high-value treasures)
+  { "BERRY", 22, 0 }, { "POTION", 16, 0 }, { "PSNCUREBERRY", 9, 0 },
+  { "PRZCUREBERRY", 9, 0 }, { "POKE_BALL", 8, 0 }, { "ANTIDOTE", 7, 0 },
+  { "PARLYZ_HEAL", 6, 0 }, { "AWAKENING", 6, 0 }, { "REPEL", 5, 0 },
+  { "TINYMUSHROOM", 2, 0 },
+  -- 3 badges: mid-game upgrades, specialty berries, rare small sellables
+  { "SUPER_POTION", 10, 3 }, { "GREAT_BALL", 7, 3 }, { "MINT_BERRY", 6, 3 },
+  { "SUPER_REPEL", 4, 3 }, { "ESCAPE_ROPE", 4, 3 }, { "ICE_BERRY", 4, 3 },
+  { "BURNT_BERRY", 4, 3 }, { "BITTER_BERRY", 4, 3 }, { "PEARL", 1, 3 },
+  { "STARDUST", 1, 3 },
+  -- 6 badges: late Johto consumables and rare recovery items
+  { "HYPER_POTION", 6, 6 }, { "ULTRA_BALL", 4, 6 }, { "FULL_HEAL", 4, 6 },
+  { "GOLD_BERRY", 4, 6 }, { "MAX_REPEL", 2, 6 }, { "ETHER", 1, 6 },
+  { "REVIVE", 1, 6 }, { "BIG_MUSHROOM", 1, 6 },
+  -- 8+ badges: post-Johto / Kanto rare treasures
+  { "MIRACLEBERRY", 2, 8 }, { "NUGGET", 1, 8 }, { "BIG_PEARL", 1, 8 },
+  { "STAR_PIECE", 1, 8 },
 }
 
 -- item key -> this cartridge's item id (ITEM_018 for POTION in Gold)
@@ -384,9 +436,16 @@ end
 function FollowMon.onStep(game, lead, rand)
   local save = game and game.save
   if not (save and lead) or save.pkmFollowerFind then return end
-  if (tonumber(lead.happiness) or 70) < FollowMon.FIND_HAPPINESS then return end
+  local cd = tonumber(save.pkmFollowerCooldown) or 0
+  if cd > 0 then
+    save.pkmFollowerCooldown = cd - 1
+    return
+  end
+  if FollowMon.findsToday(save) >= FollowMon.FIND_DAILY_MAX then return end
+  local odds = FollowMon.findOdds(lead.happiness)
+  if not odds then return end
   rand = rand or math.random
-  if rand(FollowMon.FIND_ONE_IN) ~= 1 then return end
+  if rand(odds) ~= 1 then return end
   local key = FollowMon.rollFind(game, rand)
   if key then save.pkmFollowerFind = { key = key } end
 end
@@ -408,6 +467,7 @@ local function giveFind(game, name)
   end)
   if ok and added ~= false then
     save.pkmFollowerFind = nil
+    noteFindClaimed(save)
     pcall(function() require("src.core.Sound").play(game.data, "Item") end)
     return Strings("%s found\n%s!"):format(name, itemName)
   end

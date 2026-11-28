@@ -262,13 +262,18 @@ local drawnCache = {}
 -- The drawn bubble for emote `id` as 16x16 ImageData (nil without
 -- love.image).  lib/Emotes.lua lays these out as the field's sheet when no
 -- ROM was imported, so a trainer's "!" wears the same bubble as the co-op's.
-function CoopEmotes.drawnBubbleData(id)
+-- Pass `rawObj = true` when writing the cartridge-style sheet that passes
+-- through OBP0 remapping (color 1 = 2/3 -> white, color 2 = 1/3 -> grey,
+-- color 3 = 0 -> black); otherwise final screen shades are written directly.
+function CoopEmotes.drawnBubbleData(id, rawObj)
   local e = CoopEmotes.get(id)
   local sym = e and SYMBOLS[e.id]
   if not (sym and love and love.image and love.image.newImageData) then return nil end
   local ok, data = pcall(function()
     local data = love.image.newImageData(16, 16)
-    local shade = { ["#"] = 0, ["+"] = 170 / 255, ["o"] = 1 }
+    local shade = rawObj
+      and { ["#"] = 0, ["+"] = 1 / 3, ["o"] = 2 / 3 }
+      or  { ["#"] = 0, ["+"] = 170 / 255, ["o"] = 1 }
     local function put(x, y, ch)
       local v = shade[ch]
       if v then data:setPixel(x, y, v, v, v, 1) end

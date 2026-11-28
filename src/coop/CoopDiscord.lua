@@ -50,6 +50,21 @@ end
 -- ------------------------------------------------------------ presence
 local function presence() return package.loaded["src.core.DiscordPresence"] end
 
+local function visitInfo()
+  local CV = package.loaded["src.coop.CoopVisit"]
+  if type(CV) ~= "table" then return false, nil, 0 end
+  local c = CV.client
+  local visiting = c ~= nil and (c.linked == true or c.welcomed == true)
+  local hostName = visiting and (CV.hostName and CV.hostName() or c.hostName) or nil
+  local count = 0
+  if CV.visitorCount then
+    count = tonumber(CV.visitorCount()) or 0
+  elseif type(CV.server) == "table" and type(CV.server.visitors) == "table" then
+    for _ in pairs(CV.server.visitors) do count = count + 1 end
+  end
+  return visiting, hostName, count
+end
+
 -- the code to advertise right now, its party size, or nil
 function CoopDiscord.wanted()
   local net = CoopManager.net
@@ -66,7 +81,11 @@ function CoopDiscord.refresh(force)
   local DP = presence()
   if not (DP and DP.setJoinCode) then return end
   local code, size = CoopDiscord.wanted()
-  local key = tostring(code) .. "/" .. tostring(size) .. "/" .. tostring(CoopDiscord.afk) .. "/" .. tostring(CoopManager.connected)
+  local visiting, hostName, visitors = visitInfo()
+  local key = table.concat({
+    tostring(code), tostring(size), tostring(CoopDiscord.afk), tostring(CoopManager.connected),
+    tostring(visiting), tostring(hostName), tostring(visitors),
+  }, "/")
   if key == CoopDiscord.shown and not force then return end
   CoopDiscord.shown = key
   pcall(DP.setJoinCode, code, code and "coop" or nil, size or 1, 2)
@@ -75,17 +94,33 @@ end
 -- DiscordPresence's buildActivity (co-op patch): our lines on its activity
 function CoopManager.discordDecorate(activity, state)
   if type(activity) ~= "table" then return end
+  local visiting, hostName, visitors = visitInfo()
   local bits = {}
   if CoopManager.connected then
-    bits[#bits + 1] = "Co-op with " .. tostring(CoopManager.partner.name or "a friend")
+    local line = "Co-op with " .. tostring(CoopManager.partner.name or "a friend")
+    if visitors > 0 then
+      line = line .. string.format(" (+%d %s)", visitors, visitors == 1 and "visitor" or "visitors")
+    end
+    bits[#bits + 1] = line
   elseif CoopManager.net and not CoopManager.net.closed and CoopManager.isHost then
-    bits[#bits + 1] = "Hosting co-op"
+    local line = "Hosting co-op"
+    if visitors > 0 then
+      line = line .. string.format(" (%d %s)", visitors, visitors == 1 and "visitor" or "visitors")
+    end
+    bits[#bits + 1] = line
+  elseif visiting then
+    if type(hostName) == "string" and hostName ~= "" then
+      bits[#bits + 1] = "Visiting " .. hostName
+    else
+      bits[#bits + 1] = "Visiting a world"
+    end
   end
   if CoopDiscord.afk then bits[#bits + 1] = "AFK" end
   if #bits > 0 then
     activity.state = table.concat(bits, " - ")
     activity.assets = activity.assets or {}
-    activity.assets.small_text = CoopDiscord.afk and "AFK" or "PkMultiplayer"
+    activity.assets.small_text = CoopDiscord.afk and "AFK"
+      or (visiting and "PkMultiplayer (Visitor)" or "PkMultiplayer")
   end
 end
 
@@ -96,6 +131,8 @@ function CoopDiscord.onJoinRequested(payload, game)
   local ip, port = CoopNet.parseInviteCode(payload.code)
   if not ip then return false end
   if CoopManager.connected then return false end
+  local CV = package.loaded["src.coop.CoopVisit"]
+  if CV and CV.visiting and CV.visiting() then pcall(CV.leave) end
   CoopLog.info("DISCORD", "join requested: dialling " .. ip .. ":" .. tostring(port))
   CoopManager.showStatus(require("src.coop.CoopI18n").t("Joining from Discord..."), 3)
   return CoopManager.join(ip, port) and true or false

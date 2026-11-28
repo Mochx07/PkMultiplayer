@@ -51,5 +51,68 @@ CoopManager.join = function(ip, port) joined[#joined + 1] = ip .. ":" .. tostrin
 T.check(CD.onJoinRequested({ kind = "c", code = CoopNet.inviteCode("100.101.7.9", 7777) }) and joined[1] == "100.101.7.9:7777",
         "a Discord join click dials the host")
 T.check(not CD.onJoinRequested({ kind = "m", code = "ABCD" }), "an online-match click is the engine's, not ours")
+
+-- visitor mode on Discord Rich Presence
+do
+  local CoopVisit = require("src.coop.CoopVisit")
+  local savedNet, savedHost, savedConn = CoopManager.net, CoopManager.isHost, CoopManager.connected
+  local savedServer, savedClient = CoopVisit.server, CoopVisit.client
+
+  -- 1) Visiting a host's world (before and after host name arrives)
+  CoopManager.net, CoopManager.isHost, CoopManager.connected = nil, false, false
+  CoopVisit.server = nil
+  CoopVisit.client = { linked = true, welcomed = true, hostName = nil }
+  local beforeCount = #shown
+  CD.refresh(false)
+  T.check(#shown > beforeCount, "entering visitor mode triggers a Discord presence refresh")
+  local vAct = { details = "ROUTE 29", state = "Exploring the overworld", assets = {} }
+  CoopManager.discordDecorate(vAct, {})
+  T.check(vAct.state == "Visiting a world" and vAct.assets.small_text == "PkMultiplayer (Visitor)",
+          "visitor before host name: 'Visiting a world' (" .. tostring(vAct.state) .. ")")
+
+  CoopVisit.client.hostName = "MOCHX"
+  beforeCount = #shown
+  CD.refresh(false)
+  T.check(#shown > beforeCount, "learning the host's name triggers another presence refresh")
+  vAct = { details = "ROUTE 29", state = "Exploring the overworld", assets = {} }
+  CoopManager.discordDecorate(vAct, {})
+  T.check(vAct.state == "Visiting MOCHX", "visitor with host name: 'Visiting MOCHX' (" .. tostring(vAct.state) .. ")")
+
+  -- visitor + AFK
+  CD.setAfk(true)
+  vAct = { details = "ROUTE 29", state = "Exploring the overworld", assets = {} }
+  CoopManager.discordDecorate(vAct, {})
+  T.check(vAct.state == "Visiting MOCHX - AFK" and vAct.assets.small_text == "AFK",
+          "visitor AFK combines cleanly (" .. tostring(vAct.state) .. ")")
+  CD.setAfk(false)
+
+  -- 2) Hosting with visitors & Co-op with visitors
+  CoopVisit.client = nil
+  CoopManager.net = { port = 7777, closed = false, send = function() end }
+  CoopManager.isHost = true
+  CoopManager.connected = false
+  CoopVisit.server = { visitors = { a = { name = "ASH" } } }
+  local hAct = { assets = {} }
+  CoopManager.discordDecorate(hAct, {})
+  T.check(hAct.state == "Hosting co-op (1 visitor)", "hosting with 1 visitor (" .. tostring(hAct.state) .. ")")
+
+  CoopManager.connected = true
+  CoopManager.partner.name = "TOBY"
+  CoopVisit.server = { visitors = { a = { name = "ASH" }, b = { name = "MISTY" } } }
+  local cAct = { assets = {} }
+  CoopManager.discordDecorate(cAct, {})
+  T.check(cAct.state == "Co-op with TOBY (+2 visitors)", "co-op with 2 visitors (" .. tostring(cAct.state) .. ")")
+
+  -- leaving visitor mode clears visitor status
+  CoopVisit.server, CoopVisit.client = nil, nil
+  CoopManager.net, CoopManager.isHost, CoopManager.connected = nil, false, false
+  local idleAct = { state = "Exploring the overworld", assets = {} }
+  CoopManager.discordDecorate(idleAct, {})
+  T.check(idleAct.state == "Exploring the overworld", "after leaving visitor mode, presence returns to vanilla")
+
+  CoopVisit.server, CoopVisit.client = savedServer, savedClient
+  CoopManager.net, CoopManager.isHost, CoopManager.connected = savedNet, savedHost, savedConn
+end
+
 CoopManager.join = realJoin
 T.finish("Discord and AFK")

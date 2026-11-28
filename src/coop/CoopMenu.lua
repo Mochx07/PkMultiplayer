@@ -143,14 +143,17 @@ local function setKeyboard(on)
   end)
 end
 
-function CoopMenu.new(game)
+function CoopMenu.new(game, opts)
   local self = setmetatable({}, CoopMenu)
+  opts = type(opts) == "table" and opts or {}
   self.game = game
   self.stage = "main"
   self.index = 1
   self.addr = ipDigits((CoopNet.bestIP()))
   self.addrPos = 12
   self.port = CoopNet.DEFAULT_PORT
+  self.singleScreen = opts.singleScreen and true or nil
+  self.onClose = opts.onClose
   return self
 end
 
@@ -187,6 +190,11 @@ end
 
 function CoopMenu:close()
   self.game.stack:pop()
+  if self.onClose then
+    local cb = self.onClose
+    self.onClose = nil
+    cb()
+  end
 end
 
 local function onOff(v) return v and "ON" or "OFF" end
@@ -717,7 +725,9 @@ function CoopMenu:update(dt)
     elseif input:wasPressed("up") then
       self.index = ((self.index - 2) % maxItems) + 1
     elseif input:wasPressed("b") then
-      if self.page and self.page ~= "main" then
+      if self.singleScreen then
+        self:close()
+      elseif self.page and self.page ~= "main" then
         -- back to the row the page was opened from
         local back = self.pageStack and table.remove(self.pageStack)
         if back then
@@ -734,7 +744,9 @@ function CoopMenu:update(dt)
     end
 
   elseif self.stage == "diag" then
-    if input:wasPressed("b") or input:wasPressed("a") then self.stage = "main" end
+    if input:wasPressed("b") or input:wasPressed("a") then
+      if self.singleScreen then self:close() else self.stage = "main" end
+    end
 
   elseif self.stage == "hosting" then
     if input:wasPressed("select") then self.addrPick = (self.addrPick or 0) + 1 end

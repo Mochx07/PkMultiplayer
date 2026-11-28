@@ -243,5 +243,40 @@ do
   end
 end
 
+do
+  -- BUBBLE / BUBBLEBEAM: bubbles fly from user to target, pulse and pop
+  -- (upstream had MOTION.Bubble = "toUser", pinning bubbles on the user).
+  local ap = setmetatable({
+    enemySide = false,
+    anims = {
+      framesets = {
+        [33] = { frames = { { oam = 32, duration = 8 } }, loop = "hold" },
+        [34] = { frames = { { oam = 32, duration = 8 }, { oam = 33, duration = 8 } }, loop = "restart" },
+        [36] = { frames = { { oam = 27, duration = 8 } }, loop = "hold" },
+      },
+    },
+  }, { __index = Gen2AnimPlayer })
+  local obj = { fn = "Bubble", x = 64, y = 92, xOffset = 0, yOffset = 0, param = 193,
+                frame = 1, left = 9, cycles = 0, age = 0, state = 0, var1 = 0, var2 = 0,
+                frameset = 33, def = { frameset = 33 } }
+  ap:moveObject(obj)
+  T.check(obj.frameset == 34 and obj.state == 1, "Bubble switches to pulsing frameset 34 on launch")
+  for _ = 2, 20 do ap:moveObject(obj) end
+  local endX, endY = obj.x + obj.xOffset, obj.y + obj.yOffset
+  T.check(endX > 120 and endY < 60,
+          ("player Bubble travels to enemy target (ended at %d, %d)"):format(endX, endY))
+  T.check(obj.frameset == 36 and obj.state == 2, "Bubble pops to frameset 36 on arrival")
+  for _ = 1, 8 do ap:moveObject(obj) end
+  T.check(obj.dead == true, "Bubble retires cleanly after popping")
+
+  -- Enemy side mirrors toward the player
+  ap.enemySide = true
+  local eobj = { fn = "Bubble", x = 116, y = 52, xOffset = 0, yOffset = 0, param = 146,
+                 frame = 1, left = 9, cycles = 0, age = 0, state = 0, var1 = 0, var2 = 0,
+                 frameset = 33, def = { frameset = 33 } }
+  for _ = 1, 20 do ap:moveObject(eobj) end
+  T.check(eobj.x + eobj.xOffset < 60 and eobj.y + eobj.yOffset > 75,
+          ("enemy Bubble travels to player target (ended at %d, %d)"):format(eobj.x + eobj.xOffset, eobj.y + eobj.yOffset))
+end
 
 T.finish("move animations fit the Pokemon")

@@ -30,6 +30,15 @@ local function ipDigits(ip)
   return digits
 end
 
+local function portDigits(port)
+  local text = ("%05d"):format(math.max(0, math.min(65535, tonumber(port) or CoopNet.DEFAULT_PORT)))
+  local digits = {}
+  for ch in text:gmatch("%d") do digits[#digits + 1] = tonumber(ch) end
+  return digits
+end
+
+local function onOff(v) return v and "ON" or "OFF" end
+
 local function clearGB()
   love.graphics.setColor(1, 1, 1, 1)
   love.graphics.rectangle("fill", 0, 0, 160, 144)
@@ -69,13 +78,19 @@ function CoopNewGame.new(game, onStartGame, mode)
     onStartGame = onStartGame,
     onStartNewGame = onStartGame, -- backward compatibility
     mode = mode or "new",
-    -- "name", "role", "ipEntry", "codeEntry", "connecting", "confirm"
+    -- "name", "role", "joinPick", "portEntry", "hubHost", "ipEntry", "codeEntry", "connecting", "confirm"
     stage = "name",
     roleCursor = 1,
+    pickIndex = 1,
+    pickScroll = 1,
     addr = ipDigits(defaultIP),
     addrPos = 1,
     ip = defaultIP,
     port = CoopNet.DEFAULT_PORT or 7777,
+    portEdit = portDigits(CoopNet.DEFAULT_PORT or 7777),
+    portPos = 5,
+    hubHosting = nil,
+    hubJoining = nil,
     localReady = false,
     partnerReady = false,
     started = false,
@@ -165,6 +180,86 @@ function CoopNewGame:onTextInput(text)
   if #self.code + #clean <= 24 then self.code = self.code .. clean end
 end
 
+function CoopNewGame:openJoin()
+  self.errorMsg = nil
+  self.pickIndex, self.pickScroll = 1, 1
+  self.stage = "joinPick"
+end
+
+function CoopNewGame:connectTo(ip, port)
+  self.errorMsg = nil
+  self.hubHosting, self.hubJoining = nil, nil
+  self.ip = ip
+  self.port = tonumber(port) or self.port
+  if CoopManager.join(self.ip, self.port) then
+    CoopNet.rememberHost(self.ip, self.port)
+    self.stage = "connecting"
+    return true
+  end
+  self.errorMsg = (CoopManager.net and CoopManager.net.error) or "FAILED TO CONNECT"
+  return false
+end
+
+function CoopNewGame:roleRows()
+  local selfRef = self
+  local rows = {
+    { id = "host", label = "HOST", run = function()
+      selfRef.errorMsg = nil
+      selfRef.hubHosting, selfRef.hubJoining = nil, nil
+      if CoopManager.host(selfRef.port) then
+        selfRef.stage = "connecting"
+      else
+        selfRef.errorMsg = (CoopManager.net and CoopManager.net.error) or "FAILED TO HOST"
+      end
+    end },
+  }
+  local okH, CoopHub = pcall(require, "src.coop.CoopHub")
+  if okH and CoopHub and CoopHub.available and CoopHub.available() then
+    rows[#rows + 1] = { id = "hubHost", label = "HOST ONLINE", run = function()
+      selfRef.errorMsg = nil
+      selfRef.hubJoining = nil
+      if CoopHub.host(selfRef.game) then
+        selfRef.hubHosting = true
+        selfRef.stage = "hubHost"
+      else
+        selfRef.errorMsg = CoopHub.error or "FAILED TO HOST"
+      end
+    end }
+  end
+  rows[#rows + 1] = { id = "join", label = "JOIN", run = function()
+    selfRef:openJoin()
+  end }
+  rows[#rows + 1] = { id = "port", label = "PORT " .. tostring(selfRef.port), run = function()
+    selfRef.portEdit = portDigits(selfRef.port)
+    selfRef.portPos = 5
+    selfRef.errorMsg = nil
+    selfRef.stage = "portEntry"
+  end }
+  rows[#rows + 1] = { id = "storySync", label = "STORY SYNC " .. onOff(CoopManager.storySync), run = function()
+    CoopManager.setRule("storySync", not CoopManager.storySync)
+  end }
+  return rows
+end
+
+function CoopNewGame:joinRows()
+  local selfRef = self
+  local rows = {}
+  for _, h in ipairs(CoopNet.recentHosts()) do
+    rows[#rows + 1] = { label = h.ip, ip = h.ip, port = h.port, run = function()
+      selfRef:connectTo(h.ip, h.port)
+    end }
+  end
+  rows[#rows + 1] = { label = "TYPE THE IP", run = function()
+    selfRef.errorMsg = nil
+    selfRef.stage = "ipEntry"
+  end }
+  rows[#rows + 1] = { label = "TYPE A CODE", run = function()
+    selfRef.code, selfRef.errorMsg = "", nil
+    selfRef.stage = "codeEntry"
+  end }
+  return rows
+end
+
 function CoopNewGame:onKeyPressed(key)
   -- typing a name: the keyboard is the name's, not the buttons'
   if self.stage == "name" and self.nameEdit then
@@ -190,7 +285,7 @@ function CoopNewGame:onKeyPressed(key)
   elseif key == "return" or key == "kpenter" then
     self:submitCode()
   elseif key == "escape" then
-    self.stage = "ipEntry"
+    self.stage = "joinPick"
   elseif key == "v" and ctrl then
     local ok, clip = pcall(function() return love.system.getClipboardText() end)
     if ok and type(clip) == "string" then self.code = clip:upper():gsub("[^%w%-]", ""):sub(1, 24) end
@@ -203,6 +298,7 @@ function CoopNewGame:submitCode()
     local ok, why = CoopHub.join(self.game, self.code)
     if not ok then self.errorMsg = why or "WRONG CODE" return end
     self.errorMsg = nil
+    self.hubHosting = nil
     self.hubJoining = true
     self.stage = "connecting"
     return
@@ -212,19 +308,16 @@ function CoopNewGame:submitCode()
     self.errorMsg = "WRONG CODE"
     return
   end
-  self.ip, self.port, self.errorMsg, self.hubJoining = ip, port, nil, nil
-  if CoopManager.join(ip, port) then
-    self.stage = "connecting"
-  else
-    self.errorMsg = (CoopManager.net and CoopManager.net.error) or "FAILED TO CONNECT"
-    self.stage = "ipEntry"
+  if not self:connectTo(ip, port) then
+    self.stage = "joinPick"
   end
 end
 
 function CoopNewGame:leave()
-  if self.hubJoining then
+  if self.hubJoining or self.hubHosting then
     pcall(function() require("src.coop.CoopHub").cancel() end)
     self.hubJoining = nil
+    self.hubHosting = nil
   end
   if CoopManager.lobby == self then CoopManager.lobby = nil end
 end
@@ -237,6 +330,8 @@ function CoopNewGame:resetToRole(err)
   self.partnerReady = false
   self.localReady = false
   self.timeSyncAsked = false
+  self.hubHosting = nil
+  self.hubJoining = nil
   self.errorMsg = err
   self.stage = "role"
 end
@@ -325,6 +420,19 @@ function CoopNewGame:update(dt)
     elseif not net or net.closed then
       self:resetToRole((net and net.error) or "CONNECTION FAILED")
     end
+  elseif self.stage == "hubHost" then
+    if CoopManager.connected then
+      self.hubHosting = nil
+      self:enterConfirm()
+      if self.started then return end
+    else
+      local okH, CoopHub = pcall(require, "src.coop.CoopHub")
+      if okH and CoopHub and CoopHub.state == "failed" then
+        local err = CoopHub.error
+        CoopHub.cancel()
+        self:resetToRole(err or "FAILED TO HOST")
+      end
+    end
   elseif self.stage == "confirm" and not CoopManager.isConnected() then
     local st = CoopManager.net and CoopManager.net.state
     if st ~= CoopNet.STATE.RECONNECTING then
@@ -369,29 +477,81 @@ function CoopNewGame:update(dt)
     end
 
   elseif self.stage == "role" then
-    if input:wasPressed("down") or input:wasPressed("up") then
-      self.roleCursor = (self.roleCursor == 1) and 2 or 1
+    local rows = self:roleRows()
+    if self.roleCursor < 1 or self.roleCursor > #rows then self.roleCursor = 1 end
+    if input:wasPressed("down") then
+      self.roleCursor = (self.roleCursor % #rows) + 1
+      pcall(Sound.play, self.game.data, "Menu")
+    elseif input:wasPressed("up") then
+      self.roleCursor = ((self.roleCursor - 2) % #rows) + 1
       pcall(Sound.play, self.game.data, "Menu")
     elseif input:wasPressed("a") then
       pcall(Sound.play, self.game.data, "Menu")
-      self.errorMsg = nil
-      if self.roleCursor == 1 then
-        if CoopManager.host(self.port) then
-          self.stage = "connecting"
-        else
-          self.errorMsg = (CoopManager.net and CoopManager.net.error) or "FAILED TO HOST"
-        end
-      else
-        self.stage = "ipEntry"
-      end
+      local row = rows[self.roleCursor]
+      if row and row.run then row.run() end
     elseif input:wasPressed("b") then
       pcall(Sound.play, self.game.data, "Menu")
       self.stage = "name"
     end
 
+  elseif self.stage == "joinPick" then
+    local rows = self:joinRows()
+    if (tonumber(self.pickIndex) or 1) < 1 or (tonumber(self.pickIndex) or 1) > #rows then self.pickIndex = 1 end
+    if input:wasPressed("down") then
+      self.pickIndex = (self.pickIndex % #rows) + 1
+      pcall(Sound.play, self.game.data, "Menu")
+    elseif input:wasPressed("up") then
+      self.pickIndex = ((self.pickIndex - 2) % #rows) + 1
+      pcall(Sound.play, self.game.data, "Menu")
+    elseif input:wasPressed("b") then
+      pcall(Sound.play, self.game.data, "Menu")
+      self.stage = "role"
+    elseif input:wasPressed("a") then
+      pcall(Sound.play, self.game.data, "Menu")
+      local row = rows[self.pickIndex]
+      if row and row.run then row.run() end
+    end
+
+  elseif self.stage == "portEntry" then
+    local d = self.portEdit or portDigits(self.port)
+    self.portEdit = d
+    if input:wasPressed("b") then
+      pcall(Sound.play, self.game.data, "Menu")
+      self.errorMsg = nil
+      self.stage = "role"
+    elseif input:wasPressed("up") then
+      d[self.portPos] = (d[self.portPos] + 1) % 10
+      pcall(Sound.play, self.game.data, "Menu")
+    elseif input:wasPressed("down") then
+      d[self.portPos] = (d[self.portPos] + 9) % 10
+      pcall(Sound.play, self.game.data, "Menu")
+    elseif input:wasPressed("left") then
+      self.portPos = math.max(1, self.portPos - 1)
+      pcall(Sound.play, self.game.data, "Menu")
+    elseif input:wasPressed("right") then
+      self.portPos = math.min(5, self.portPos + 1)
+      pcall(Sound.play, self.game.data, "Menu")
+    elseif input:wasPressed("a") or input:wasPressed("start") then
+      pcall(Sound.play, self.game.data, "Menu")
+      local port = tonumber(table.concat(d)) or CoopNet.DEFAULT_PORT
+      if port < 1024 or port > 65534 then
+        self.errorMsg = "PORT 1024 TO 65534"
+      else
+        self.port, self.errorMsg = port, nil
+        self.stage = "role"
+      end
+    end
+
+  elseif self.stage == "hubHost" then
+    if input:wasPressed("b") then
+      pcall(Sound.play, self.game.data, "Menu")
+      pcall(function() require("src.coop.CoopHub").cancel() end)
+      self:resetToRole(nil)
+    end
+
   elseif self.stage == "codeEntry" then
     if input:wasPressed("b") then
-      self.stage = "ipEntry"
+      self.stage = "joinPick"
     elseif input:wasPressed("a") or input:wasPressed("start") then
       self:submitCode()
     end
@@ -399,7 +559,7 @@ function CoopNewGame:update(dt)
   elseif self.stage == "ipEntry" then
     if input:wasPressed("b") then
       pcall(Sound.play, self.game.data, "Menu")
-      self.stage = "role"
+      self.stage = "joinPick"
     elseif input:wasPressed("select") then
       pcall(Sound.play, self.game.data, "Menu")
       self.code, self.errorMsg = "", nil
@@ -425,13 +585,7 @@ function CoopNewGame:update(dt)
                                   + self.addr[base + 2] * 10
                                   + self.addr[base + 3])
       end
-      self.ip = table.concat(octets, ".")
-      if CoopManager.join(self.ip, self.port) then
-        self.errorMsg = nil
-        self.stage = "connecting"
-      else
-        self.errorMsg = (CoopManager.net and CoopManager.net.error) or "FAILED TO CONNECT"
-      end
+      self:connectTo(table.concat(octets, "."), self.port)
     end
 
   elseif self.stage == "connecting" then
@@ -551,13 +705,66 @@ function CoopNewGame:draw()
     end
 
   elseif self.stage == "role" then
+    local rows = self:roleRows()
+    if self.roleCursor < 1 or self.roleCursor > #rows then self.roleCursor = 1 end
     Font.draw("SELECT ROLE:", 8, 32)
-    Font.draw("HOST GAME", 24, 48)
-    Font.draw("JOIN GAME", 24, 64)
-    Font.drawCode(CURSOR, 12, (self.roleCursor == 1) and 48 or 64)
-    Font.draw("HOST: SHARE IP", 8, 80)
-    Font.draw("GUEST: IP OR CODE", 8, 96)
+    for i, r in ipairs(rows) do
+      Font.draw(fit(r.label, 16), 24, 44 + (i - 1) * 12)
+    end
+    Font.drawCode(CURSOR, 12, 44 + (self.roleCursor - 1) * 12)
     footer = "A:SELECT  B:BACK"
+
+  elseif self.stage == "joinPick" then
+    local rows = self:joinRows()
+    if (tonumber(self.pickIndex) or 1) < 1 or (tonumber(self.pickIndex) or 1) > #rows then self.pickIndex = 1 end
+    Font.draw("JOIN WHO?", 8, 32)
+    local first = self.pickScroll or 1
+    if self.pickIndex < first then first = self.pickIndex end
+    if self.pickIndex > first + 4 then first = self.pickIndex - 4 end
+    self.pickScroll = first
+    for i = first, math.min(#rows, first + 4) do
+      Font.draw(fit(rows[i].label, 16), 24, 44 + (i - first) * 11)
+    end
+    Font.drawCode(CURSOR, 12, 44 + (self.pickIndex - first) * 11)
+    if first + 4 < #rows then Font.drawCode(DOWN_ARROW, 144, 88) end
+    footer = "A:OK  B:BACK"
+
+  elseif self.stage == "portEntry" then
+    Font.draw("CO-OP PORT", 8, 32)
+    for i, d in ipairs(self.portEdit or {}) do
+      local x = 48 + (i - 1) * 12
+      Font.draw(tostring(d), x, 52)
+      if i == self.portPos then Font.drawCode(DOWN_ARROW, x, 60) end
+    end
+    Font.draw("HOST AND JOIN ON", 8, 76)
+    Font.draw("THIS UDP PORT.", 8, 86)
+    footer = "A:OK  B:BACK"
+
+  elseif self.stage == "hubHost" then
+    local okH, CoopHub = pcall(require, "src.coop.CoopHub")
+    local code = okH and CoopHub and CoopHub.code or nil
+    local status = okH and CoopHub and CoopHub.status or ""
+    local dots = string.rep(".", math.floor(self.timer * 2) % 4)
+    Font.draw("HOST ONLINE", 8, 32)
+    if code then
+      Font.draw("YOUR CODE:", 8, 44)
+      local cut = #code
+      if cut > 18 then
+        cut = 0
+        for i = 1, 18 do if code:sub(i, i) == "-" then cut = i end end
+        if cut == 0 then cut = 18 end
+      end
+      Font.draw(fit(code:sub(1, cut), 18), 8, 54)
+      if #code > cut then Font.draw(fit(code:sub(cut + 1), 18), 8, 64) end
+      Font.draw(fit(tostring(status), 18), 8, 76)
+      Font.draw("YOUR FRIEND TYPES", 8, 88)
+      Font.draw("IT IN JOIN, CODE.", 8, 96)
+    else
+      Font.draw("GETTING A CODE" .. dots, 8, 48)
+      Font.draw(fit(tostring(status), 18), 8, 68)
+      Font.draw("PLEASE WAIT", 8, 96)
+    end
+    footer = "B:CANCEL"
 
   elseif self.stage == "ipEntry" then
     Font.draw("HOST IP:", 8, 32)

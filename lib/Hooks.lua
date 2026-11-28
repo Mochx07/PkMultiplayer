@@ -1880,12 +1880,12 @@ function Hooks.startMenuItems(next, game, items)
   return items
 end
 
--- ONE CO-OP ROW ON THE TITLE SCREEN (nightly.2).  CONTINUE CO-OP and NEW
--- CO-OP GAME were two rows of their own (a patch of TitleState:openMenu);
--- now the engine's own hook adds one, CO-OP, right under NEW GAME, which
--- asks which of the two -- CONTINUE only when there is a save to continue.
--- The co-op link comes first either way (CoopNewGame); the game then starts
--- through the title screen's own callbacks, as before.  Gen 1 and 2 only.
+-- ONE CO-OP ROW ON THE TITLE SCREEN (nightly.2, expanded).  CONTINUE CO-OP
+-- and NEW CO-OP GAME were two rows of their own (a patch of TitleState:openMenu);
+-- now the engine's own hook adds one, CO-OP, right under NEW GAME, which opens
+-- a dedicated CO-OP submenu (with a CO-OP header and B returning to the title
+-- menu): CONTINUE CO-OP and VISIT when a save exists, NEW CO-OP GAME always,
+-- plus REPLAYS and VERSION.  Gen 1 and 2 only.
 function Hooks.titleMenuItems(next, game, items)
   items = next(game, items)
   if type(items) ~= "table" then return items end
@@ -1906,14 +1906,49 @@ function Hooks.titleMenuItems(next, game, items)
     local done = mode == "continue" and title.onContinue or title.onNewGame
     game.stack:push(CoopNewGame.new(game, function() if done then done() end end, mode))
   end
+  local function startVisit()
+    if title.onContinue then title.onContinue() end
+    local CoopMenu = require("src.coop.CoopMenu")
+    local menu = CoopMenu.new(game)
+    menu:openJoin(true)
+    game.stack:push(menu)
+  end
+  local function openTitleSub(kind)
+    local CoopMenu = require("src.coop.CoopMenu")
+    local menu = CoopMenu.new(game, {
+      singleScreen = true,
+      onClose = function()
+        if title.openMenu then title:openMenu() end
+      end,
+    })
+    if kind == "replays" then
+      menu.page = "replays"
+    elseif kind == "diag" then
+      menu.stage = "diag"
+    end
+    game.stack:push(menu)
+  end
   local row = { coopTouch = true, label = I18n.t(Strings("CO-OP")), onSelect = function()
-    if not hasContinue then return start("new") end
     local Menu = require("src.ui.Menu")
     -- (the menu closes itself before a row's onSelect runs)
-    local sub = Menu.new(game, {
-      { label = I18n.t(Strings("CONTINUE")), onSelect = function() start("continue") end },
-      { label = I18n.t(Strings("NEW GAME")), onSelect = function() start("new") end },
-    }, { tx = 4, ty = 2, tw = 16, th = 6 })
+    local subItems = {}
+    if hasContinue then
+      subItems[#subItems + 1] = { label = I18n.t("CONTINUE CO-OP"), onSelect = function() start("continue") end }
+    end
+    subItems[#subItems + 1] = { label = I18n.t("NEW CO-OP GAME"), onSelect = function() start("new") end }
+    if hasContinue then
+      subItems[#subItems + 1] = { label = I18n.t("VISIT"), onSelect = startVisit }
+    end
+    subItems[#subItems + 1] = { label = I18n.t("REPLAYS"), onSelect = function() openTitleSub("replays") end }
+    subItems[#subItems + 1] = { label = I18n.t("VERSION"), onSelect = function() openTitleSub("diag") end }
+    local th = #subItems * 2 + 2
+    local sub = Menu.new(game, subItems, {
+      tx = 1, ty = 3, tw = 18, th = th,
+      onCancel = function()
+        if title.openMenu then title:openMenu() end
+      end,
+    })
+    sub.header = I18n.t("CO-OP")
     require("src.coop.CoopTouch").attach(sub, "list")
     sub.coopTitleChoice = true
     game.stack:push(sub)

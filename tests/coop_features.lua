@@ -140,10 +140,21 @@ do
   Data.items.FIX_POTION.key = "POTION"
   Data.items.FIX_BALL.key = "POKE_BALL"
   save.pkmFollowerFind = nil
+  save.pkmFollowerCooldown = nil
+  save.pkmFollowerDay = nil
   local lead = { species = A, happiness = 50, hp = 10 }
   local always = function(n) if n then return 1 end return 0.01 end
   FollowMon.onStep(game, lead, always)
   T.check(save.pkmFollowerFind == nil, "an unfriendly lead finds nothing")
+  T.check(FollowMon.findOdds(50) == nil and FollowMon.findOdds(120) > FollowMon.findOdds(160)
+          and FollowMon.findOdds(160) > FollowMon.findOdds(220),
+          "find odds improve as friendship grows")
+  -- no Nugget at 0 badges
+  local nuggetAt0 = false
+  for _, f in ipairs(FollowMon.FINDS) do
+    if f[1] == "NUGGET" and f[3] == 0 then nuggetAt0 = true end
+  end
+  T.check(not nuggetAt0, "NUGGET is gated behind late-game badges, not 0 badges")
   lead.happiness = 150
   FollowMon.onStep(game, lead, function(n) if n then return 2 end return 0.01 end)
   T.check(save.pkmFollowerFind == nil, "most steps find nothing")
@@ -164,6 +175,19 @@ do
   game.stack:pop()
   T.check((save.inventory.FIX_POTION or 0) >= 1 and save.pkmFollowerFind == nil, "A on it hands the find over")
   T.check(shown and shown:find("found") ~= nil, "...and says so")
+  -- step cooldown blocks immediate back-to-back finds
+  T.check((save.pkmFollowerCooldown or 0) == FollowMon.FIND_COOLDOWN_STEPS,
+          "claiming a find starts the step cooldown")
+  FollowMon.onStep(game, lead, always)
+  T.check(save.pkmFollowerFind == nil and save.pkmFollowerCooldown == FollowMon.FIND_COOLDOWN_STEPS - 1,
+          "steps during cooldown decrement it and find nothing")
+  -- daily cap blocks farming past FIND_DAILY_MAX
+  save.pkmFollowerCooldown = 0
+  save.pkmFollowerDay = { date = FollowMon.todayKey(), count = FollowMon.FIND_DAILY_MAX }
+  FollowMon.onStep(game, lead, always)
+  T.check(save.pkmFollowerFind == nil, "daily cap stops extra finds for the day")
+  save.pkmFollowerDay = nil
+  save.pkmFollowerCooldown = nil
 
   local snap
   local ow = { npcs = { { pkmFollower = true, spriteName = "SPRITE_MON_001", px = 0, py = 0,

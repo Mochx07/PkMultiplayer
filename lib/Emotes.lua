@@ -92,7 +92,7 @@ end
 -- thing.  Registered as the sheet, the drawn bubbles are what all of them
 -- draw.  The cartridge's slot 8 (the fishing bubble) has no drawn art; it
 -- borrows the "!".  `pkmDrawn` lets a ROM imported later take over.
-Emotes.DRAWN_FILE = "gen2_emotes_drawn_v1.png"
+Emotes.DRAWN_FILE = "gen2_emotes_drawn_v2.png"
 
 function Emotes.installDrawn(mod, field)
   local fs = love and love.filesystem
@@ -105,7 +105,7 @@ function Emotes.installDrawn(mod, field)
     local sheet = love.image.newImageData(#NAMES * 16, 16)
     for i = 1, #NAMES do
       local e = CoopEmotes.forBubble(i)
-      local one = CoopEmotes.drawnBubbleData(e and e.id or "exclaim")
+      local one = CoopEmotes.drawnBubbleData(e and e.id or "exclaim", true)
       if one then sheet:paste(one, (i - 1) * 16, 0, 0, 0, 16, 16) end
     end
     fs.createDirectory(dir)

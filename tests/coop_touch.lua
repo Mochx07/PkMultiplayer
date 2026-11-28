@@ -124,8 +124,8 @@ CM.connected, CM.net = false, nil
 -- Name and lobby screens.
 local Lobby = require("src.coop.CoopNewGame")
 local lobby = mount(Lobby.new(game, function() end, "new"))
-for _, stage in ipairs({"name", "role", "ipEntry", "codeEntry", "connecting", "confirm"}) do
-  lobby.stage, lobby.code = stage, ""
+for _, stage in ipairs({"name", "role", "joinPick", "portEntry", "hubHost", "ipEntry", "codeEntry", "connecting", "confirm"}) do
+  lobby.stage, lobby.code, lobby.portEdit, lobby.portPos = stage, "", {0,7,7,7,7}, 5
   geometry(lobby, "lobby " .. stage)
 end
 lobby.stage, lobby.nameEdit = "name", {buf = "", pos = 1}
