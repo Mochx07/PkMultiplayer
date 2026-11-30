@@ -56,6 +56,7 @@ tools/i18n_check.py
 tests/coop_ux.lua
 tests/pack_contents.lua
 tools/anim_viewer_app/main.lua
+tasks/release-1.6.18.md
 
 # imágenes del README (GitHub), no van en el mod
 docs/img/coop.gif

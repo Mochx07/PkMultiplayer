@@ -9,7 +9,7 @@ Crystal (and Red/Blue/Yellow) with a friend, in the same world.</b></p>
   <a href="https://github.com/Mochx07/PkMultiplayer/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Mochx07/PkMultiplayer?label=release&color=39ff88"></a>
   <a href="https://github.com/Mochx07/PkMultiplayer/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Mochx07/PkMultiplayer/total"></a>
   <a href="https://github.com/Mochx07/PkMultiplayer/releases"><img alt="Nightly" src="https://img.shields.io/github/v/release/Mochx07/PkMultiplayer?include_prereleases&label=nightly&color=ff9f1c"></a>
-  <a href="https://github.com/UNDERdecoded/Gen2Recomped"><img alt="Gen2Recomped 0.8.49 (stable) / 0.8.58+ (nightly)" src="https://img.shields.io/badge/Gen2Recomped-0.8.49%20%7C%200.8.58%2B%20nightly-blue"></a>
+  <a href="https://github.com/UNDERdecoded/Gen2Recomped"><img alt="Gen2Recomped 0.8.62 (stable) / 0.8.58+ (nightly)" src="https://img.shields.io/badge/Gen2Recomped-0.8.62%20%7C%200.8.58%2B%20nightly-blue"></a>
   <img alt="2 players" src="https://img.shields.io/badge/players-2%20(%2B4%20visitors)-orange">
   <img alt="English and Spanish" src="https://img.shields.io/badge/language-EN%20%7C%20ES-lightgrey">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-green"></a>
@@ -41,7 +41,7 @@ no fork of the game to download, just this zip.
 ### New in 2.0 (nightly)
 
 The **2.0 nightly** builds are test builds on the [releases page](https://github.com/Mochx07/PkMultiplayer/releases)
-(marked *Pre-release*); **1.6.17 stays the stable one**. The nightly needs **Gen2Recomped 0.8.58 or later**,
+(marked *Pre-release*); **1.6.18 stays the stable one**. The nightly needs **Gen2Recomped 0.8.58 or later**,
 and each new feature turns on only when **both** players have it.
 
 - **Catch together, Let's Go style:** throw balls in a co-op wild battle; both throwing in the
@@ -96,7 +96,7 @@ The launcher tells you when a new version is out (the mod checks its GitHub rele
 - If something fails, the menu gives the full reason and what to do (open the UDP
   port in the firewall, the same mod version, etc.).
 - From the title screen you can also start or carry on a game together: **NEW CO-OP GAME**
-  / **CONTINUE CO-OP** in 1.6.17, a single **CO-OP** row that asks CONTINUE or NEW GAME in the
+  / **CONTINUE CO-OP** in 1.6.18, a single **CO-OP** row that asks CONTINUE or NEW GAME in the
   2.0 nightly (which first asks your **name**, the one your partner sees).
 
 ## On a phone (iOS / Android)
@@ -130,14 +130,14 @@ original "!" comes back too). The mod ships nothing from the ROM.
 | Voice chat | (2.0 nightly) MODS → PkMultiplayer → OPTIONS → **VOICE CHAT**: off, **PUSH V** (hold V, or R on a gamepad) or **OPEN MIC**; **VOICE BY DISTANCE** makes your partner louder the closer you stand (silent on another map, full in a battle together). A speaker over them while they talk |
 | Emotes | **Y** key |
 | Double battles | against trainers, in lockstep, with HeartGold/SoulSilver's doubles rules and a foe AI written for doubles |
-| Shared story | what one player lives, the other lives too; important battles ask first (in the 2.0 nightly, walking in together lets the host lead the scene). In Red/Blue/Yellow too: the leaders' badges and TMs, the Mt. Moon fossil (one each), gifts. Gold/Silver and Crystal number their events differently: in 1.6.17 they don't share the story; in the 2.0 nightly the **G/S+C STORY** rule (experimental, off by default) translates it |
+| Shared story | what one player lives, the other lives too; important battles ask first (in the 2.0 nightly, walking in together lets the host lead the scene). In Red/Blue/Yellow too: the leaders' badges and TMs, the Mt. Moon fossil (one each), gifts. Gold/Silver and Crystal number their events differently: in 1.6.18 they don't share the story; in the 2.0 nightly the **G/S+C STORY** rule (experimental, off by default) translates it |
 | Ready / Not ready | **R** key (or **READY** in the menu): your partner sees **OK** next to your name before a big battle |
 | Co-op result | after each co-op double, for a few seconds at the top: each player's knockouts and EXP, and the Pokémon that did the most. In the 2.0 nightly, level-ups of both teams show in a corner card during the battle |
 | Your partner's feed | (2.0 nightly) their catches, evolutions and hatched eggs as a card in the corner and an emote over their avatar |
 | Where they are | if your partner is out of view, an arrow on the screen edge points their way (in their version's colour in the nightly, pulsing when they are on another map) and the place's name shows at the top |
 | Extras | Cable Club trades, P1 vs P2, items for your partner's Pokémon, a shared Bug-Catching Contest and Hall of Fame, a shared clock |
 | Warp | only to towns you've already visited (like FLY); your partner has to accept, and it recharges in 10 minutes |
-| Wild Pokémon together | **TEAM UP WILD** rule: a wild Pokémon that jumps you while walking with your partner nearby (8 steps, same map) asks them to join, and you fight a double against it and its twin. **RUN** takes you both out. In 1.6.17 there are no Poké Balls together |
+| Wild Pokémon together | **TEAM UP WILD** rule: a wild Pokémon that jumps you while walking with your partner nearby (8 steps, same map) asks them to join, and you fight a double against it and its twin. **RUN** takes you both out. In 1.6.18 there are no Poké Balls together |
 | Catch together | (2.0 nightly) a ball is your turn's action; both throwing in one turn is a joint throw (the better ball, catch rate ×1.5). Caught: **WHO KEEPS IT?** — the same answer from both wins, a name beats "let fate decide", otherwise a coin decides (the same coin on both games) |
 | Watch their battle | **WATCH**: a little screen with your partner's battle, live |
 | Visitors | up to 4 more players walk into the host's world with **VISIT** (session port + 1): they walk, chat and emote with everyone; each plays their own game |
@@ -212,7 +212,7 @@ oficial. No hace falta descargar ningún fork del juego, solo este zip.
 ### Novedades de la 2.0 (nightly)
 
 Las **2.0 nightly** son versiones de prueba en [Releases](https://github.com/Mochx07/PkMultiplayer/releases)
-(marcadas *Pre-release*); **la estable sigue siendo la 1.6.17**. La nightly necesita **Gen2Recomped 0.8.58
+(marcadas *Pre-release*); **la estable sigue siendo la 1.6.18**. La nightly necesita **Gen2Recomped 0.8.58
 o posterior**, y cada novedad solo se activa cuando **los dos** la tienen.
 
 - **Captura en equipo, estilo Let's Go:** lancen Balls en un combate salvaje co-op; si los dos
@@ -268,7 +268,7 @@ releases de GitHub).
 - Si algo falla, el menú dice el motivo completo y qué hacer (abrir el puerto
   UDP en el firewall, la misma versión del mod, etc.).
 - Desde el título también pueden empezar o seguir una partida juntos: **NEW CO-OP GAME** /
-  **CONTINUE CO-OP** en la 1.6.17; una sola fila **CO-OP** que pregunta CONTINUAR o NUEVA
+  **CONTINUE CO-OP** en la 1.6.18; una sola fila **CO-OP** que pregunta CONTINUAR o NUEVA
   PARTIDA en la 2.0 nightly (que antes pide tu **nombre**, el que verá tu compañero).
 
 ## En el móvil (iOS / Android)
@@ -306,14 +306,14 @@ no incluye nada del ROM.
 | Chat de voz | (2.0 nightly) MODS → PkMultiplayer → OPTIONS → **VOICE CHAT**: apagado, **PUSH V** (mantener V, o R en el mando) u **OPEN MIC**; **VOICE BY DISTANCE** hace que se oiga más fuerte cuanto más cerca estén (nada en otro mapa, todo en combate juntos). Un altavoz sobre el compañero cuando habla |
 | Emotes | tecla **Y** |
 | Combates dobles | contra entrenadores, en lockstep, con las reglas de dobles de HeartGold/SoulSilver y una IA rival pensada para dobles |
-| Historia compartida | los eventos que vive uno los vive el otro; las batallas importantes se preguntan antes. También en Rojo/Azul/Amarillo: medallas y MT de los líderes, el fósil de Mt. Moon (uno para cada uno), regalos. Oro/Plata y Cristal numeran sus eventos distinto: en la 1.6.17 no comparten la historia; en la 2.0 nightly la regla **HISTORIA O/P+C** (experimental, apagada de fábrica) la traduce. En la nightly, si entran juntos a un evento, la escena la lleva el anfitrión |
+| Historia compartida | los eventos que vive uno los vive el otro; las batallas importantes se preguntan antes. También en Rojo/Azul/Amarillo: medallas y MT de los líderes, el fósil de Mt. Moon (uno para cada uno), regalos. Oro/Plata y Cristal numeran sus eventos distinto: en la 1.6.18 no comparten la historia; en la 2.0 nightly la regla **HISTORIA O/P+C** (experimental, apagada de fábrica) la traduce. En la nightly, si entran juntos a un evento, la escena la lleva el anfitrión |
 | Listo / No listo | tecla **R** (o **READY** en el menú): tu compañero ve **OK** junto a tu nombre antes de un combate grande |
 | Resultado co-op | tras cada doble co-op, unos segundos arriba: los K.O. y la EXP de cada uno y el Pokémon que más hizo. En la 2.0 nightly, las subidas de nivel de los dos salen en una tarjeta en la esquina durante el combate |
 | Lo que hace el compañero | (2.0 nightly) sus capturas, evoluciones y huevos en una tarjeta en la esquina y con un emote sobre su avatar |
 | Dónde está | si tu compañero no está a la vista, una flecha en el borde de la pantalla apunta hacia él (en la nightly, del color de su versión y latiendo si está en otro mapa) y arriba sale el nombre del sitio |
 | Extras | intercambios por el Cable Club, P1 vs P2, objetos para los Pokémon del compañero, Concurso de Bichos y Salón de la Fama compartidos, reloj compartido |
 | Warp | solo a pueblos que ya visitaste (como VUELO), tu compañero tiene que aceptar, y se recarga en 10 minutos |
-| Salvajes en pareja | regla **TEAM UP WILD**: un salvaje que te sale al caminar con tu compañero cerca (8 pasos, mismo mapa) le pregunta si se une, y pelean un doble contra el salvaje y su gemelo. **RUN** los saca a los dos. En la 1.6.17 juntos no hay Poké Balls |
+| Salvajes en pareja | regla **TEAM UP WILD**: un salvaje que te sale al caminar con tu compañero cerca (8 pasos, mismo mapa) le pregunta si se une, y pelean un doble contra el salvaje y su gemelo. **RUN** los saca a los dos. En la 1.6.18 juntos no hay Poké Balls |
 | Captura en equipo | (2.0 nightly) la Ball es la acción del turno; si los dos lanzan en el mismo turno es un lanzamiento conjunto (la mejor Ball, ratio ×1,5). Al atraparlo: **¿QUIÉN SE LO QUEDA?** — gana la misma respuesta de los dos, un nombre gana a «a la suerte», y si no, decide una moneda (la misma en los dos juegos) |
 | Ver su combate | **WATCH**: una pantallita con el combate de tu compañero en vivo |
 | Visitantes | hasta 4 jugadores más entran al mundo del anfitrión con **VISIT** (puerto de la sesión + 1): caminan, chatean y mandan emotes con todos; cada uno juega su partida |

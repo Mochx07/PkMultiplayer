@@ -3,6 +3,29 @@
 Format: [keep a changelog](https://keepachangelog.com/en/1.1.0/).
 Version headings match `manifest.json`'s `version`.
 
+## 1.6.18
+
+Compatible con 1.6.0–1.6.17 (mismo protocolo 16). Probado con Gen2Recomped 0.8.62.
+
+### Cambiado
+
+- **Listo para Gen2Recomped 0.8.62.** Los cambios del co-op se aplican ahora sobre el
+  código de la versión nueva del juego, así que se conservan sus arreglos. Si usan una
+  versión anterior del juego, actualícenla primero.
+
+### Arreglado
+
+- **Los huevos siguen siendo huevos en el cable nuevo.** Con el formato v3 del juego,
+  un Huevo que abría la salida podía llegar como Pokémon normal y salir a combatir;
+  ahora la marca cruza el enlace igual que en 1.6.17.
+
+### Técnico
+
+- Parches regenerados contra 0.8.62 (`5c20a129`): 123/123 funciones reconstruidas
+  exactas, también con cambios de upstream debajo.
+- Todas las suites pasan sobre 0.8.62, incluidas la de huevos del Cable Club y la de
+  un mod ajeno que envuelve funciones del juego antes que el co-op.
+
 ## 1.6.17
 
 Compatible con 1.6.0–1.6.16 (mismo protocolo 16). Probado con Gen2Recomped 0.8.49.

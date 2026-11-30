@@ -15,7 +15,10 @@ local function check(ok, msg)
 end
 
 local report = STATE.reports["src.battle.BattleState"]
-check(report and report.wrapped == 2, "two units went in under the other mod's wrappers")
+-- 0.8.62 also wraps endOfTurn / performMove / finish in
+-- Gen45FormBattle.lua; those are the engine's own wrappers, not this
+-- suite's.  Both foreign wrappers are checked by name below.
+check(report and report.wrapped >= 2, "two units went in under the other mod's wrappers")
 check(report and #report.drift == 0, "no false 'changed upstream'")
 for name, wrapper in pairs(W) do
   check(BattleState[name] == wrapper, name .. ": the other mod's wrapper is still on the module")
