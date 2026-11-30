@@ -9,7 +9,7 @@ Crystal (and Red/Blue/Yellow) with a friend, in the same world.</b></p>
   <a href="https://github.com/Mochx07/PkMultiplayer/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Mochx07/PkMultiplayer?label=release&color=39ff88"></a>
   <a href="https://github.com/Mochx07/PkMultiplayer/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Mochx07/PkMultiplayer/total"></a>
   <a href="https://github.com/Mochx07/PkMultiplayer/releases"><img alt="Nightly" src="https://img.shields.io/github/v/release/Mochx07/PkMultiplayer?include_prereleases&label=nightly&color=ff9f1c"></a>
-  <a href="https://github.com/UNDERdecoded/Gen2Recomped"><img alt="Gen2Recomped 0.8.49 (stable) / 0.8.60+ (nightly)" src="https://img.shields.io/badge/Gen2Recomped-0.8.49%20%7C%200.8.60%2B%20nightly-blue"></a>
+  <a href="https://github.com/UNDERdecoded/Gen2Recomped"><img alt="Gen2Recomped 0.8.49 (stable) / 0.8.61+ (nightly)" src="https://img.shields.io/badge/Gen2Recomped-0.8.49%20%7C%200.8.61%2B%20nightly-blue"></a>
   <img alt="2 players" src="https://img.shields.io/badge/players-2%20(%2B4%20visitors)-orange">
   <img alt="English and Spanish" src="https://img.shields.io/badge/language-EN%20%7C%20ES-lightgrey">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-green"></a>
@@ -40,8 +40,14 @@ no fork of the game to download, just this zip.
 
 ### New in 2.0 (nightly)
 
+**2.0.0-nightly.6** updates the patches to Gen2Recomped **0.8.61** (`42aa3b81`).
+It expands the title's CO-OP menu and connection lobby, adds Discord visitor presence,
+fixes Bubble/Bubblebeam and emote animations, and rebalances following Pokémon item finds.
+It includes nightly.4's joint-catch roulette, full-size wild sprites, Elite Four trigger
+and touch fixes, plus nightly.5's patch updates.
+
 The **2.0 nightly** builds are test builds on the [releases page](https://github.com/Mochx07/PkMultiplayer/releases)
-(marked *Pre-release*); **1.6.17 stays the stable one (protocol 16)**. The nightly needs **Gen2Recomped 0.8.60 or later**.
+(marked *Pre-release*); **1.6.17 stays the stable one (protocol 16)**. The nightly needs **Gen2Recomped 0.8.61 or later**.
 Starting with **2.0.0-nightly.3**, the 2.0 nightly uses **protocol 17** (not compatible with 1.6.x; both players must be on nightly.3+).
 
 - **Gen 1 co-op parity (Red, Blue and Yellow):** all 8 Kanto gyms, the Pokémon League and Hall of Fame,
@@ -218,8 +224,14 @@ oficial. No hace falta descargar ningún fork del juego, solo este zip.
 
 ### Novedades de la 2.0 (nightly)
 
+**2.0.0-nightly.6** actualiza los parches a Gen2Recomped **0.8.61** (`42aa3b81`).
+Amplía el menú CO-OP del título y la sala de conexión, añade presencia de visitantes en
+Discord, corrige las animaciones de Burbuja/Rayo Burbuja y emotes, y reequilibra los
+hallazgos del Pokémon acompañante. Incluye la ruleta de captura, sprites salvajes completos,
+arreglos de la entrada de los Altos Mandos y del táctil de nightly.4, y los parches de nightly.5.
+
 Las **2.0 nightly** son versiones de prueba en [Releases](https://github.com/Mochx07/PkMultiplayer/releases)
-(marcadas *Pre-release*); **la estable sigue siendo la 1.6.17 (protocolo 16)**. La nightly necesita **Gen2Recomped 0.8.60
+(marcadas *Pre-release*); **la estable sigue siendo la 1.6.17 (protocolo 16)**. La nightly necesita **Gen2Recomped 0.8.61
 o posterior**. Desde la **2.0.0-nightly.3**, la nightly 2.0 usa **protocolo 17** (no es compatible con 1.6.x; los dos jugadores deben
 usar nightly.3+).
 

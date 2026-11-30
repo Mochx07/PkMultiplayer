@@ -1,0 +1,58 @@
+== coop_smoke host
+[driver]	ok   host: the mod booted
+[driver]	ok   host: in the overworld
+[driver]	ok   host: patched src.battle.BattleState
+[driver]	ok   host: patched src.battle.Experience
+[driver]	ok   host: patched src.battle.MoveEffects
+[driver]	ok   host: patched src.battle.Targeting
+[driver]	ok   host: patched src.battle.TrainerAI
+[driver]	ok   host: patched src.battle.Weather
+[driver]	ok   host: patched src.core.DiscordPresence
+[driver]	ok   host: patched src.inventory.ItemEffects
+[driver]	ok   host: patched src.link.Protocol
+[driver]	ok   host: patched src.render.HudTiles
+[driver]	ok   host: patched src.render.TextBox
+[driver]	ok   host: patched src.script.Commands
+[driver]	ok   host: patched src.script.Gen2Daily
+[driver]	ok   host: patched src.script.ScriptRunner
+[driver]	ok   host: patched src.world.BugContest
+[driver]	ok   host: patched src.world.OverworldController
+[driver]	ok   host: hosting on 7966
+[driver]	ok   host: linked with TOBY
+[driver]	ok   host: the partner stands in New Bark Town
+[driver]	ok   host: chat crossed the link
+[driver]	ok   host: the start menu offers CO-OP ONLINE
+[driver]	ok   host: CHAT in the co-op menu opens the chat box
+[driver]	host: emote sheet modstorage/PkMultiplayer/gen2_emotes_drawn_v2.png
+[driver]	ok   host: the emote picker opens
+[driver]	ok   host: reached the action menu (menu)
+[driver]	ok   host: a co-op double is up
+[driver]	host done: 0 failures
+== coop_smoke guest
+[driver]	ok   guest: the mod booted
+[driver]	ok   guest: in the overworld
+[driver]	ok   guest: patched src.battle.BattleState
+[driver]	ok   guest: patched src.battle.Experience
+[driver]	ok   guest: patched src.battle.MoveEffects
+[driver]	ok   guest: patched src.battle.Targeting
+[driver]	ok   guest: patched src.battle.TrainerAI
+[driver]	ok   guest: patched src.battle.Weather
+[driver]	ok   guest: patched src.core.DiscordPresence
+[driver]	ok   guest: patched src.inventory.ItemEffects
+[driver]	ok   guest: patched src.link.Protocol
+[driver]	ok   guest: patched src.render.HudTiles
+[driver]	ok   guest: patched src.render.TextBox
+[driver]	ok   guest: patched src.script.Commands
+[driver]	ok   guest: patched src.script.Gen2Daily
+[driver]	ok   guest: patched src.script.ScriptRunner
+[driver]	ok   guest: patched src.world.BugContest
+[driver]	ok   guest: patched src.world.OverworldController
+[driver]	ok   guest: dialling 127.0.0.1:7966
+[driver]	ok   guest: linked with MOCHI
+[driver]	ok   guest: the partner stands in New Bark Town
+[driver]	ok   guest: chat crossed the link
+[driver]	ok   guest: the start menu offers CO-OP ONLINE
+[driver]	ok   guest: CHAT in the co-op menu opens the chat box
+[driver]	guest: emote sheet modstorage/PkMultiplayer/gen2_emotes_drawn_v2.png
+[driver]	ok   guest: the emote picker opens
+[driver]	guest done: 0 failures

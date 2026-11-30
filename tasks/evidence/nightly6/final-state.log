@@ -1,0 +1,40 @@
+## v2.0/nightly6-codex
+ M .modkitignore
+ M CHANGELOG.md
+ M README.md
+ M main.lua
+ M manifest.json
+?? tasks/NIGHTLY6-BRIEF.md
+?? tasks/REPORT-nightly6-codex.md
+?? tasks/evidence/nightly6/
+?? tasks/release-2.0.0-nightly.6.md
+ M .modkitignore
+ M CHANGELOG.md
+ M README.md
+ M main.lua
+ M manifest.json
+?? tasks/NIGHTLY6-BRIEF.md
+?? tasks/REPORT-nightly6-codex.md
+?? tasks/evidence/nightly6/base-integrity.log
+?? tasks/evidence/nightly6/coop/coop_smoke.guest.out
+?? tasks/evidence/nightly6/coop/coop_smoke.host.out
+?? tasks/evidence/nightly6/diff-check.log
+?? tasks/evidence/nightly6/final-state.log
+?? tasks/evidence/nightly6/git-add.log
+?? tasks/evidence/nightly6/git-commit.log
+?? tasks/evidence/nightly6/i18n.log
+?? tasks/evidence/nightly6/initial-state.log
+?? tasks/evidence/nightly6/pair-status.log
+?? tasks/evidence/nightly6/pair.log
+?? tasks/evidence/nightly6/patches.log
+?? tasks/evidence/nightly6/suite-count.log
+?? tasks/evidence/nightly6/suites.log
+?? tasks/evidence/nightly6/version.log
+?? tasks/release-2.0.0-nightly.6.md
+b59e0d8 feat: expand title CO-OP menu & CoopNewGame, Discord RPC visitor mode, fix Bubble/emote animations, rebalance follower finds, sync patches to Gen2Recomped 0.8.61
+ .modkitignore | 20 ++++++++++++++++++++
+ CHANGELOG.md  | 51 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ README.md     | 18 +++++++++++++++---
+ main.lua      |  2 +-
+ manifest.json |  4 ++--
+ 5 files changed, 89 insertions(+), 6 deletions(-)

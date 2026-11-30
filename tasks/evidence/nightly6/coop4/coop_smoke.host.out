@@ -1,0 +1,236 @@
+[info] version switch: dropped 0 cached image(s) so the new cache's own art is loaded rather than the last game's
+[warn] optional data module 'unown_puzzle' unavailable (feature disabled): module 'data.generated.unown_puzzle' not found:
+	no field package.preload['data.generated.unown_puzzle']
+	no 'data/generated/unown_puzzle' in LOVE game directories.
+	no file 'data/generated/unown_puzzle' in LOVE paths.
+	no file './data/generated/unown_puzzle.lua'
+	no file '/usr/share/luajit-2.1/data/generated/unown_puzzle.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/unown_puzzle.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/unown_puzzle/init.lua'
+	no file '/usr/share/lua/5.1/data/generated/unown_puzzle.lua'
+	no file '/usr/share/lua/5.1/data/generated/unown_puzzle/init.lua'
+	no file './data/generated/unown_puzzle.so'
+	no file '/usr/local/lib/lua/5.1/data/generated/unown_puzzle.so'
+	no file '/usr/lib/lua/5.1/data/generated/unown_puzzle.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no file './data.so'
+	no file '/usr/local/lib/lua/5.1/data.so'
+	no file '/usr/lib/lua/5.1/data.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no mod-compat alias for 'data.generated.unown_puzzle'
+[warn] optional data module 'unown_dex' unavailable (feature disabled): module 'data.generated.unown_dex' not found:
+	no field package.preload['data.generated.unown_dex']
+	no 'data/generated/unown_dex' in LOVE game directories.
+	no file 'data/generated/unown_dex' in LOVE paths.
+	no file './data/generated/unown_dex.lua'
+	no file '/usr/share/luajit-2.1/data/generated/unown_dex.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/unown_dex.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/unown_dex/init.lua'
+	no file '/usr/share/lua/5.1/data/generated/unown_dex.lua'
+	no file '/usr/share/lua/5.1/data/generated/unown_dex/init.lua'
+	no file './data/generated/unown_dex.so'
+	no file '/usr/local/lib/lua/5.1/data/generated/unown_dex.so'
+	no file '/usr/lib/lua/5.1/data/generated/unown_dex.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no file './data.so'
+	no file '/usr/local/lib/lua/5.1/data.so'
+	no file '/usr/lib/lua/5.1/data.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no mod-compat alias for 'data.generated.unown_dex'
+[warn] optional data module 'map_layouts' unavailable (feature disabled): module 'data.generated.map_layouts' not found:
+	no field package.preload['data.generated.map_layouts']
+	no 'data/generated/map_layouts' in LOVE game directories.
+	no file 'data/generated/map_layouts' in LOVE paths.
+	no file './data/generated/map_layouts.lua'
+	no file '/usr/share/luajit-2.1/data/generated/map_layouts.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/map_layouts.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/map_layouts/init.lua'
+	no file '/usr/share/lua/5.1/data/generated/map_layouts.lua'
+	no file '/usr/share/lua/5.1/data/generated/map_layouts/init.lua'
+	no file './data/generated/map_layouts.so'
+	no file '/usr/local/lib/lua/5.1/data/generated/map_layouts.so'
+	no file '/usr/lib/lua/5.1/data/generated/map_layouts.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no file './data.so'
+	no file '/usr/local/lib/lua/5.1/data.so'
+	no file '/usr/lib/lua/5.1/data.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no mod-compat alias for 'data.generated.map_layouts'
+[warn] optional data module 'map_tilesets' unavailable (feature disabled): module 'data.generated.map_tilesets' not found:
+	no field package.preload['data.generated.map_tilesets']
+	no 'data/generated/map_tilesets' in LOVE game directories.
+	no file 'data/generated/map_tilesets' in LOVE paths.
+	no file './data/generated/map_tilesets.lua'
+	no file '/usr/share/luajit-2.1/data/generated/map_tilesets.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/map_tilesets.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/map_tilesets/init.lua'
+	no file '/usr/share/lua/5.1/data/generated/map_tilesets.lua'
+	no file '/usr/share/lua/5.1/data/generated/map_tilesets/init.lua'
+	no file './data/generated/map_tilesets.so'
+	no file '/usr/local/lib/lua/5.1/data/generated/map_tilesets.so'
+	no file '/usr/lib/lua/5.1/data/generated/map_tilesets.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no file './data.so'
+	no file '/usr/local/lib/lua/5.1/data.so'
+	no file '/usr/lib/lua/5.1/data.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no mod-compat alias for 'data.generated.map_tilesets'
+[warn] optional data module 'map_scripts' unavailable (feature disabled): module 'data.generated.map_scripts' not found:
+	no field package.preload['data.generated.map_scripts']
+	no 'data/generated/map_scripts' in LOVE game directories.
+	no file 'data/generated/map_scripts' in LOVE paths.
+	no file './data/generated/map_scripts.lua'
+	no file '/usr/share/luajit-2.1/data/generated/map_scripts.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/map_scripts.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/map_scripts/init.lua'
+	no file '/usr/share/lua/5.1/data/generated/map_scripts.lua'
+	no file '/usr/share/lua/5.1/data/generated/map_scripts/init.lua'
+	no file './data/generated/map_scripts.so'
+	no file '/usr/local/lib/lua/5.1/data/generated/map_scripts.so'
+	no file '/usr/lib/lua/5.1/data/generated/map_scripts.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no file './data.so'
+	no file '/usr/local/lib/lua/5.1/data.so'
+	no file '/usr/lib/lua/5.1/data.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no mod-compat alias for 'data.generated.map_scripts'
+[warn] optional data module 'scenes' unavailable (feature disabled): module 'data.generated.scenes' not found:
+	no field package.preload['data.generated.scenes']
+	no 'data/generated/scenes' in LOVE game directories.
+	no file 'data/generated/scenes' in LOVE paths.
+	no file './data/generated/scenes.lua'
+	no file '/usr/share/luajit-2.1/data/generated/scenes.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/scenes.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/scenes/init.lua'
+	no file '/usr/share/lua/5.1/data/generated/scenes.lua'
+	no file '/usr/share/lua/5.1/data/generated/scenes/init.lua'
+	no file './data/generated/scenes.so'
+	no file '/usr/local/lib/lua/5.1/data/generated/scenes.so'
+	no file '/usr/lib/lua/5.1/data/generated/scenes.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no file './data.so'
+	no file '/usr/local/lib/lua/5.1/data.so'
+	no file '/usr/lib/lua/5.1/data.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no mod-compat alias for 'data.generated.scenes'
+[warn] optional data module 'save_layout' unavailable (feature disabled): module 'data.generated.save_layout' not found:
+	no field package.preload['data.generated.save_layout']
+	no 'data/generated/save_layout' in LOVE game directories.
+	no file 'data/generated/save_layout' in LOVE paths.
+	no file './data/generated/save_layout.lua'
+	no file '/usr/share/luajit-2.1/data/generated/save_layout.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/save_layout.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/save_layout/init.lua'
+	no file '/usr/share/lua/5.1/data/generated/save_layout.lua'
+	no file '/usr/share/lua/5.1/data/generated/save_layout/init.lua'
+	no file './data/generated/save_layout.so'
+	no file '/usr/local/lib/lua/5.1/data/generated/save_layout.so'
+	no file '/usr/lib/lua/5.1/data/generated/save_layout.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no file './data.so'
+	no file '/usr/local/lib/lua/5.1/data.so'
+	no file '/usr/lib/lua/5.1/data.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no mod-compat alias for 'data.generated.save_layout'
+[warn] optional data module 'songs' unavailable (feature disabled): module 'data.generated.songs' not found:
+	no field package.preload['data.generated.songs']
+	no 'data/generated/songs' in LOVE game directories.
+	no file 'data/generated/songs' in LOVE paths.
+	no file './data/generated/songs.lua'
+	no file '/usr/share/luajit-2.1/data/generated/songs.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/songs.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/songs/init.lua'
+	no file '/usr/share/lua/5.1/data/generated/songs.lua'
+	no file '/usr/share/lua/5.1/data/generated/songs/init.lua'
+	no file './data/generated/songs.so'
+	no file '/usr/local/lib/lua/5.1/data/generated/songs.so'
+	no file '/usr/lib/lua/5.1/data/generated/songs.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no file './data.so'
+	no file '/usr/local/lib/lua/5.1/data.so'
+	no file '/usr/lib/lua/5.1/data.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no mod-compat alias for 'data.generated.songs'
+[warn] optional data module 'gen3_frontier_speech' unavailable (feature disabled): module 'data.generated.gen3_frontier_speech' not found:
+	no field package.preload['data.generated.gen3_frontier_speech']
+	no 'data/generated/gen3_frontier_speech' in LOVE game directories.
+	no file 'data/generated/gen3_frontier_speech' in LOVE paths.
+	no file './data/generated/gen3_frontier_speech.lua'
+	no file '/usr/share/luajit-2.1/data/generated/gen3_frontier_speech.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/gen3_frontier_speech.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/gen3_frontier_speech/init.lua'
+	no file '/usr/share/lua/5.1/data/generated/gen3_frontier_speech.lua'
+	no file '/usr/share/lua/5.1/data/generated/gen3_frontier_speech/init.lua'
+	no file './data/generated/gen3_frontier_speech.so'
+	no file '/usr/local/lib/lua/5.1/data/generated/gen3_frontier_speech.so'
+	no file '/usr/lib/lua/5.1/data/generated/gen3_frontier_speech.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no file './data.so'
+	no file '/usr/local/lib/lua/5.1/data.so'
+	no file '/usr/lib/lua/5.1/data.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no mod-compat alias for 'data.generated.gen3_frontier_speech'
+[warn] optional data module 'gen3_trade_art' unavailable (feature disabled): module 'data.generated.gen3_trade_art' not found:
+	no field package.preload['data.generated.gen3_trade_art']
+	no 'data/generated/gen3_trade_art' in LOVE game directories.
+	no file 'data/generated/gen3_trade_art' in LOVE paths.
+	no file './data/generated/gen3_trade_art.lua'
+	no file '/usr/share/luajit-2.1/data/generated/gen3_trade_art.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/gen3_trade_art.lua'
+	no file '/usr/local/share/lua/5.1/data/generated/gen3_trade_art/init.lua'
+	no file '/usr/share/lua/5.1/data/generated/gen3_trade_art.lua'
+	no file '/usr/share/lua/5.1/data/generated/gen3_trade_art/init.lua'
+	no file './data/generated/gen3_trade_art.so'
+	no file '/usr/local/lib/lua/5.1/data/generated/gen3_trade_art.so'
+	no file '/usr/lib/lua/5.1/data/generated/gen3_trade_art.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no file './data.so'
+	no file '/usr/local/lib/lua/5.1/data.so'
+	no file '/usr/lib/lua/5.1/data.so'
+	no file '/usr/local/lib/lua/5.1/loadall.so'
+	no mod-compat alias for 'data.generated.gen3_trade_art'
+[info] generated data loaded (222 maps, 151 species, 165 moves)
+[info] gen3: FireRed specials served
+[warn] mod mods/examples ignored: no manifest.json
+[info] mods: host is generation 1 (red) -- mod.generation, mod.gameVersion and mod.host carry it
+[info] loaded mod Gen2Recomped-DramaticShapes 0.7.71 (newest file Gen2Recomped_DramaticShapes_0.7.56.zip, 2026-11-24 23:58:49Z)
+[info] loaded mod NUZLOCKE 1.0.0 (newest file .modkitignore, 2026-11-24 23:58:49Z)
+[warn] [PkMultiplayer] needs Your Gold / Silver / Crystal ROM (optional) at baseroms/johto.gbc; import it from the mods panel
+[info] [PkMultiplayer] patched src.render.TextBox: 2 functions (0 under another mod's wrapper, 0 from the cache), 0 locals
+[info] [PkMultiplayer] patched src.battle.BattleState: 74 functions (7 under another mod's wrapper, 0 from the cache), 1 locals
+[info] [PkMultiplayer] patched src.inventory.ItemEffects: 1 functions (0 under another mod's wrapper, 0 from the cache), 0 locals
+[info] [PkMultiplayer] patched src.script.ScriptRunner: 2 functions (0 under another mod's wrapper, 0 from the cache), 0 locals
+[info] [PkMultiplayer] patched src.battle.TrainerAI: 1 functions (0 under another mod's wrapper, 0 from the cache), 0 locals
+[info] [PkMultiplayer] patched src.battle.Targeting: 6 functions (0 under another mod's wrapper, 0 from the cache), 1 locals
+[info] [PkMultiplayer] patched src.battle.Weather: 1 functions (0 under another mod's wrapper, 0 from the cache), 0 locals
+[info] [PkMultiplayer] patched src.render.HudTiles: 1 functions (0 under another mod's wrapper, 0 from the cache), 0 locals
+[info] [PkMultiplayer] patched src.battle.MoveEffects: 1 functions (0 under another mod's wrapper, 0 from the cache), 0 locals
+[info] [PkMultiplayer] patched src.script.Commands: 3 functions (0 under another mod's wrapper, 0 from the cache), 1 locals
+[info] [PkMultiplayer] patched src.battle.Experience: 1 functions (0 under another mod's wrapper, 0 from the cache), 0 locals
+[info] [PkMultiplayer] patched src.world.OverworldController: 4 functions (0 under another mod's wrapper, 0 from the cache), 0 locals
+[info] [PkMultiplayer] PkMultiplayer 2.0.0-nightly.6 ready (patches built against Gen2Recomped 42aa3b81)
+[info] loaded mod PkMultiplayer 2.0.0-nightly.6 (newest file REPORT-nightly6-codex.md, 2026-11-30 02:10:24Z)
+[info] [PkMultiplayer] patched src.core.DiscordPresence: 2 functions (0 under another mod's wrapper, 0 from the cache), 2 locals
+[info] [PkMultiplayer] patched src.link.Protocol: 2 functions (0 under another mod's wrapper, 0 from the cache), 0 locals
+[debug] state stack: push IntroMovie (depth 1)
+[info] game loaded
+[info] display: 1024x768 units, 1024x768 px, fit scale 5 px/GB px
+[driver]	ok   host: the mod booted
+[info] SecondScreen: bridge symbols not found (ffi.load ok=true); second display disabled
+[warn] state stack: popping IntroMovie emptied the stack -- nothing will update or draw until something is pushed back
+[info] [PkMultiplayer] patched src.ui.Menu: 1 functions (0 under another mod's wrapper, 0 from the cache), 0 locals
+driver error: src/world/MapLoader.lua:120: unknown map: NEW_BARK_TOWN (not in the maps registry)
+Error: src/world/OverworldController.lua:17725: attempt to index field 'player' (a nil value)
+stack traceback:
+	[C]: in function 'pcall'
+	main.lua:1173: in function 'handler'
+	[love "boot.lua"]:352: in function '__index'
+	src/world/OverworldController.lua:17725: in function 'drawWorld'
+	mods/PkMultiplayer/lib/Hooks.lua:1743: in function 'drawWorld'
+	src/world/OverworldController.lua:16710: in function 'draw'
+	src/core/Game.lua:1168: in function 'drawStates'
+	src/core/Game.lua:1179: in function '_draw'
+	src/core/Game.lua:972: in function 'draw'
+	main.lua:762: in function 'draw'
+	main.lua:1319: in function <main.lua:1277>
+	[C]: in function 'xpcall'

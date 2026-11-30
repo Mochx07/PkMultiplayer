@@ -1,0 +1,16 @@
+$ git log -1 --format="%H %ad %s" --date=short
+b59e0d8c3151a92bc1b0e426bc077ab4a5492a8d 2026-11-28 feat: expand title CO-OP menu & CoopNewGame, Discord RPC visitor mode, fix Bubble/emote animations, rebalance follower finds, sync patches to Gen2Recomped 0.8.61
+$ python3 -c "import json; print(json.load(open(\"manifest.json\"))[\"version\"])"
+2.0.0-nightly.6
+$ python3 -c "import json; print(json.load(open(\"manifest.json\"))[\"game_version\"])"
+0.0.0-dev || 0.7.6 || >=0.8.61 <2.0.0
+$ grep MIN_ENGINE main.lua
+452:local MIN_ENGINE = "0.8.61"
+461:  local x, y, z = parts(MIN_ENGINE)
+465:        engine, MIN_ENGINE)
+468:      CM.engineTooOld = { have = engine, need = MIN_ENGINE }
+471:          pcall(CM.showStatus, string.format("Update Gen2Recomped to %s+ (you have %s)", MIN_ENGINE, engine), 8)
+$ grep base lib/patches/index.lua
+base = "42aa3b81"
+$ git -C ~/Downloads/PkMplayer-merge describe --tags 42aa3b81
+v0.8.61

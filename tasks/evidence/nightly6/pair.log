@@ -1,0 +1,3 @@
+PKM_BASE=/home/mochix/.cache/pkmultiplayer/base-42aa3b81
+PKM_VISIBLE unset; xvfb-run default; port=7961; identities=PkN6_codex_A/PkN6_codex_B
+driver=tests/drivers/coop_smoke.lua; version=gold

@@ -1,0 +1,89 @@
+NOTA: este archivo registra los commit intermedios y sus enmiendas; los hashes
+cortos que aparecen abajo NO son el definitivo. El hash final se entrega en el
+mensaje final de la sesión y se lee con `git log -1 --format=%H`.
+
+$ git status -sb (antes)
+## v2.0/nightly6-codex
+ M .modkitignore
+ M CHANGELOG.md
+ M README.md
+ M main.lua
+ M manifest.json
+?? tasks/NIGHTLY6-BRIEF.md
+?? tasks/REPORT-nightly6-codex.md
+?? tasks/evidence/nightly6/
+?? tasks/release-2.0.0-nightly.6.md
+$ git add -A
+git_add_exit=0
+$ git commit -m "release: prepare 2.0.0-nightly.6 for Gen2Recomped 0.8.61"
+[v2.0/nightly6-codex d88a22d] release: prepare 2.0.0-nightly.6 for Gen2Recomped 0.8.61
+ 60 files changed, 1685 insertions(+), 6 deletions(-)
+ create mode 100644 tasks/NIGHTLY6-BRIEF.md
+ create mode 100644 tasks/REPORT-nightly6-codex.md
+ create mode 100644 tasks/evidence/nightly6/base-integrity.log
+ create mode 100644 tasks/evidence/nightly6/commit-final.log
+ create mode 100644 tasks/evidence/nightly6/coop/coop_smoke.guest.out
+ create mode 100644 tasks/evidence/nightly6/coop/coop_smoke.host.out
+ create mode 100644 tasks/evidence/nightly6/coop2/coop_smoke.guest.out
+ create mode 100644 tasks/evidence/nightly6/coop2/coop_smoke.host.out
+ create mode 100644 tasks/evidence/nightly6/coop3/coop_smoke.guest.out
+ create mode 100644 tasks/evidence/nightly6/coop3/coop_smoke.host.out
+ create mode 100644 tasks/evidence/nightly6/coop4/coop_smoke.guest.out
+ create mode 100644 tasks/evidence/nightly6/coop4/coop_smoke.host.out
+ create mode 100644 tasks/evidence/nightly6/coop5/codex_touch_pair.guest.out
+ create mode 100644 tasks/evidence/nightly6/coop5/codex_touch_pair.host.out
+ create mode 100644 tasks/evidence/nightly6/coop6/host/00_field.png
+ create mode 100644 tasks/evidence/nightly6/coop6/host/01_menu_offline.png
+ create mode 100644 tasks/evidence/nightly6/coop7/coop_smoke.guest.out
+ create mode 100644 tasks/evidence/nightly6/coop7/coop_smoke.host.out
+ create mode 100644 tasks/evidence/nightly6/coop7/guest/1_overworld.png
+ create mode 100644 tasks/evidence/nightly6/coop7/guest/2_start_menu.png
+ create mode 100644 tasks/evidence/nightly6/coop7/guest/2b_coop_menu.png
+ create mode 100644 tasks/evidence/nightly6/coop7/guest/2c_chat.png
+ create mode 100644 tasks/evidence/nightly6/coop7/guest/2d_emotes.png
+ create mode 100644 tasks/evidence/nightly6/coop7/host/1_overworld.png
+ create mode 100644 tasks/evidence/nightly6/coop7/host/2_start_menu.png
+ create mode 100644 tasks/evidence/nightly6/coop7/host/2b_coop_menu.png
+ create mode 100644 tasks/evidence/nightly6/coop7/host/2c_chat.png
+ create mode 100644 tasks/evidence/nightly6/coop7/host/2d_emotes.png
+ create mode 100644 tasks/evidence/nightly6/coop7/host/3_double_menu.png
+ create mode 100644 tasks/evidence/nightly6/coop7/host/4_double_moves.png
+ create mode 100644 tasks/evidence/nightly6/coop7/host/5_double_turn_1.png
+ create mode 100644 tasks/evidence/nightly6/coop7/host/5_double_turn_2.png
+ create mode 100644 tasks/evidence/nightly6/coop7/host/5_double_turn_3.png
+ create mode 100644 tasks/evidence/nightly6/coop7/host/5_double_turn_4.png
+ create mode 100644 tasks/evidence/nightly6/coop7/host/5_double_turn_5.png
+ create mode 100644 tasks/evidence/nightly6/coop7/host/5_double_turn_6.png
+ create mode 100644 tasks/evidence/nightly6/diff-check.log
+ create mode 100644 tasks/evidence/nightly6/final-state.log
+ create mode 100644 tasks/evidence/nightly6/git-add.log
+ create mode 100644 tasks/evidence/nightly6/git-commit.log
+ create mode 100644 tasks/evidence/nightly6/i18n-final.log
+ create mode 100644 tasks/evidence/nightly6/i18n.log
+ create mode 100644 tasks/evidence/nightly6/initial-state.log
+ create mode 100644 tasks/evidence/nightly6/pair-final.log
+ create mode 100644 tasks/evidence/nightly6/pair-status.log
+ create mode 100644 tasks/evidence/nightly6/pair.log
+ create mode 100644 tasks/evidence/nightly6/patches-final.log
+ create mode 100644 tasks/evidence/nightly6/patches.log
+ create mode 100644 tasks/evidence/nightly6/suite-count.log
+ create mode 100644 tasks/evidence/nightly6/suites-final.log
+ create mode 100644 tasks/evidence/nightly6/suites.log
+ create mode 100644 tasks/evidence/nightly6/version-final.log
+ create mode 100644 tasks/evidence/nightly6/version.log
+ create mode 100644 tasks/evidence/nightly6/zip-final.log
+ create mode 100644 tasks/release-2.0.0-nightly.6.md
+git_commit_exit=0
+$ git log -1 --format="%H %s"
+d88a22dc23d4a2305901ffac9819418e12d17b3b release: prepare 2.0.0-nightly.6 for Gen2Recomped 0.8.61
+$ git status -sb (despues)
+## v2.0/nightly6-codex
+ M tasks/evidence/nightly6/commit-final.log
+
+$ git commit --amend --no-edit   (tras ignorar commit-final.log y actualizar el informe)
+[v2.0/nightly6-codex 0d76660] release: prepare 2.0.0-nightly.6 for Gen2Recomped 0.8.61
+ 60 files changed, 1754 insertions(+), 6 deletions(-)
+$ git log -1 --format='%H %s'
+0d766601e2da7cf65725c3fc801e6311050e81d6 release: prepare 2.0.0-nightly.6 for Gen2Recomped 0.8.61
+$ git status -sb
+## v2.0/nightly6-codex

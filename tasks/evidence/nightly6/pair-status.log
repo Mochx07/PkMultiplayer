@@ -1,0 +1,12 @@
+driver=tests/drivers/coop_smoke.lua
+port=7961
+identities=PkN6_codex_A/PkN6_codex_B
+PKM_VISIBLE=unset
+pair_session_exit_code=130 (interrupted after audio startup failed)
+host: driver_lines=0
+host: done_summary=False
+host: device_open_failed=True
+guest: driver_lines=0
+guest: done_summary=False
+guest: device_open_failed=True
+two_copy_runtime=NO COMPROBADO

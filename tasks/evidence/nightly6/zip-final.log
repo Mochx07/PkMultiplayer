@@ -1,0 +1,14 @@
+$ python3 tools/pack.py -o ...dist/PkMultiplayer-2.0.0-nightly.6.zip
+wrote /home/mochix/Downloads/pkm-nightly6/dist/PkMultiplayer-2.0.0-nightly.6.zip (103 files)
+$ ls -l ...zip
+-rw-r--r-- 1 mochix mochix 498043 nov 29 20:31 /home/mochix/Downloads/pkm-nightly6/dist/PkMultiplayer-2.0.0-nightly.6.zip
+$ sha256sum ...zip
+9ef63fa472811cfdd7f9f1b0ab9edd4eab1018c107609486e908c76a69599993  /home/mochix/Downloads/pkm-nightly6/dist/PkMultiplayer-2.0.0-nightly.6.zip
+$ unzip -Z1 ...zip | grep -E "^(tests/|tools/|tasks/|\\.git/)" || echo NONE
+NONE
+$ unzip -p ...zip manifest.json | python3 -c ...
+PkMultiplayer 2.0.0-nightly.6 0.0.0-dev || 0.7.6 || >=0.8.61 <2.0.0
+$ unzip -l ...zip | tail -3
+     6081  1980-01-01 00:00   src/render/MicroFont.lua
+---------                     -------
+  1527322                     103 files

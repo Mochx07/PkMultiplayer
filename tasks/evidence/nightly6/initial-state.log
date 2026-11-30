@@ -1,0 +1,60 @@
+## v2.0/nightly6-codex
+?? tasks/NIGHTLY6-BRIEF.md
+?? tasks/evidence/nightly6/
+commit b59e0d8c3151a92bc1b0e426bc077ab4a5492a8d
+Author: Mochx07 <256135680+Mochx07@users.noreply.github.com>
+Date:   Sat Nov 28 02:40:50 2026 -0600
+
+    feat: expand title CO-OP menu & CoopNewGame, Discord RPC visitor mode, fix Bubble/emote animations, rebalance follower finds, sync patches to Gen2Recomped 0.8.61
+{
+  "id": "PkMultiplayer",
+  "name": "PkMultiplayer (Online Co-op)",
+  "version": "2.0.0-nightly.5",
+  "api": 2,
+  "entry": "main.lua",
+  "profile": "overhaul",
+  "category": "MECHANIC",
+  "game_version": "0.0.0-dev || 0.7.6 || >=0.8.60 <2.0.0",
+  "priority": 100,
+  "dependencies": [],
+  "optional_dependencies": [],
+  "conflicts": [],
+  "permissions": [
+    "network",
+    "engine_internals"
+  ],
+  "affects_link": false,
+  "description": "Online co-op for Gold, Silver, Crystal, Red, Blue and Yellow: two players in one world over LAN, the game's Link Hub or a VPN (ZeroTier, Tailscale, Radmin, Hamachi, WireGuard). See each other walk and on the Town Map, chat (T) and emote (Y), live Gen 1 and Gen 2 story events together, catch together with timed throws, talk by voice, trade through the Cable Club (Time Capsule across Gen 1/2), have your lead Pokémon walk behind you, and fight trainers, gyms, rivals and legends as 2-vs-2 co-op doubles with touch support on mobile. Patches engine code: Gen 1 and Gen 2 only.",
+  "github": "Mochx07/PkMultiplayer",
+  "update_check": true,
+  "required_imports": [
+    {
+      "id": "johto_rom",
+      "name": "Your Gold / Silver / Crystal ROM (optional)",
+      "description": "Optional. Gives the co-op emotes and the trainers' \"!\" the cartridge's own bubbles, cut from your ROM on this device; without it they are drawn ones. A Crystal ROM also lets Gold and Silver show a partner who plays as Kris as Kris (walking, on the bike and in co-op battles). The mod works either way.",
+      "file": "baseroms/johto.gbc",
+      "format": "gb",
+      "size": 2097152,
+      "magic": [
+        "504f4b454d4f4e5f474c44",
+        "504f4b454d4f4e5f534c56",
+        "504d5f4352595354414c"
+      ],
+      "magic_offset": 308
+    }
+  ]
+}
+lib/patches/index.lua:5:  base = "42aa3b81",
+main.lua:452:local MIN_ENGINE = "0.8.60"
+main.lua:461:  local x, y, z = parts(MIN_ENGINE)
+main.lua:465:        engine, MIN_ENGINE)
+main.lua:468:      CM.engineTooOld = { have = engine, need = MIN_ENGINE }
+main.lua:471:          pcall(CM.showStatus, string.format("Update Gen2Recomped to %s+ (you have %s)", MIN_ENGINE, engine), 8)
+commit 42aa3b81312252b472cf9bf5ead4894b931cec2f
+Author:     UNDERdecoded <32251519+UNDERdecoded@users.noreply.github.com>
+AuthorDate: Tue Nov 24 18:58:49 2026 -0500
+Commit:     UNDERdecoded <32251519+UNDERdecoded@users.noreply.github.com>
+CommitDate: Tue Nov 24 18:58:49 2026 -0500
+
+    zelda and gamepad support fixes
+v0.8.61

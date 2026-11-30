@@ -1,0 +1,12 @@
+$ python3 tools/pack.py -o dist/PkMultiplayer-2.0.0-nightly.6.zip (tras el commit)
+wrote /home/mochix/Downloads/pkm-nightly6/dist/PkMultiplayer-2.0.0-nightly.6.zip (103 files)
+$ sha256sum ...zip
+9ef63fa472811cfdd7f9f1b0ab9edd4eab1018c107609486e908c76a69599993  /home/mochix/Downloads/pkm-nightly6/dist/PkMultiplayer-2.0.0-nightly.6.zip
+$ unzip -l ...zip | tail -3
+     6081  1980-01-01 00:00   src/render/MicroFont.lua
+---------                     -------
+  1527322                     103 files
+$ unzip -Z1 ...zip | grep -E "^(tests/|tools/|tasks/|\\.git/)" || echo NONE
+NONE
+$ diff de listas contra el repack anterior
+tasks/evidence/nightly6/commit-final.log
