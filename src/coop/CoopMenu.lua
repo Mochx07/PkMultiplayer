@@ -534,7 +534,7 @@ function CoopMenu:offlineRows()
       rows[#rows + 1] = { label = "HOST ONLINE", info = { "THE GAME'S LINK", "HUB FINDS A WAY:", "NO VPN NO PORTS" },
                           run = function()
         menu.errorMsg = nil
-        if CoopHub.host(menu.game) then
+        if CoopHub.host(menu.game, menu.port) then
           menu.stage = "hubHost"
         else
           menu.errorMsg = CoopHub.error or "FAILED TO HOST"

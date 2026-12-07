@@ -218,7 +218,7 @@ function CoopNewGame:roleRows()
     rows[#rows + 1] = { id = "hubHost", label = "HOST ONLINE", run = function()
       selfRef.errorMsg = nil
       selfRef.hubJoining = nil
-      if CoopHub.host(selfRef.game) then
+      if CoopHub.host(selfRef.game, selfRef.port) then
         selfRef.hubHosting = true
         selfRef.stage = "hubHost"
       else
@@ -359,7 +359,7 @@ function CoopNewGame:onNetMessage(msg)
   elseif msg.type == "net_disconnect" then
     if self.stage ~= "role" and self.stage ~= "ipEntry" then
       local net = CoopManager.net
-      self:resetToRole((net and net.error) or "DISCONNECTED")
+      self:resetToRole((net and net.error) or CoopManager.lastLinkError or "DISCONNECTED")
     end
     return false
   end
@@ -418,7 +418,7 @@ function CoopNewGame:update(dt)
         self:resetToRole(err or "CONNECTION FAILED")
       end
     elseif not net or net.closed then
-      self:resetToRole((net and net.error) or "CONNECTION FAILED")
+      self:resetToRole((net and net.error) or CoopManager.lastLinkError or "CONNECTION FAILED")
     end
   elseif self.stage == "hubHost" then
     if CoopManager.connected then

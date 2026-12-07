@@ -85,7 +85,7 @@ function CoopHub.takeOver(job, dropPeers)
   return h, address
 end
 
-function CoopHub.host(game)
+function CoopHub.host(game, port)
   if not CoopHub.available() then CoopHub.error = "NO LINK HUB IN THIS GAME" return false end
   CoopHub.cancel()
   local LinkState = require("src.link.LinkState")
@@ -95,7 +95,8 @@ function CoopHub.host(game)
   opts.maxPeers = 1
   opts.lanBeacon = false
   local CoopNet = require("src.coop.CoopNet")
-  opts.port = CoopNet.DEFAULT_PORT
+  -- the PORT row's number, when the player set one
+  opts.port = tonumber(port) or CoopNet.DEFAULT_PORT
   local ok, job = pcall(Connector.host, opts)
   if not ok or not job then
     CoopHub.error = "CAN'T HOST: " .. tostring(job)

@@ -472,6 +472,7 @@ end
 
 local function resetSession()
   CoopManager.capsule = false
+  CoopManager.sessionLinked = false
   -- a session that ends hands everyone their own clock back
   if CoopManager.timeOffsetSec ~= 0 or CoopManager.dayOffsetOverride ~= nil then
     CoopManager.timeOffsetSec = 0
@@ -848,6 +849,10 @@ end
 
 local function completeHandshake(ow)
   local wasConnected = CoopManager.connected
+  -- the same session picked back up after a drop (not a new link): it says
+  -- so once, and does not read the link's notices and rules out again
+  local pickedBackUp = not wasConnected and CoopManager.sessionLinked == true
+  CoopManager.sessionLinked = true
   CoopManager.connected = true
   if not wasConnected then
     -- each fresh link counts up: a feature that sent its state "once per
@@ -861,9 +866,14 @@ local function completeHandshake(ow)
   CoopManager.syncTimer = POS_INTERVAL_IDLE -- send our position right away
   CoopManager.net:markSynced()
   if not wasConnected then
-    CoopManager.showStatus(string.format("Linked with %s!", CoopManager.partner.name or "PARTNER"), 3)
-    playSound(getGame(ow), "Menu")
-    CoopManager.linkNotices()
+    if pickedBackUp then
+      CoopManager.showStatus(string.format("Reconnected with %s!", CoopManager.partner.name or "PARTNER"), 3)
+      playSound(getGame(ow), "Menu")
+    else
+      CoopManager.showStatus(string.format("Linked with %s!", CoopManager.partner.name or "PARTNER"), 3)
+      playSound(getGame(ow), "Menu")
+      CoopManager.linkNotices()
+    end
     -- the guest keeps the host on its JOIN list
     if not CoopManager.isHost and CoopManager.net then
       local ip, port = tostring(CoopManager.net.address or ""):match("^(%d+%.%d+%.%d+%.%d+):(%d+)$")
@@ -874,7 +884,7 @@ local function completeHandshake(ow)
   -- medicine handed over whose answer never came
   pcall(CoopManager.askHeldItems, getGame(ow))
   -- the host's rules are the session's rules
-  if CoopManager.isHost and not wasConnected then CoopManager.sendRules() end
+  if CoopManager.isHost and not wasConnected and not pickedBackUp then CoopManager.sendRules() end
 
   -- Host proposes the clock once per session when the two disagree
   local partnerTz = CoopManager.partner.timezone

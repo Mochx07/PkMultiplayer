@@ -627,6 +627,9 @@ function CoopBattle.initBattle(battle, localChosenMons, partnerChosenMons, partn
 
   battle.double = true
   battle.coopDouble = true
+  -- the engine's own per-cartridge catch and flee rules (0.8.62) read each
+  -- copy's own save and Pokemon: a co-op double rolls on the shared die only
+  battle.g2c120, battle.g2FleeRom = nil, nil
   battle.coopChosenMons = localChosenMons
   battle.coopPartnerAction = nil
 

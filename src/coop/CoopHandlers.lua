@@ -31,6 +31,8 @@ H.net_connect = function(ow, msg)
   -- both ends say hello as soon as the link is up; each hello is answered
   -- with a welcome, and either one completes the handshake
   if msg and msg.resumed == false then
+    -- another game (or partner): not a link picked back up
+    CoopManager.sessionLinked = false
     pcall(function() require("src.coop.CoopLink").onNewSession() end)
     pcall(function() require("src.coop.CoopBattle").onNewSession() end)
   end
@@ -40,6 +42,7 @@ end
 H.net_disconnect = function(ow, msg)
   local wasConnected = CoopManager.connected
   CoopManager.connected = false
+  if msg.reason ~= "lost" then CoopManager.sessionLinked = false end
   CoopManager.removePartnerNpc(ow)
   CoopManager.render = nil
   local okCB, CoopBattle = pcall(require, "src.coop.CoopBattle")
@@ -83,6 +86,9 @@ local function onHello(ow, msg)
       resetSession()
     end
     CoopManager.lastLinkError = bad
+    -- the guest's screens read the reason off the transport (the lobby, the
+    -- JOIN list): dropping the peer closed it without one
+    if CoopManager.net and not CoopManager.isHost then CoopManager.net.error = bad end
     return
   end
   applyPartnerInfo(msg)

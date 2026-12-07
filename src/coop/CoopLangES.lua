@@ -362,6 +362,7 @@ return {
 
   -- ------------------------------------------------- the status line
   ["Linked with %s!"] = "¡Enlazado con %s!",
+  ["Reconnected with %s!"] = "¡Reconectado con %s!",
   ["Link lost. Reconnecting..."] = "Enlace perdido. Reconectando...",
   ["%s left the session"] = "%s dejó la sesión",
   ["Host not found"] = "No se encontró al anfitrión",

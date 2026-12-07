@@ -66,7 +66,13 @@ CoopNet.DEFAULT_PORT = 7777
 -- Crystal's events into Gold
 -- 17 (nightly.3): the hello names the edition (CoopEditions.profile) and story
 -- events carry their source edition and edition tags (the version matrix)
-CoopNet.PROTOCOL = 17
+-- 18 (2.0.0): the session seat is guarded from the first coop_resume: a
+-- dialer on another protocol is told so by name before it can touch the
+-- live session, the title screen's boot save cannot take a seat, and a
+-- hello or welcome sent again over a flapping link replaces the one still
+-- waiting in the outbox instead of piling up behind it -- a v17 copy
+-- would not tell a mismatch apart from a drop
+CoopNet.PROTOCOL = 18
 CoopNet.CHANNELS = 2
 CoopNet.CH_RELIABLE = 0
 CoopNet.CH_FAST = 1
@@ -799,6 +805,15 @@ function CoopNet:send(msg, opts)
     local lost = table.remove(self.outbox, 1)
     CoopLog.error("NET", "outbox full: dropped unacknowledged " .. tostring(lost and lost.type))
   end
+  -- A HELLO SENT AGAIN REPLACES THE ONE STILL WAITING.  Over a link that
+  -- drops two or three times in the handshake, every try queued another
+  -- coop_hello / coop_welcome behind the last, and all of them were resent
+  -- to the partner on each resume.
+  if msg.type == "coop_hello" or msg.type == "coop_welcome" then
+    for i = #self.outbox, 1, -1 do
+      if self.outbox[i].type == msg.type then table.remove(self.outbox, i) end
+    end
+  end
   table.insert(self.outbox, { seq = out.seq, text = text, type = msg.type })
 
   if linked then
@@ -887,11 +902,17 @@ function CoopNet:linkQuality()
   return 1
 end
 
+-- this mod's version, as the options record main.lua keeps says it
+local function modVersion()
+  local o = package.loaded["pkmultiplayer.options"]
+  return tostring(o and o.version or "?")
+end
+
 function CoopNet:sendResume(peer)
   sendControl(peer, {
     type = "coop_resume", proto = CoopNet.PROTOCOL,
     session = self.localSession, peer = self.peerSession,
-    ack = self.recvSeq, id = self.identity,
+    ack = self.recvSeq, id = self.identity, ver = modVersion(),
   })
 end
 
@@ -946,6 +967,23 @@ end
 
 -- the coop_resume of `peer` (the live connection or the host's candidate)
 function CoopNet:onResume(peer, msg, t)
+  -- ANOTHER PROTOCOL NEVER TOUCHES A LIVE SESSION.  The mismatch is said by
+  -- name (the hello would say it later, but only after the dialer had
+  -- already taken the seat and emptied the outbox of a partner that is
+  -- coming back); an older copy sends no `proto` here and is left to the
+  -- hello as before.
+  if self.isHost and self.sessionActive and tonumber(msg.proto) ~= nil
+     and tonumber(msg.proto) ~= CoopNet.PROTOCOL then
+    CoopLog.warn("NET", "Turned away a connection on protocol " .. tostring(msg.proto))
+    sendControl(peer, { type = "coop_reject", reason = "PARTNER HAS V" .. modVersion():upper() })
+    pcall(peer.disconnect_later, peer, 4)
+    if peer == self.candidate then
+      self.candidate = nil
+    elseif peer == self.peer then
+      self.peer, self.paired, self.resumed = nil, false, false
+    end
+    return
+  end
   local continuation = self.peerSession ~= nil and msg.session == self.peerSession
                        and msg.peer == self.localSession
   -- while waiting for its partner, the host keeps the place for that save.
@@ -954,12 +992,15 @@ function CoopNet:onResume(peer, msg, t)
   -- with the boot save's id, and its next hello stamped the loaded save's,
   -- so its second reconnect was turned away as a stranger (log 2026-10-28
   -- 22:09:31 "Turned away a connection that is not the partner").
-  local waiting = self.isHost and self.sessionActive and self.peerId ~= nil
+  -- (a seat held for a session whose id was never learned is held all the
+  -- same: only the same session takes it back)
+  local waiting = self.isHost and self.sessionActive
+                  and (self.peerId ~= nil or self.peerSession ~= nil)
   -- a call that came in while the partner's link still looked alive takes
   -- its place only as the same session or the same save
   local overLive = self.isHost and peer == self.candidate and self.paired and self.resumed
                    and (t - self.lastHeartbeat) < CoopNet.STALL_TIMEOUT
-  if not continuation and ((waiting and msg.id ~= self.peerId)
+  if not continuation and ((waiting and (self.peerId == nil or msg.id ~= self.peerId))
                            or (overLive and (self.peerId == nil or msg.id ~= self.peerId))) then
     CoopLog.warn("NET", "Turned away a connection that is not the partner (" .. tostring(msg.id) .. ")")
     sendControl(peer, { type = "coop_busy" })
