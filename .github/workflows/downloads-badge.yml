@@ -1,0 +1,76 @@
+name: Update downloads badge
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  badge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: Generate total downloads SVG across all releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+
+          repo = os.environ["REPO"]
+          token = os.environ["GH_TOKEN"]
+          total = 0
+          page = 1
+          while True:
+              url = f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}"
+              req = urllib.request.Request(url, headers={
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "PkMultiplayer-Downloads-Badge",
+              })
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  items = json.loads(r.read().decode("utf-8"))
+              if not items:
+                  break
+              for rel in items:
+                  for asset in rel.get("assets", []):
+                      total += int(asset.get("download_count", 0))
+              if len(items) < 100:
+                  break
+              page += 1
+
+          val = f"{total:,}" if total < 10000 else f"{total/1000:.1f}k"
+          lw = 69
+          rw = max(31, 12 + len(val) * 7)
+          tw = lw + rw
+          lx = lw * 5 + 5
+          rx = lw * 10 + rw * 5 - 5
+          rlen = (rw - 10) * 10
+          svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{tw}" height="20" role="img" aria-label="downloads: {val}"><title>downloads: {val}</title><linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient><clipPath id="r"><rect width="{tw}" height="20" rx="3" fill="#fff"/></clipPath><g clip-path="url(#r)"><rect width="{lw}" height="20" fill="#555"/><rect x="{lw}" width="{rw}" height="20" fill="#007ec6"/><rect width="{tw}" height="20" fill="url(#s)"/></g><g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110"><text aria-hidden="true" x="{lx}" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)" textLength="590">downloads</text><text x="{lx}" y="140" transform="scale(.1)" fill="#fff" textLength="590">downloads</text><text aria-hidden="true" x="{rx}" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)" textLength="{rlen}">{val}</text><text x="{rx}" y="140" transform="scale(.1)" fill="#fff" textLength="{rlen}">{val}</text></g></svg>'''
+          os.makedirs("img", exist_ok=True)
+          with open("img/downloads.svg", "w", encoding="utf-8") as f:
+              f.write(svg)
+          print(f"Total downloads across all releases: {total} -> img/downloads.svg ({val})")
+          PY
+
+      - name: Commit updated badge if changed
+        run: |
+          if git diff --quiet img/downloads.svg && [ -z "$(git status --porcelain img/downloads.svg)" ]; then
+            echo "No change in download count."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img/downloads.svg
+          git commit -m "chore: update total downloads badge"
+          git push origin gh-pages

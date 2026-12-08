@@ -7,7 +7,7 @@ Crystal and Red, Blue, Yellow with a friend, in the same world.</b></p>
 
 <p align="center">
   <a href="https://github.com/Mochx07/PkMultiplayer/releases/latest"><img alt="Latest release v2.0.0" src="docs/img/badges/release.svg"></a>
-  <a href="https://github.com/Mochx07/PkMultiplayer/releases"><img alt="Downloads" src="https://badgen.net/github/assets-dl/Mochx07/PkMultiplayer?label=downloads&color=blue"></a>
+  <a href="https://github.com/Mochx07/PkMultiplayer/releases"><img alt="Downloads" src="https://mochx07.github.io/PkMultiplayer/img/downloads.svg"></a>
   <a href="https://github.com/UNDERdecoded/Gen2Recomped"><img alt="Gen2Recomped 0.8.62+" src="docs/img/badges/gen2recomped.svg"></a>
   <img alt="Protocol 18" src="docs/img/badges/protocol.svg">
   <img alt="2 players" src="docs/img/badges/players.svg">
