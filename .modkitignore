@@ -58,12 +58,18 @@ tests/pack_contents.lua
 tools/anim_viewer_app/main.lua
 
 # imágenes del README (GitHub), no van en el mod
-docs/img/coop.gif
-docs/img/emotes.png
-docs/img/dobles.png
-docs/img/menu-coop.png
-docs/img/chat.png
-docs/img/coop-menu-en.png
+docs/img/coop-2.0.gif
+docs/img/emotes-2.0.png
+docs/img/dobles-2.0.png
+docs/img/menu-coop-2.0.png
+docs/img/chat-2.0.png
+docs/img/coop-menu-en-2.0.png
+docs/img/badges/release.svg
+docs/img/badges/gen2recomped.svg
+docs/img/badges/protocol.svg
+docs/img/badges/players.svg
+docs/img/badges/language.svg
+docs/img/badges/license.svg
 .github/ISSUE_TEMPLATE/bug_report.yml
 .github/ISSUE_TEMPLATE/config.yml
 
@@ -234,5 +240,5 @@ tasks/evidence/nightly6/zip-repack.log
 # 2.0.0 release preparation (development only)
 tasks/release-2.0.0.md
 tests/drivers/showcase_200.lua
-docs/img/catch-2v1.png
-docs/img/roulette.png
+docs/img/catch-2v1-2.0.png
+docs/img/roulette-2.0.png

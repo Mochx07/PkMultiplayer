@@ -6,13 +6,13 @@
 Crystal and Red, Blue, Yellow with a friend, in the same world.</b></p>
 
 <p align="center">
-  <a href="https://github.com/Mochx07/PkMultiplayer/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Mochx07/PkMultiplayer?label=release&color=39ff88"></a>
-  <a href="https://github.com/Mochx07/PkMultiplayer/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Mochx07/PkMultiplayer/total"></a>
-  <a href="https://github.com/UNDERdecoded/Gen2Recomped"><img alt="Gen2Recomped 0.8.62+" src="https://img.shields.io/badge/Gen2Recomped-0.8.62%2B-blue"></a>
-  <img alt="Protocol 18" src="https://img.shields.io/badge/protocol-18-2f8f3f">
-  <img alt="2 players" src="https://img.shields.io/badge/players-2%20(%2B4%20visitors)-orange">
-  <img alt="English and Spanish" src="https://img.shields.io/badge/language-EN%20%7C%20ES-lightgrey">
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-green"></a>
+  <a href="https://github.com/Mochx07/PkMultiplayer/releases/latest"><img alt="Latest release v2.0.0" src="docs/img/badges/release.svg"></a>
+  <a href="https://github.com/Mochx07/PkMultiplayer/releases"><img alt="Downloads" src="https://badgen.net/github/assets-dl/Mochx07/PkMultiplayer?label=downloads&color=blue"></a>
+  <a href="https://github.com/UNDERdecoded/Gen2Recomped"><img alt="Gen2Recomped 0.8.62+" src="docs/img/badges/gen2recomped.svg"></a>
+  <img alt="Protocol 18" src="docs/img/badges/protocol.svg">
+  <img alt="2 players" src="docs/img/badges/players.svg">
+  <img alt="English and Spanish" src="docs/img/badges/language.svg">
+  <a href="LICENSE"><img alt="MIT license" src="docs/img/badges/license.svg"></a>
 </p>
 
 <p align="center">English · <a href="#espanol">Español</a> · <a href="https://mochx07.github.io/PkMultiplayer/">Website</a> · <a href="https://mochx07.github.io/PkMultiplayer/showcase.html">2.0 Interactive Tour</a></p>
@@ -29,16 +29,16 @@ It is a **mod** for the official [Gen2Recomped](https://github.com/UNDERdecoded/
 no fork of the game to download, just this zip.
 
 <p align="center">
-  <img src="docs/img/coop.gif" alt="MOCHI and DUKEY walk through New Bark Town with followers and emotes, chat live, throw Poké Balls together with the roulette, and fight a 2-vs-2 double battle" width="512">
+  <img src="docs/img/coop-2.0.gif" alt="MOCHI and DUKEY walk through New Bark Town with followers and emotes, chat live, throw Poké Balls together with the roulette, and fight a 2-vs-2 double battle" width="512">
 </p>
 
 | 2-vs-2 double battles | Followers, emotes and partner tag |
 |---|---|
-| <img src="docs/img/dobles.png" alt="Co-op 2-vs-2 double battle with P1 Cyndaquil, P2 Totodile and DUKEY's move plan" width="360"> | <img src="docs/img/emotes.png" alt="MOCHI and DUKEY in New Bark Town with Totodile and Cyndaquil following and emote bubbles" width="360"> |
+| <img src="docs/img/dobles-2.0.png" alt="Co-op 2-vs-2 double battle with P1 Cyndaquil, P2 Totodile and DUKEY's move plan" width="360"> | <img src="docs/img/emotes-2.0.png" alt="MOCHI and DUKEY in New Bark Town with Totodile and Cyndaquil following and emote bubbles" width="360"> |
 | **2-vs-1 wild timed joint catch** | **Synchronized catch roulette** |
-| <img src="docs/img/catch-2v1.png" alt="2-vs-1 wild co-op battle with closing aim ring for a joint Poké Ball throw" width="360"> | <img src="docs/img/roulette.png" alt="Synchronized roulette between MOCHI and DUKEY deciding who keeps the caught Pokémon" width="360"> |
+| <img src="docs/img/catch-2v1-2.0.png" alt="2-vs-1 wild co-op battle with closing aim ring for a joint Poké Ball throw" width="360"> | <img src="docs/img/roulette-2.0.png" alt="Synchronized roulette between MOCHI and DUKEY deciding who keeps the caught Pokémon" width="360"> |
 | **Co-op menu** | **Live chat** |
-| <img src="docs/img/coop-menu-en.png" alt="Co-op menu linked with DUKEY showing ping, chat, emote, ready, warp, partner, Pokédex and rules" width="360"> | <img src="docs/img/chat.png" alt="Live chat box with messages between MOCHI and DUKEY" width="360"> |
+| <img src="docs/img/coop-menu-en-2.0.png" alt="Co-op menu linked with DUKEY showing ping, chat, emote, ready, warp, partner, Pokédex and rules" width="360"> | <img src="docs/img/chat-2.0.png" alt="Live chat box with messages between MOCHI and DUKEY" width="360"> |
 
 ### What's new in 2.0
 
@@ -306,7 +306,7 @@ El mod habla español: MODS -> PkMultiplayer -> OPTIONS -> **LANGUAGE / IDIOMA**
 el idioma del juego en el launcher; **ESPANOL** lo fija). Para ver tildes y ñ en píxeles, instala
 también un mod de glifos españoles; sin él, el texto sale sin tildes.
 
-<p align="center"><img src="docs/img/menu-coop.png" alt="Menú co-op en español enlazado con DUKEY" width="360"></p>
+<p align="center"><img src="docs/img/menu-coop-2.0.png" alt="Menú co-op en español enlazado con DUKEY" width="360"></p>
 
 ## Emotes originales (opcional)
 
