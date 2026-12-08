@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PkMultiplayer 2.0 — Interactive Mini-Presentation (MOCHI &amp; DUKEY)</title>
+<meta name="description" content="Interactive 5-slide presentation showcasing PkMultiplayer 2.0 official release starring MOCHI and DUKEY: shared Kanto and Johto worlds, Link Hub without VPN, Protocol 18, timed joint catch roulette and 2-vs-2 double battles.">
+<link rel="canonical" href="https://mochx07.github.io/PkMultiplayer/showcase.html">
+<meta name="theme-color" content="#0f380f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PkMultiplayer 2.0 — Interactive Mini-Presentation">
+<meta property="og:description" content="5 slides showing PkMultiplayer 2.0 starring MOCHI and DUKEY on Gen2Recomped 0.8.62+.">
+<meta property="og:image" content="https://mochx07.github.io/PkMultiplayer/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<style>
+  :root {
+    --bg: #e3edc5;
+    --paper: #f6faea;
+    --ink: #0f380f;
+    --ink-2: #306230;
+    --accent: #2f8f3f;
+    --accent-ink: #ffffff;
+    --line: #8bac0f;
+    --shadow: rgba(15, 56, 15, 0.22);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1f0d;
+      --paper: #142a14;
+      --ink: #dcefb7;
+      --ink-2: #a9c47a;
+      --accent: #4db85c;
+      --accent-ink: #081508;
+      --line: #4f7a2a;
+      --shadow: rgba(0, 0, 0, 0.5);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+  a { color: var(--accent); }
+  .topbar {
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 16px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-weight: 800;
+    font-size: 18px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn:hover:not(:disabled) { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  main.deck {
+    flex: 1;
+    max-width: 980px;
+    width: 100%;
+    margin: 8px auto 20px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .stage {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 6px 6px 0 var(--shadow);
+    padding: 24px;
+  }
+  .slide { display: none; }
+  .slide.active { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; }
+  .kicker {
+    display: inline-block;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--bg);
+    margin-bottom: 10px;
+  }
+  .slide h1, .slide h2 {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 3.2vw, 30px);
+    line-height: 1.2;
+  }
+  .slide p.lead { margin: 0 0 14px; color: var(--ink-2); }
+  .slide ul { margin: 0 0 16px; padding-left: 20px; }
+  .slide li { margin: 6px 0; }
+  .media { display: grid; gap: 12px; }
+  .media.dual { grid-template-columns: 1fr 1fr; }
+  .media figure { margin: 0; }
+  .media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    border: 3px solid var(--ink);
+    border-radius: 6px;
+    background: #000;
+  }
+  .media figcaption {
+    font-size: 13px;
+    color: var(--ink-2);
+    text-align: center;
+    margin-top: 6px;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 2px dashed var(--line);
+    flex-wrap: wrap;
+  }
+  .dots { display: flex; gap: 8px; align-items: center; }
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--bg);
+    padding: 0;
+    cursor: pointer;
+  }
+  .dot[aria-current="step"] { background: var(--accent); transform: scale(1.15); }
+  .counter {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .hint {
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-2);
+    margin: 12px 0 0;
+  }
+  .slide-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  @media (max-width: 760px) {
+    .slide.active { grid-template-columns: 1fr; }
+    .stage { padding: 16px; }
+    .media.dual { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">PkMultiplayer 2.0</a>
+  <div class="top-actions">
+    <button type="button" class="btn" id="langToggle" aria-label="Switch language">Español</button>
+    <a class="btn" href="index.html" id="backLink">Back to Home</a>
+    <a class="btn primary" href="https://github.com/Mochx07/PkMultiplayer/releases/latest" id="dlTop">Download v2.0.0</a>
+  </div>
+</header>
+
+<main class="deck" aria-label="PkMultiplayer 2.0 Interactive Presentation">
+  <div class="stage" id="stage" tabindex="0">
+
+    <!-- Slide 1 -->
+    <section class="slide active" data-slide="0" aria-label="Slide 1">
+      <div>
+        <span class="kicker" data-en="Slide 1 / 5 · Shared World" data-es="Diapositiva 1 / 5 · Mundo compartido">Slide 1 / 5 · Shared World</span>
+        <h1 data-en="MOCHI &amp; DUKEY: Two Trainers, One World" data-es="MOCHI y DUKEY: Dos entrenadores, un solo mundo">MOCHI &amp; DUKEY: Two Trainers, One World</h1>
+        <p class="lead" data-en="Walk through Johto and Kanto side by side with your lead Pokémon following behind you, live chat and emotes." data-es="Recorran Johto y Kanto codo a codo con su Pokémon acompañante detrás, chat en vivo y emotes.">Walk through Johto and Kanto side by side with your lead Pokémon following behind you, live chat and emotes.</p>
+        <ul>
+          <li data-en="Real-time partner avatar, signal bars, Town Map head and edge direction arrow." data-es="Avatar del compañero en tiempo real, barras de señal, cabeza en el Mapa y flecha en el borde.">Real-time partner avatar, signal bars, Town Map head and edge direction arrow.</li>
+          <li data-en="HGSS-style walking followers with shiny sparkles and friendship item finds — in Gen 2 and Red/Blue." data-es="Pokémon acompañante estilo HGSS con destellos shiny y hallazgos de objetos en Gen 2 y Rojo/Azul.">HGSS-style walking followers with shiny sparkles and friendship item finds — in Gen 2 and Red/Blue.</li>
+          <li data-en="Live chat (T), solo and partner emotes (Y), plus up to 4 extra visitors walking in your world." data-es="Chat en vivo (T), emotes en pareja o en solitario (Y) y hasta 4 visitantes extra en tu partida.">Live chat (T), solo and partner emotes (Y), plus up to 4 extra visitors walking in your world.</li>
+        </ul>
+      </div>
+      <div class="media dual">
+        <figure>
+          <img src="img/emotes.png" width="480" height="432" fetchpriority="high" alt="MOCHI and DUKEY in New Bark Town with Totodile and Cyndaquil followers and emote bubbles">
+          <figcaption data-en="Followers &amp; emotes with DUKEY" data-es="Acompañantes y emotes con DUKEY">Followers &amp; emotes with DUKEY</figcaption>
+        </figure>
+        <figure>
+          <img src="img/chat.png" width="480" height="432" fetchpriority="high" alt="Live chat between MOCHI and DUKEY">
+          <figcaption data-en="Live chat between MOCHI &amp; DUKEY" data-es="Chat en vivo entre MOCHI y DUKEY">Live chat between MOCHI &amp; DUKEY</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" data-slide="1" aria-label="Slide 2">
+      <div>
+        <span class="kicker" data-en="Slide 2 / 5 · Networking &amp; Protocol 18" data-es="Diapositiva 2 / 5 · Red y Protocolo 18">Slide 2 / 5 · Networking &amp; Protocol 18</span>
+        <h2 data-en="Official Link Hub &amp; Protocol 18" data-es="Link Hub oficial y Protocolo 18">Official Link Hub &amp; Protocol 18</h2>
+        <p class="lead" data-en="Connect online without a VPN via HOST ONLINE, over LAN, or over ZeroTier, Tailscale, Radmin, Hamachi and WireGuard." data-es="Conéctense online sin VPN con HOST ONLINE, en red local o con ZeroTier, Tailscale, Radmin, Hamachi y WireGuard.">Connect online without a VPN via HOST ONLINE, over LAN, or over ZeroTier, Tailscale, Radmin, Hamachi and WireGuard.</p>
+        <ul>
+          <li data-en="Protocol 18 rejects version mismatches immediately with a clear reason without disturbing active sessions." data-es="El Protocolo 18 rechaza versiones distintas al instante con el motivo exacto sin romper sesiones activas.">Protocol 18 rejects version mismatches immediately with a clear reason without disturbing active sessions.</li>
+          <li data-en="Transient network drops resume cleanly with a single notice instead of spamming banners, and lock the partner seat." data-es="Los microcortes se recuperan solos con un único aviso sin repetir carteles y protegiendo el asiento del compañero.">Transient network drops resume cleanly with a single notice instead of spamming banners, and lock the partner seat.</li>
+          <li data-en="Custom PORT support on Link Hub plus a compact 9-row menu showing live ping, rules, Pokédex and partner actions." data-es="Puerto personalizado en Link Hub y menú compacto de 9 filas con ping en vivo, reglas, Pokédex y acciones del compañero.">Custom PORT support on Link Hub plus a compact 9-row menu showing live ping, rules, Pokédex and partner actions.</li>
+        </ul>
+      </div>
+      <div class="media">
+        <figure>
+          <img id="menuImg" src="img/coop-menu-en.png" width="480" height="432" loading="lazy" decoding="async" alt="Co-op menu linked with DUKEY">
+          <figcaption data-en="Co-op menu linked with DUKEY (EN / ES)" data-es="Menú co-op enlazado con DUKEY (EN / ES)">Co-op menu linked with DUKEY (EN / ES)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-slide="2" aria-label="Slide 3">
+      <div>
+        <span class="kicker" data-en="Slide 3 / 5 · Wild Co-op &amp; Roulette" data-es="Diapositiva 3 / 5 · Salvajes y Ruleta">Slide 3 / 5 · Wild Co-op &amp; Roulette</span>
+        <h2 data-en="2-vs-1 Wild Battles &amp; Catch Roulette" data-es="Salvajes 2 contra 1 y Ruleta de Captura">2-vs-1 Wild Battles &amp; Catch Roulette</h2>
+        <p class="lead" data-en="Team up against full-scale wild Pokémon, time your Poké Ball throws together, and let the synchronized roulette break ties." data-es="Únanse contra salvajes a escala completa, lancen Poké Balls al unísono y dejen que la ruleta sincronizada decida el empate.">Team up against full-scale wild Pokémon, time your Poké Ball throws together, and let the synchronized roulette break ties.</p>
+        <ul>
+          <li data-en="Full 1-vs-1 wild sprite scale and deterministic shared RNG on Gen2Recomped 0.8.62." data-es="Sprites salvajes a tamaño completo de 1 contra 1 y RNG compartido determinista en Gen2Recomped 0.8.62.">Full 1-vs-1 wild sprite scale and deterministic shared RNG on Gen2Recomped 0.8.62.</li>
+          <li data-en="Throwing Balls on the same turn triggers a closing timing ring for up to x3 catch rate." data-es="Lanzar Balls en el mismo turno activa el aro de puntería sincronizado con hasta x3 de captura.">Throwing Balls on the same turn triggers a closing timing ring for up to x3 catch rate.</li>
+          <li data-en="After capture, both pick WHO KEEPS IT? — when MOCHI and DUKEY both claim it, a synchronized ROULETTE! settles it fairly." data-es="Al atraparlo eligen ¿QUIÉN SE LO QUEDA? Si MOCHI y DUKEY lo quieren, la ¡RULETA! sincronizada decide en ambos juegos.">After capture, both pick WHO KEEPS IT? — when MOCHI and DUKEY both claim it, a synchronized ROULETTE! settles it fairly.</li>
+        </ul>
+      </div>
+      <div class="media dual">
+        <figure>
+          <img src="img/catch-2v1.png" width="480" height="432" loading="lazy" decoding="async" alt="2-vs-1 wild co-op battle with closing aim ring">
+          <figcaption data-en="Timed joint throw ring" data-es="Aro de lanzamiento conjunto">Timed joint throw ring</figcaption>
+        </figure>
+        <figure>
+          <img src="img/roulette.png" width="480" height="432" loading="lazy" decoding="async" alt="Synchronized roulette between MOCHI and DUKEY">
+          <figcaption data-en="ROULETTE! MOCHI vs DUKEY" data-es="¡RULETA! MOCHI vs DUKEY">ROULETTE! MOCHI vs DUKEY</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide" data-slide="3" aria-label="Slide 4">
+      <div>
+        <span class="kicker" data-en="Slide 4 / 5 · Lockstep Combat" data-es="Diapositiva 4 / 5 · Combate Lockstep">Slide 4 / 5 · Lockstep Combat</span>
+        <h2 data-en="2-vs-2 Double Battles in Lockstep" data-es="Combates Dobles 2 contra 2 en Lockstep">2-vs-2 Double Battles in Lockstep</h2>
+        <p class="lead" data-en="Fight trainers, rivals, Gym Leaders, the Elite Four and Crystal's Battle Tower together under HeartGold/SoulSilver doubles rules." data-es="Peleen contra entrenadores, rivales, Líderes de Gimnasio, el Alto Mando y la Torre de Batalla de Cristal con reglas HGSS.">Fight trainers, rivals, Gym Leaders, the Elite Four and Crystal's Battle Tower together under HeartGold/SoulSilver doubles rules.</p>
+        <ul>
+          <li data-en="See your partner's planned move and target right in the corner before locking your own turn." data-es="Mira el ataque y objetivo elegidos por tu compañero en la esquina antes de confirmar tu turno.">See your partner's planned move and target right in the corner before locking your own turn.</li>
+          <li data-en="Fixed move animations land on real sprite bounds; live level-up cards and post-battle KO/EXP summaries track both teams." data-es="Animaciones ajustadas al sprite real, tarjetas de subida de nivel en vivo y resumen de K.O. y EXP al terminar.">Fixed move animations land on real sprite bounds; live level-up cards and post-battle KO/EXP summaries track both teams.</li>
+          <li data-en="Battle reconnect overlay keeps matches waiting safely if a link drops, with crisp aligned typography." data-es="Si cae el enlace en combate, el aviso de reconexión espera sin rendirse y con texto perfectamente alineado.">Battle reconnect overlay keeps matches waiting safely if a link drops, with crisp aligned typography.</li>
+        </ul>
+      </div>
+      <div class="media">
+        <figure>
+          <img src="img/dobles.png" width="480" height="432" loading="lazy" decoding="async" alt="2-vs-2 co-op double battle showing P1 Cyndaquil, P2 Totodile and DUKEY's WATER GUN plan">
+          <figcaption data-en="2-vs-2 doubles with DUKEY's WATER GUN plan" data-es="Dobles 2v2 viendo el plan WATER GUN de DUKEY">2-vs-2 doubles with DUKEY's WATER GUN plan</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" data-slide="4" aria-label="Slide 5">
+      <div>
+        <span class="kicker" data-en="Slide 5 / 5 · Ready for 2.0.0" data-es="Diapositiva 5 / 5 · Listo para 2.0.0">Slide 5 / 5 · Ready for 2.0.0</span>
+        <h2 data-en="Kanto + Johto, Voice Chat &amp; Mobile Touch" data-es="Kanto + Johto, Voz y Táctil Móvil">Kanto + Johto, Voice Chat &amp; Mobile Touch</h2>
+        <p class="lead" data-en="One zip brings full co-op across Gold, Silver, Crystal, Red, Blue and Yellow on Gen2Recomped 0.8.62+." data-es="Un solo zip lleva el co-op completo a Oro, Plata, Cristal, Rojo, Azul y Amarillo en Gen2Recomped 0.8.62+.">One zip brings full co-op across Gold, Silver, Crystal, Red, Blue and Yellow on Gen2Recomped 0.8.62+.</p>
+        <ul>
+          <li data-en="Edition Matrix &amp; Time Capsule: play mixed editions or link Gen 1 with Gen 2 for chat, emotes and trades." data-es="Matriz de ediciones y Cápsula del Tiempo: juega ediciones mezcladas o enlaza Gen 1 con Gen 2.">Edition Matrix &amp; Time Capsule: play mixed editions or link Gen 1 with Gen 2 for chat, emotes and trades.</li>
+          <li data-en="Proximity Voice Chat (V / R or open mic), full phone touch controls, Soul Link, Linked Day-Care and VS Bo3 / ELO / Replays." data-es="Chat de voz por distancia (V / R o micro abierto), táctil completo en móvil, Soul Link, Guardería unida y VS Bo3 / ELO / Repeticiones.">Proximity Voice Chat (V / R or open mic), full phone touch controls, Soul Link, Linked Day-Care and VS Bo3 / ELO / Replays.</li>
+          <li data-en="Free, open-source MIT mod — drop PkMultiplayer-2.0.0.zip into Gen2Recomped 0.8.62+ and play." data-es="Mod gratuito MIT de código abierto: importa PkMultiplayer-2.0.0.zip en Gen2Recomped 0.8.62+ y a jugar.">Free, open-source MIT mod — drop PkMultiplayer-2.0.0.zip into Gen2Recomped 0.8.62+ and play.</li>
+        </ul>
+        <div class="slide-cta">
+          <a class="btn primary" href="https://github.com/Mochx07/PkMultiplayer/releases/latest" data-en="Download PkMultiplayer 2.0.0" data-es="Descargar PkMultiplayer 2.0.0">Download PkMultiplayer 2.0.0</a>
+          <a class="btn" href="index.html" data-en="Full Guide &amp; FAQ" data-es="Guía completa y FAQ">Full Guide &amp; FAQ</a>
+        </div>
+      </div>
+      <div class="media">
+        <figure>
+          <img src="img/coop.gif" width="480" height="432" loading="lazy" decoding="async" alt="Animated highlight reel of PkMultiplayer 2.0 starring MOCHI and DUKEY">
+          <figcaption data-en="PkMultiplayer 2.0 in motion (MOCHI &amp; DUKEY)" data-es="PkMultiplayer 2.0 en movimiento (MOCHI y DUKEY)">PkMultiplayer 2.0 in motion (MOCHI &amp; DUKEY)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="controls" aria-label="Slide navigation">
+      <button type="button" class="btn" id="prevBtn">Previous</button>
+      <div class="dots" id="dots" role="tablist" aria-label="Select slide"></div>
+      <span class="counter" id="counter">1 / 5</span>
+      <button type="button" class="btn primary" id="nextBtn">Next</button>
+    </nav>
+  </div>
+  <p class="hint" id="hintText">Use Left/Right arrow keys, swipe, or click the dots to navigate.</p>
+</main>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var dotsEl = document.getElementById("dots");
+  var counterEl = document.getElementById("counter");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var langToggle = document.getElementById("langToggle");
+  var backLink = document.getElementById("backLink");
+  var dlTop = document.getElementById("dlTop");
+  var hintText = document.getElementById("hintText");
+  var menuImg = document.getElementById("menuImg");
+  var stage = document.getElementById("stage");
+
+  var idx = 0;
+  var lang = (new URLSearchParams(window.location.search).get("lang") === "es") ? "es" : "en";
+
+  var uiCopy = {
+    en: {
+      toggle: "Español",
+      back: "Back to Home",
+      dl: "Download v2.0.0",
+      prev: "Previous",
+      next: "Next",
+      hint: "Use Left/Right arrow keys, swipe, or click the dots to navigate.",
+      menuImg: "img/coop-menu-en.png"
+    },
+    es: {
+      toggle: "English",
+      back: "Volver al inicio",
+      dl: "Descargar v2.0.0",
+      prev: "Anterior",
+      next: "Siguiente",
+      hint: "Usa las flechas izquierda/derecha, desliza o pulsa los puntos para navegar.",
+      menuImg: "img/menu-coop.png"
+    }
+  };
+
+  slides.forEach(function (_, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "dot";
+    b.setAttribute("aria-label", "Slide " + (i + 1));
+    b.addEventListener("click", function () { go(i); });
+    dotsEl.appendChild(b);
+  });
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    var c = uiCopy[lang];
+    langToggle.textContent = c.toggle;
+    backLink.textContent = c.back;
+    backLink.href = lang === "es" ? "index.html#espanol" : "index.html";
+    dlTop.textContent = c.dl;
+    prevBtn.textContent = c.prev;
+    nextBtn.textContent = c.next;
+    hintText.textContent = c.hint;
+    if (menuImg) menuImg.src = c.menuImg;
+    var nodes = document.querySelectorAll("[data-en][data-es]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = nodes[i].getAttribute("data-" + lang);
+    }
+  }
+
+  function go(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, i) {
+      s.classList.toggle("active", i === idx);
+    });
+    var dots = dotsEl.querySelectorAll(".dot");
+    for (var i = 0; i < dots.length; i++) {
+      if (i === idx) dots[i].setAttribute("aria-current", "step");
+      else dots[i].removeAttribute("aria-current");
+    }
+    counterEl.textContent = (idx + 1) + " / " + slides.length;
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === slides.length - 1;
+  }
+
+  prevBtn.addEventListener("click", function () { go(idx - 1); });
+  nextBtn.addEventListener("click", function () { go(idx + 1); });
+  langToggle.addEventListener("click", function () {
+    lang = lang === "en" ? "es" : "en";
+    applyLang();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") go(idx + 1);
+    else if (e.key === "ArrowLeft") go(idx - 1);
+  });
+
+  var touchStartX = null;
+  stage.addEventListener("touchstart", function (e) {
+    if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  stage.addEventListener("touchend", function (e) {
+    if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  applyLang();
+  go(0);
+})();
+</script>
+</body>
+</html>

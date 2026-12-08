@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PkMultiplayer — Online co-op mod for Pokémon Gold, Silver, Crystal (Gen2Recomped)</title>
-<meta name="description" content="PkMultiplayer is a free two-player online co-op mod for Gen2Recomped: play Pokémon Gold, Silver, Crystal and Red, Blue, Yellow with a friend in the same world — shared story, chat, voice, catching together and 2-vs-2 double battles. Peer-to-peer over LAN or a VPN (ZeroTier, Tailscale, Radmin, Hamachi), no server.">
-<meta name="keywords" content="PkMultiplayer, Gen2Recomped, Pokemon Gold co-op, Pokemon Crystal multiplayer, Pokemon Silver online, two player Pokemon, Pokemon co-op mod, Soul Link, Nuzlocke co-op, ZeroTier, Pokémon multijugador, Pokémon cooperativo">
+<title>PkMultiplayer 2.0 — Online co-op mod for Pokémon Gold, Silver, Crystal and Red, Blue, Yellow (Gen2Recomped)</title>
+<meta name="description" content="PkMultiplayer 2.0 is a free two-player online co-op mod for Gen2Recomped 0.8.62+: play Pokémon Gold, Silver, Crystal and Red, Blue, Yellow with a friend in the same world — Official Link Hub without VPN, Protocol 18, shared story, voice chat, timed joint catching with roulette and 2-vs-2 double battles.">
+<meta name="keywords" content="PkMultiplayer, PkMultiplayer 2.0, Gen2Recomped, Pokemon Gold co-op, Pokemon Crystal multiplayer, Pokemon Red co-op, two player Pokemon, Pokemon co-op mod, Soul Link, Nuzlocke co-op, Pokémon multijugador, Pokémon cooperativo">
 <link rel="canonical" href="https://mochx07.github.io/PkMultiplayer/">
 <meta name="theme-color" content="#0f380f">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PkMultiplayer">
-<meta property="og:title" content="PkMultiplayer — play Pokémon Gold, Silver and Crystal with a friend">
-<meta property="og:description" content="Two-player online co-op mod for Gen2Recomped: shared story, chat, emotes and 2-vs-2 double battles. Free, peer-to-peer, no server.">
+<meta property="og:title" content="PkMultiplayer 2.0 — Play Pokémon Gold, Silver, Crystal & Red, Blue, Yellow with a friend">
+<meta property="og:description" content="Official 2.0 two-player online co-op mod for Gen2Recomped 0.8.62+: Official Link Hub (no VPN), Protocol 18, shared Kanto and Johto story, timed joint catch roulette, voice chat and 2-vs-2 double battles.">
 <meta property="og:url" content="https://mochx07.github.io/PkMultiplayer/">
 <meta property="og:image" content="https://mochx07.github.io/PkMultiplayer/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,8 +20,8 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PkMultiplayer — online co-op for Pokémon Gold, Silver, Crystal">
-<meta name="twitter:description" content="Play through Johto with a friend: shared story, chat, emotes and 2-vs-2 doubles. A free mod for Gen2Recomped.">
+<meta name="twitter:title" content="PkMultiplayer 2.0 — Online co-op for Gen 1 & Gen 2 (Gen2Recomped)">
+<meta name="twitter:description" content="Play Johto and Kanto with a friend: Official Link Hub without VPN, timed joint catching, voice chat and 2-vs-2 doubles. Free mod for Gen2Recomped 0.8.62+.">
 <meta name="twitter:image" content="https://mochx07.github.io/PkMultiplayer/img/og.png">
 
 <script type="application/ld+json">
@@ -29,9 +29,10 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "PkMultiplayer",
-  "alternateName": "PkMultiplayer co-op mod",
-  "description": "Free two-player online co-op mod for Gen2Recomped. Play Pokémon Gold, Silver, Crystal and Red, Blue, Yellow with a friend in the same world: shared story, chat, voice, emotes, catching together and 2-vs-2 double battles in lockstep. Peer-to-peer over LAN or a VPN (ZeroTier, Tailscale, Radmin, Hamachi, WireGuard).",
-  "dateModified": "2026-11-17",
+  "alternateName": "PkMultiplayer 2.0 co-op mod",
+  "softwareVersion": "2.0.0",
+  "description": "Free two-player online co-op mod for Gen2Recomped 0.8.62+. Play Pokémon Gold, Silver, Crystal and Red, Blue, Yellow with a friend in the same world: Official Link Hub without VPN, Protocol 18, shared story, live chat, voice chat, emotes, timed joint catching with synchronized roulette and 2-vs-2 double battles in lockstep.",
+  "dateModified": "2026-12-07",
   "applicationCategory": "GameApplication",
   "applicationSubCategory": "Game mod",
   "operatingSystem": "Windows, Linux, macOS, Android, iOS",
@@ -54,6 +55,7 @@
     --ink: #0f380f;
     --ink-2: #306230;
     --accent: #2f8f3f;
+    --accent-ink: #ffffff;
     --line: #8bac0f;
     --shadow: rgba(15, 56, 15, 0.18);
   }
@@ -63,7 +65,8 @@
       --paper: #142a14;
       --ink: #dcefb7;
       --ink-2: #a9c47a;
-      --accent: #7fd36b;
+      --accent: #4db85c;
+      --accent-ink: #081508;
       --line: #4f7a2a;
       --shadow: rgba(0, 0, 0, 0.45);
     }
@@ -73,7 +76,8 @@
     --paper: #142a14;
     --ink: #dcefb7;
     --ink-2: #a9c47a;
-    --accent: #7fd36b;
+    --accent: #4db85c;
+    --accent-ink: #081508;
     --line: #4f7a2a;
     --shadow: rgba(0, 0, 0, 0.45);
   }
@@ -87,25 +91,34 @@
   }
   a { color: var(--accent); }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
-  header.hero { padding: 48px 0 24px; text-align: center; }
-  .lang { font-size: 14px; margin-bottom: 18px; }
-  .lang a { margin: 0 6px; }
-  h1 {
-    font-family: "Press Start 2P", ui-monospace, monospace;
-    font-size: clamp(26px, 6vw, 44px);
-    margin: 0 0 14px;
-    letter-spacing: 1px;
+  header.hero { padding: 44px 0 28px; text-align: center; }
+  nav.lang { font-size: 14px; margin-bottom: 16px; }
+  nav.lang a { margin: 0 6px; font-weight: 600; }
+  .badge-row {
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px;
   }
-  .tagline { font-size: clamp(17px, 2.6vw, 21px); max-width: 720px; margin: 0 auto 26px; color: var(--ink-2); }
-  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+  .pill {
+    display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
+  }
+  .pill.release { background: var(--accent); color: var(--accent-ink); }
+  h1 {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: clamp(28px, 6vw, 46px);
+    margin: 0 0 12px;
+    letter-spacing: 0.5px;
+  }
+  .tagline { font-size: clamp(17px, 2.5vw, 21px); max-width: 740px; margin: 0 auto 24px; color: var(--ink-2); }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
   .btn {
     display: inline-block; padding: 12px 20px; border-radius: 6px; font-weight: 700; text-decoration: none;
     border: 3px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
   }
-  .btn.primary { background: var(--accent); color: #fff; border-color: var(--ink); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--ink); }
   .btn:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 var(--ink); }
   .shot {
-    display: block; margin: 0 auto; width: 100%; max-width: 640px; height: auto;
+    display: block; margin: 0 auto; width: 100%; max-width: 540px; height: auto;
     image-rendering: pixelated; border: 4px solid var(--ink); border-radius: 6px; box-shadow: 6px 6px 0 var(--shadow);
   }
   .caption { text-align: center; font-size: 14px; color: var(--ink-2); margin: 10px 0 0; }
@@ -115,20 +128,29 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
   .card { background: var(--paper); border: 2px solid var(--line); border-radius: 8px; padding: 16px; }
   .card h3 { margin-top: 0; }
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
   .gallery figure { margin: 0; }
-  .gallery img { width: 100%; height: auto; image-rendering: pixelated; border: 3px solid var(--ink); border-radius: 6px; }
+  .gallery img {
+    display: block; width: 100%; height: auto; image-rendering: pixelated;
+    border: 3px solid var(--ink); border-radius: 6px;
+  }
   .gallery figcaption { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
   ol, ul { padding-left: 22px; }
-  li { margin: 4px 0; }
+  li { margin: 5px 0; }
   kbd {
     font: 13px ui-monospace, monospace; background: var(--paper); border: 1px solid var(--line);
     border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px;
   }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: collapse; }
-  td { border-bottom: 1px solid var(--line); padding: 8px 6px; vertical-align: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; vertical-align: top; text-align: left; }
   td:first-child { font-weight: 700; white-space: nowrap; }
-  .note { font-size: 14px; color: var(--ink-2); }
+  .tour-banner {
+    background: var(--paper); border: 3px solid var(--ink); border-radius: 8px;
+    padding: 18px 20px; box-shadow: 5px 5px 0 var(--shadow);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .tour-banner p { margin: 4px 0 0; color: var(--ink-2); }
   footer { padding: 28px 0 48px; border-top: 2px dashed var(--line); font-size: 14px; color: var(--ink-2); }
   @media (max-width: 560px) {
     td:first-child { white-space: normal; }
@@ -139,47 +161,75 @@
 <body>
 
 <header class="hero wrap" id="english">
-  <div class="lang">English · <a href="#espanol" hreflang="es">Español</a></div>
-  <h1>PkMultiplayer</h1>
+  <nav class="lang" aria-label="Language and navigation">
+    English · <a href="#espanol" hreflang="es">Español</a> · <a href="showcase.html">2.0 Interactive Tour</a>
+  </nav>
+  <div class="badge-row">
+    <span class="pill release">Official Release 2.0.0</span>
+    <span class="pill">Gen2Recomped 0.8.62+</span>
+    <span class="pill">Protocol 18</span>
+    <span class="pill">EN / ES</span>
+  </div>
+  <h1>PkMultiplayer 2.0</h1>
   <p class="tagline"><b>Two-player online co-op for Gen2Recomped.</b> Play through Pokémon Gold, Silver,
-    Crystal — and Red, Blue, Yellow — with a friend, in the same world.</p>
+    Crystal and Red, Blue, Yellow with a friend, in the same world.</p>
   <div class="cta">
-    <a class="btn primary" href="https://github.com/Mochx07/PkMultiplayer/releases/latest">Download the latest release</a>
+    <a class="btn primary" href="https://github.com/Mochx07/PkMultiplayer/releases/latest">Download v2.0.0</a>
+    <a class="btn" href="showcase.html">2.0 Interactive Tour</a>
     <a class="btn" href="https://github.com/Mochx07/PkMultiplayer">Source on GitHub</a>
   </div>
-  <img class="shot" src="img/coop.gif" width="512" height="347"
-       alt="Two players walk together through New Bark Town, trade emotes and a chat message, then fight a 2-vs-2 double battle">
-  <p class="caption">Walking together, emotes, chat and a 2-vs-2 double battle.</p>
+  <img class="shot" src="img/coop.gif" width="480" height="432" fetchpriority="high"
+       alt="MOCHI and DUKEY walk through New Bark Town with followers and emotes, chat live, throw Poké Balls together with the roulette, and fight a 2-vs-2 double battle">
+  <p class="caption">MOCHI and DUKEY walking with followers, live chat, timed joint catch roulette, and a 2-vs-2 double battle.</p>
 </header>
 
 <main class="wrap">
   <section>
     <h2>What it is</h2>
-    <p>Two players, one Johto. You see each other walk, chat and send emotes, live the story's events together,
-      trade through the Cable Club and fight trainers as a <b>2-vs-2 double battle</b>, with
-      HeartGold/SoulSilver's doubles rules.</p>
-    <p><b>Not an MMO:</b> it's your own playthrough, with a friend in it. There's no server to sign up for —
-      one of you hosts the session from inside the game, and the other joins over the local network or the
-      internet (with a free VPN: ZeroTier, Tailscale, Radmin VPN, Hamachi or WireGuard).</p>
-    <p>It's a <b>mod</b> for the official <a href="https://github.com/UNDERdecoded/Gen2Recomped">Gen2Recomped</a>:
-      nothing to fork, just a zip you import in the launcher.</p>
+    <p>Two players, one Johto — or one Kanto. You see each other walk with your lead Pokémon following
+      behind you, chat, talk over voice and send emotes, live the story's events together, catch wild
+      Pokémon together, trade through the Cable Club and fight trainers as a <b>2-vs-2 double battle</b>
+      in lockstep, with HeartGold/SoulSilver's doubles rules.</p>
+    <p><b>Not an MMO:</b> it's your own playthrough, with a friend in it. Host directly from inside the
+      game via the official Link Hub (no VPN needed), over your local network, or over a free VPN
+      (ZeroTier, Tailscale, Radmin VPN, Hamachi or WireGuard).</p>
+    <p>It's a <b>mod</b> for the official <a href="https://github.com/UNDERdecoded/Gen2Recomped">Gen2Recomped</a>
+      <b>0.8.62 or later</b>: nothing to fork, just one zip you import in the launcher.</p>
   </section>
 
   <section>
-    <h2>New in 2.0 (nightly)</h2>
-    <p>The <a href="https://github.com/Mochx07/PkMultiplayer/releases">2.0 nightly builds</a> are test builds;
-      the stable release is still 1.6.17. Both players need the same build for a new feature to turn on.</p>
+    <div class="tour-banner">
+      <div>
+        <h2 style="margin: 0;">Explore the 2.0 Mini-Presentation</h2>
+        <p>Step through 5 interactive slides starring MOCHI and DUKEY: followers, Link Hub, joint catch roulette, 2-vs-2 doubles, and Kanto/Johto parity.</p>
+      </div>
+      <a class="btn primary" href="showcase.html">Open 2.0 Tour</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>What's new in 2.0</h2>
+    <p><b>PkMultiplayer 2.0.0</b> graduates every 2.0 feature to stable on <b>Gen2Recomped 0.8.62+</b>
+      and introduces <b>Protocol 18</b>. Both players need 2.0.0+ to link.</p>
     <ul>
-      <li><b>Catch together, Let's Go style:</b> throw balls in a co-op wild battle; both throwing in the same
-        turn is a joint throw with a better catch rate, and then you decide <i>who keeps it</i>.</li>
-      <li><b>Voice chat:</b> push-to-talk (<kbd>V</kbd>) or open mic, louder the closer you stand on the map.</li>
-      <li><b>Time Capsule:</b> Red/Blue/Yellow and Gold/Silver/Crystal can link to chat and trade.</li>
-      <li><b>Gold/Silver with Crystal (experimental):</b> one shared story across the two cartridges.</li>
-      <li><b>Your partner's feed:</b> their catches, evolutions and eggs show up on your screen, and level-ups
-        in battle appear in a corner card.</li>
-      <li><b>Battle Tower in duo</b> (Crystal), the <b>Bug-Catching Contest</b> live, <b>Discord</b> "Ask to Join"
-        and an <b>AFK</b> status.</li>
-      <li>More VPNs, one <b>CO-OP</b> row on the title screen, your name before you link, and a smoother 2-vs-2.</li>
+      <li><b>Protocol 18 and clean reconnections:</b> immediate version-mismatch notices without breaking
+        an active session, single resume banners without spam, title-screen seat locks, custom PORT support
+        on Link Hub, and deterministic 0.8.62 wild battles.</li>
+      <li><b>Official Link Hub (no VPN required):</b> <b>HOST ONLINE</b> creates a shareable room code
+        (up to 24 characters, paste with <kbd>Ctrl+V</kbd> or type on mobile touch keyboard).</li>
+      <li><b>Full Gen 1 co-op parity:</b> Red, Blue and Yellow share Kanto's 8 gyms, rival 2-vs-2 fights,
+        legendary bosses, Pokémon League, Hall of Fame, Bike Trial, direct Cable Club and walking followers.</li>
+      <li><b>2-vs-1 wild co-op and synchronized roulette:</b> full-size wild sprites, shrinking aim ring
+        for joint Poké Ball throws (up to x3 catch rate), <b>WHO KEEPS IT?</b> and a synchronized
+        <b>ROULETTE!</b> whenever both players claim the catch.</li>
+      <li><b>Edition matrix and Time Capsule:</b> Red/Blue with Yellow and Gold/Silver with Crystal share
+        one story cleanly; Gen 1 and Gen 2 link across the Time Capsule for chat, emotes and trades.</li>
+      <li><b>Voice chat, Town Map partner and mobile touch:</b> proximity voice chat (<kbd>V</kbd> / <kbd>R</kbd>),
+        your partner's avatar head on the Town Map, full touch controls across menus and lobbies, and fixed
+        UI alignment on battle reconnect overlays and feed cards.</li>
+      <li><b>Partner feed, Battle Tower duo, VS and Discord:</b> live cards for catches, evolutions, eggs
+        and level-ups; 7-battle Battle Tower duo (Crystal); VS Best-of-3, ELO and Replays; Discord "Ask to
+        Join", visitor presence and AFK status.</li>
     </ul>
   </section>
 
@@ -187,121 +237,144 @@
     <h2>What makes it different</h2>
     <div class="grid">
       <div class="card"><h3>The story, together</h3>Events, items in the world and badges happen in both saves
-        at once. Big battles ask your partner first.</div>
+        at once across Johto and Kanto. Big battles ask your partner first.</div>
       <div class="card"><h3>2-vs-2 doubles</h3>Against the game's own trainers and gym leaders, in lockstep,
-        with a foe AI written for doubles. You see which move your partner picked.</div>
-      <div class="card"><h3>Soul Link &amp; more</h3>The two-player Nuzlocke, a linked Day-Care, the Battle
-        Tower in multi (Crystal), Mystery Gift and a shared Pokédex.</div>
-      <div class="card"><h3>Chat &amp; emotes</h3>Live chat (<kbd>T</kbd>), emotes (<kbd>Y</kbd> or the number
-        pad) and a high five. Works on phones too.</div>
+        with a doubles-aware foe AI and your partner's chosen move visible on screen.</div>
+      <div class="card"><h3>Timed joint catch</h3>Throw Poké Balls together in 2-vs-1 wild battles with a
+        closing aim ring and a synchronized roulette when both want the catch.</div>
+      <div class="card"><h3>Soul Link &amp; more</h3>Two-player Nuzlocke, linked Day-Care, Crystal Battle
+        Tower duo, Mystery Gift, Bug-Catching Contest, Magikarp Contest and shared Pokédex.</div>
+      <div class="card"><h3>Chat, voice &amp; emotes</h3>Live chat (<kbd>T</kbd>), proximity voice (<kbd>V</kbd>
+        or <kbd>R</kbd>) and emotes (<kbd>Y</kbd>). Works on phones with full touch controls.</div>
       <div class="card"><h3>Walking Pokémon</h3>Your lead Pokémon follows you, HeartGold/SoulSilver-style,
-        and your partner sees it.</div>
-      <div class="card"><h3>English &amp; Spanish</h3>Switch the mod's language in its options, or let it
-        follow the game's.</div>
+        and your partner sees it in both Gen 2 and Gen 1.</div>
     </div>
   </section>
 
   <section>
     <h2>Screenshots</h2>
     <div class="gallery">
-      <figure><img src="img/dobles.png" width="480" height="360" loading="lazy"
-        alt="A co-op double battle against Pidgey and Pidgeotto, with P1 and P2 tags">
-        <figcaption>A co-op double battle.</figcaption></figure>
-      <figure><img src="img/emotes.png" width="480" height="269" loading="lazy"
-        alt="Two players with emote bubbles over their heads and the partner's name tag">
-        <figcaption>Emotes and your partner's name.</figcaption></figure>
-      <figure><img src="img/coop-menu-en.png" width="480" height="360" loading="lazy"
-        alt="The co-op menu: chat, emote, ready, warp, partner, Pokédex, rules">
-        <figcaption>The co-op menu.</figcaption></figure>
-      <figure><img src="img/chat.png" width="480" height="360" loading="lazy"
-        alt="The chat box with messages between two players">
-        <figcaption>Live chat.</figcaption></figure>
+      <figure><img src="img/dobles.png" width="480" height="432" loading="lazy" decoding="async"
+        alt="Co-op 2-vs-2 double battle with P1 Cyndaquil, P2 Totodile and DUKEY's WATER GUN plan">
+        <figcaption>2-vs-2 double battle with DUKEY's move plan.</figcaption></figure>
+      <figure><img src="img/emotes.png" width="480" height="432" loading="lazy" decoding="async"
+        alt="MOCHI and DUKEY in New Bark Town with Totodile and Cyndaquil following and emote bubbles">
+        <figcaption>Followers, emotes and DUKEY's partner tag.</figcaption></figure>
+      <figure><img src="img/catch-2v1.png" width="480" height="432" loading="lazy" decoding="async"
+        alt="2-vs-1 wild co-op battle with closing aim ring for a joint Poké Ball throw">
+        <figcaption>2-vs-1 wild co-op and closing aim ring.</figcaption></figure>
+      <figure><img src="img/roulette.png" width="480" height="432" loading="lazy" decoding="async"
+        alt="Synchronized roulette deciding between MOCHI and DUKEY who keeps the caught Pokémon">
+        <figcaption>Synchronized catch roulette (MOCHI vs DUKEY).</figcaption></figure>
+      <figure><img src="img/coop-menu-en.png" width="480" height="432" loading="lazy" decoding="async"
+        alt="Co-op menu linked with DUKEY showing ping, chat, emote, ready, warp, partner, Pokédex and rules">
+        <figcaption>The co-op menu linked with DUKEY.</figcaption></figure>
+      <figure><img src="img/chat.png" width="480" height="432" loading="lazy" decoding="async"
+        alt="Live chat box with messages between MOCHI and DUKEY">
+        <figcaption>Live chat between MOCHI and DUKEY.</figcaption></figure>
     </div>
   </section>
 
   <section>
     <h2>How to install</h2>
     <ol>
-      <li>Install the official <a href="https://github.com/UNDERdecoded/Gen2Recomped">Gen2Recomped</a> and import
-        your Gold, Silver or Crystal ROM.</li>
-      <li>Download <code>PkMultiplayer-&lt;version&gt;.zip</code> from the
+      <li>Install the official <a href="https://github.com/UNDERdecoded/Gen2Recomped">Gen2Recomped</a>
+        <b>0.8.62 or later</b> and import your Gold/Silver/Crystal or Red/Blue/Yellow ROM.</li>
+      <li>Download <code>PkMultiplayer-2.0.0.zip</code> from the
         <a href="https://github.com/Mochx07/PkMultiplayer/releases/latest">latest release</a>.</li>
-      <li>In the launcher, open the <b>MODS</b> tab and press <b>Import mod .zip</b> (or drop the zip on the
-        window). Make sure it's enabled.</li>
-      <li><b>Both players</b> need the mod, on the same version. The launcher tells you when there's a new one.</li>
+      <li>In the launcher, open the <b>MODS</b> tab and press <b>Import mod .zip</b> (or drop the zip onto
+        the window). Make sure it is enabled.</li>
+      <li><b>Both players</b> need PkMultiplayer <b>2.0.0</b> (Protocol 18). The launcher notifies you when
+        a newer version arrives.</li>
     </ol>
   </section>
 
   <section>
     <h2>How to connect</h2>
-    <table>
-      <tr><td>Same network</td><td>One player presses START → <b>CO-OP ONLINE</b> → <b>HOST</b> and gets a short code.
-        The other goes to <b>JOIN</b> and types the code, or the host's IP.</td></tr>
-      <tr><td>Over the internet</td><td>Both join the same free VPN network:
-        <a href="https://www.zerotier.com/">ZeroTier</a>, <a href="https://tailscale.com/">Tailscale</a>,
-        <a href="https://www.radmin-vpn.com/">Radmin VPN</a>, Hamachi or WireGuard. The host screen lists every
-        address it found with its VPN's name (<b>SELECT</b> switches), and the code follows the one shown.
-        The port is UDP <b>7777</b>.</td></tr>
-      <tr><td>If it fails</td><td>The menu says why and what to do (open UDP 7777 in the firewall, use the same mod
-        version…). A dropped link reconnects on its own, and a battle waits for your partner to come back.</td></tr>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Method</th><th>How it works</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Online (no VPN)</td><td>Press START -&gt; <b>CO-OP ONLINE</b> -&gt; <b>HOST ONLINE</b>
+            to open a room through the official Link Hub and get a shareable code. Your partner picks
+            <b>JOIN</b> -&gt; <b>TYPE A CODE</b> and pastes (<kbd>Ctrl+V</kbd>) or types it.</td></tr>
+          <tr><td>Same network (LAN)</td><td>One player chooses <b>HOST</b> for a short code and LAN IP.
+            The other picks <b>JOIN</b> and enters the code or IP.</td></tr>
+          <tr><td>Over a VPN</td><td>Join the same free VPN network:
+            <a href="https://www.zerotier.com/">ZeroTier</a>, <a href="https://tailscale.com/">Tailscale</a>,
+            <a href="https://www.radmin-vpn.com/">Radmin VPN</a>, Hamachi or WireGuard. The host screen lists
+            every IPv4 address with its VPN name (<b>SELECT</b> switches) and updates the code. Default port:
+            UDP <b>7777</b> (customizable on the <b>PORT</b> row).</td></tr>
+          <tr><td>If a link drops</td><td>Protocol 18 automatically reconnects your partner to their locked
+            seat, replays in-flight messages once, and pauses battles safely until they return.</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section>
     <h2>FAQ</h2>
     <h3>Is it free?</h3>
-    <p>Yes. It's a free, non-commercial fan project, and the mod's own code is MIT-licensed.</p>
+    <p>Yes. It is a free, non-commercial fan project, and the mod's own code is MIT-licensed.</p>
     <h3>Does it include the game or a ROM?</h3>
-    <p>No. You need Gen2Recomped and your own cartridge dump. The mod ships no game code and no ROM data.</p>
-    <h3>Which games?</h3>
-    <p>Pokémon Gold, Silver and Crystal, and Red, Blue and Yellow, through Gen2Recomped.</p>
+    <p>No. You need Gen2Recomped 0.8.62+ and your own cartridge dump. The mod ships no game code and no ROM data.</p>
+    <h3>Which games are supported?</h3>
+    <p>Pokémon Gold, Silver and Crystal, and Red, Blue and Yellow through Gen2Recomped.</p>
     <h3>Can more than two people play?</h3>
-    <p>The co-op is for two. Up to four more players can <b>visit</b> the host's world to walk, chat and emote.</p>
+    <p>Co-op is built for two players. Up to four extra players can <b>visit</b> the host's world to walk, chat and emote.</p>
   </section>
 </main>
 
 <div class="wrap" id="espanol" lang="es">
   <section>
-    <div class="lang"><a href="#english" hreflang="en">English</a> · Español</div>
-    <h2>PkMultiplayer en español</h2>
-    <p><b>Co-op online para dos jugadores en Gen2Recomped.</b> Jueguen Pokémon Oro, Plata y Cristal (y Rojo, Azul,
-      Amarillo) con un amigo, en el mismo mundo: se ven caminar, chatean y mandan emotes, viven juntos los eventos de
-      la historia, intercambian en el Club de Cable y pelean contra los entrenadores en <b>combates dobles 2 contra 2</b>.</p>
-    <p><b>No es un MMO:</b> es su propia partida, con un amigo dentro. No hay servidor: uno de los dos crea la sesión
-      desde el juego y el otro se une por la red local o por internet (con ZeroTier).</p>
-    <h3>Novedades de la 2.0 (nightly)</h3>
+    <nav class="lang" aria-label="Navegación en español">
+      <a href="#english" hreflang="en">English</a> · Español · <a href="showcase.html?lang=es">Presentación interactiva 2.0</a>
+    </nav>
+    <h2>PkMultiplayer 2.0 en español</h2>
+    <p><b>Co-op online oficial 2.0 para dos jugadores en Gen2Recomped 0.8.62+.</b> Juega Pokémon Oro, Plata
+      y Cristal — y Rojo, Azul y Amarillo — con un amigo en el mismo mundo: se ven caminar con su Pokémon
+      acompañante, chatean, hablan por voz, mandan emotes, capturan juntos y pelean en <b>combates dobles
+      2 contra 2</b>.</p>
+    <p><b>No es un MMO:</b> es tu propia partida con un amigo dentro. Aloja la sesión desde el propio juego
+      mediante el Link Hub oficial (sin VPN), en red local o usando una VPN gratuita.</p>
+    <div class="cta" style="justify-content: flex-start; margin: 18px 0;">
+      <a class="btn primary" href="https://github.com/Mochx07/PkMultiplayer/releases/latest">Descargar v2.0.0</a>
+      <a class="btn" href="showcase.html?lang=es">Ver presentación 2.0</a>
+    </div>
+    <h3>Novedades de la 2.0 oficial</h3>
     <ul>
-      <li><b>Captura en equipo, estilo Let's Go:</b> lancen Balls en un combate salvaje co-op; si los dos lanzan en el
-        mismo turno es un lanzamiento conjunto, y luego deciden <i>quién se lo queda</i>.</li>
-      <li><b>Chat de voz:</b> pulsar <kbd>V</kbd> o micro abierto, más fuerte cuanto más cerca estén en el mapa.</li>
-      <li><b>Cápsula del Tiempo:</b> Rojo/Azul/Amarillo con Oro/Plata/Cristal para chatear e intercambiar.</li>
-      <li><b>Oro/Plata con Cristal (experimental):</b> una sola historia entre los dos cartuchos.</li>
-      <li>Avisos de lo que hace el compañero, subidas de nivel en una esquina, Torre de Batalla en dúo, Concurso de
-        bichos en vivo, «Pedir unirse» en Discord y estado ausente (AFK).</li>
-    </ul>
-    <h3>Lo que lo hace distinto</h3>
-    <ul>
-      <li><b>La historia, juntos:</b> eventos, objetos del mapa y medallas en las dos partidas a la vez.</li>
-      <li><b>Dobles 2 contra 2</b> contra los entrenadores y líderes del juego, y ves qué ataque eligió tu compañero.</li>
-      <li><b>Soul Link</b> (el Nuzlocke de dos), guardería enlazada, Torre de Combate en multi (Cristal).</li>
-      <li><b>Chat</b> (<kbd>T</kbd>), <b>emotes</b> (<kbd>Y</kbd> o el teclado numérico) y ¡chócala!</li>
-      <li><b>Tu Pokémon te sigue</b>, como en HeartGold/SoulSilver.</li>
-      <li><b>En inglés y en español.</b></li>
+      <li><b>Protocolo 18 y reconexiones blindadas:</b> avisos claros si hay distinta versión sin tocar una
+        sesión activa, aviso único al reconectar sin repetir carteles, bloqueo del asiento en el título,
+        soporte de puerto personalizado en el Link Hub y combates salvajes deterministas en 0.8.62.</li>
+      <li><b>Link Hub oficial sin VPN:</b> <b>HOST ONLINE</b> genera un código para entrar directo desde
+        <b>JOIN</b> (pegando con <kbd>Ctrl+V</kbd> o con el teclado táctil del móvil).</li>
+      <li><b>Paridad completa en Gen 1:</b> los 8 gimnasios de Kanto, Liga Pokémon, Salón de la Fama, rival
+        2v2, legendarios capturables, Contrarreloj en bici, Club de Cable y Pokémon acompañante en Rojo/Azul.</li>
+      <li><b>Salvajes 2 contra 1 y ruleta sincronizada:</b> sprites salvajes completos, aro de puntería al
+        lanzar Poké Balls a la vez (hasta x3 de captura), <b>¿QUIÉN SE LO QUEDA?</b> y <b>¡RULETA!</b>
+        sincronizada entre los dos jugadores.</li>
+      <li><b>Chat de voz, Mapa y táctil móvil:</b> voz por proximidad (<kbd>V</kbd> o <kbd>R</kbd>), cabeza
+        del compañero en el Mapa, menús táctiles completos y arreglos visuales en sala y combate.</li>
+      <li><b>Más extras 2.0:</b> Cápsula del Tiempo entre Gen 1 y Gen 2, matriz de ediciones, actividad en
+        esquina, Torre de Batalla en dúo (Cristal), VS Bo3 / ELO / repeticiones y presencia en Discord.</li>
     </ul>
     <h3>Instalación</h3>
     <ol>
-      <li>Instalen el <a href="https://github.com/UNDERdecoded/Gen2Recomped">Gen2Recomped</a> oficial e importen su ROM de Oro, Plata o Cristal.</li>
-      <li>Descarguen <code>PkMultiplayer-&lt;versión&gt;.zip</code> de la
+      <li>Instala el <a href="https://github.com/UNDERdecoded/Gen2Recomped">Gen2Recomped</a> oficial
+        <b>0.8.62 o posterior</b> e importa tu ROM de Oro/Plata/Cristal o Rojo/Azul/Amarillo.</li>
+      <li>Descarga <code>PkMultiplayer-2.0.0.zip</code> desde la
         <a href="https://github.com/Mochx07/PkMultiplayer/releases/latest">última versión</a>.</li>
-      <li>En el launcher: pestaña <b>MODS</b> → <b>Import mod .zip</b>.</li>
-      <li><b>Los dos jugadores</b> necesitan el mod, en la misma versión.</li>
+      <li>En el launcher: pestaña <b>MODS</b> -&gt; <b>Import mod .zip</b> y asegúrate de activarlo.</li>
+      <li><b>Los dos jugadores</b> necesitan PkMultiplayer <b>2.0.0</b> (Protocolo 18).</li>
     </ol>
     <h3>Cómo conectarse</h3>
-    <p>Uno pulsa START → <b>CO-OP ONLINE</b> → <b>HOST</b> y recibe un código; el otro va a <b>JOIN</b> y lo escribe.
-      Por internet, los dos entran en la misma red de una VPN gratuita: <a href="https://www.zerotier.com/">ZeroTier</a>,
-      <a href="https://tailscale.com/">Tailscale</a>, <a href="https://www.radmin-vpn.com/">Radmin VPN</a>, Hamachi o
-      WireGuard. La pantalla de anfitrión enseña todas las direcciones con el nombre de su VPN (<b>SELECT</b> cambia) y
-      el código sigue a la elegida. El puerto es UDP <b>7777</b>.</p>
+    <p>Para jugar por internet sin VPN, uno pulsa START -&gt; <b>CO-OP ONLINE</b> -&gt; <b>HOST ONLINE</b>
+      y comparte el código; el otro entra en <b>JOIN</b> y lo escribe. También funciona en red local (<b>HOST</b>)
+      o mediante VPN gratuita (<a href="https://www.zerotier.com/">ZeroTier</a>,
+      <a href="https://tailscale.com/">Tailscale</a>, <a href="https://www.radmin-vpn.com/">Radmin VPN</a>,
+      Hamachi o WireGuard) usando el puerto UDP <b>7777</b> (configurable en <b>PORT</b>).</p>
   </section>
 </div>
 
@@ -311,6 +384,7 @@
     Nintendo, Creatures Inc. and GAME FREAK Inc. The screenshots show game art that belongs to them and is not
     covered by the mod's MIT license. No game code or ROM data is included.</p>
   <p><a href="https://github.com/Mochx07/PkMultiplayer">GitHub</a> ·
+    <a href="showcase.html">2.0 Interactive Tour</a> ·
     <a href="https://github.com/Mochx07/PkMultiplayer/releases">Releases</a> ·
     <a href="https://github.com/Mochx07/PkMultiplayer/issues/new/choose">Report a bug</a></p>
 </footer>
