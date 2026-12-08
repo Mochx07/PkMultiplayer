@@ -30,7 +30,7 @@ CoopManager.connected = true
 CoopManager.isConnected = function() return true end
 CoopManager.storySync = true
 CoopManager.partner = CoopManager.partner or {}
-CoopManager.partner.name = "TOBY"
+CoopManager.partner.name = "DUKEY"
 CoopManager.partner.healthy = 3
 CoopManager.partner.map = "ECRUTEAK_CITY"
 local offered = {}
@@ -56,7 +56,7 @@ end
 local function newGame(name)
   local save = SaveData.newGame()
   save.player.name = name
-  save.coopPartner = "TOBY"
+  save.coopPartner = "DUKEY"
   return { data = Data, save = save, stack = newStack(),
            input = { wasPressed = function() return false end, isDown = function() return false end } }
 end
@@ -92,7 +92,7 @@ runnerA:resume()
 T.check(#menus == 1, "the first one in is asked before the scene plays (" .. #menus .. " menus)")
 local labels = {}
 for _, it in ipairs(menus[1] and menus[1].items or {}) do labels[#labels + 1] = it.label end
-T.check(table.concat(labels, "|") == "WAIT TOBY|SOLO", "WAIT or SOLO (" .. table.concat(labels, "|") .. ")")
+T.check(table.concat(labels, "|") == "WAIT DUKEY|SOLO", "WAIT or SOLO (" .. table.concat(labels, "|") .. ")")
 menus[1].items[1].onSelect()
 local hold
 for _, m in ipairs(sent) do if m.type == "coop_story_hold" then hold = m end end
@@ -106,7 +106,7 @@ T.check(not finished, "with the partner still away, the scene keeps waiting")
 -- the partner's game: holding, its own copy of the scene does not play
 -- ---------------------------------------------------------------------
 CoopStory.onPartnerHold(hold)
-local gameB = newGame("TOBY")
+local gameB = newGame("DUKEY")
 local owB = { game = gameB, map = { id = "BURNED_TOWER1_F" } }
 local ctxB = { game = gameB, save = gameB.save, overworld = owB, runner = newRunner(), mapId = "BURNED_TOWER1_F" }
 local before = #menus
@@ -226,7 +226,7 @@ for _, case in ipairs({ { "WILLS_ROOM", "INDIGO_PLATEAU_POKECENTER1_F", "OPP_ELI
   T.check(not CoopManager.partnerAvailable(owL, false, true), room .. ": no battle invite reaches " .. partnerAt)
   -- the lines of the scene stay in its room
   CoopStory.feed = {}
-  local gameP = newGame("TOBY")
+  local gameP = newGame("DUKEY")
   gameP.overworld = { map = { id = partnerAt } }
   CoopStory.onPartnerText(gameP, { map = room, text = "I have trained all\naround the world," })
   T.check(#CoopStory.feed == 0, room .. ": its lines are not shown in " .. partnerAt)
@@ -258,7 +258,7 @@ do
   for _, m in ipairs(sent) do if m.type == "coop_story_hold" then hold = m end end
   T.check(hold ~= nil and hold.class == "OPP_LEADER_FIX", "offer: CO-OP tells the partner's game to hold the scene")
   if hold then CoopStory.onPartnerHold(hold) end
-  local owP = { game = newGame("TOBY"), map = { id = "VIOLET_GYM" } }
+  local owP = { game = newGame("DUKEY"), map = { id = "VIOLET_GYM" } }
   sent = {}
   CoopStory.finish(ctx)
   local release
@@ -315,7 +315,7 @@ local function together(isHost, partnerClaims)
   CoopStory.held = nil
   sent = {}
   offered = {}
-  local g = newGame(isHost and "MOCHI" or "TOBY")
+  local g = newGame(isHost and "MOCHI" or "DUKEY")
   local ctx = { game = g, save = g.save, overworld = { game = g, map = { id = "BURNED_TOWER1_F" } },
                 runner = newRunner() }
   ctx.runner.co = coroutine.create(function() CoopStory.begin(ctx, SCRIPT) end)

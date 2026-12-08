@@ -15,7 +15,7 @@ local sent = {}
 CoopManager.connected = true
 CoopManager.net = { send = function(_, m) sent[#sent + 1] = m end, isLinked = function() return true end,
                     flush = function() end }
-CoopManager.partner.name = "TOBY"
+CoopManager.partner.name = "DUKEY"
 
 local function withCaps(on)
   CoopManager.partner.caps = on and { [CoopFeed.CAP] = true } or {}
@@ -44,8 +44,8 @@ CoopManager.handlers.coop_event({ game = game }, { type = "coop_event", kind = "
 CoopManager.handlers.coop_event({ game = game }, { type = "coop_event", kind = "bogus" })
 T.check(#CoopFeed.queue == 1, "their catch is queued (an unknown kind is not)")
 T.check(CoopManager.partner.emote == "exclaim" and CoopManager.partner.emoteTimer > 0, "...with a burst over their avatar")
-local line = CoopFeed.line(game, CoopFeed.queue[1], "TOBY")
-T.check(line and line:find("TOBY") and line:find("CAUGHT"), "the card says who and what (" .. tostring(line) .. ")")
+local line = CoopFeed.line(game, CoopFeed.queue[1], "DUKEY")
+T.check(line and line:find("DUKEY") and line:find("CAUGHT"), "the card says who and what (" .. tostring(line) .. ")")
 for i = 1, 3 do
   CoopManager.handlers.coop_event({ game = game }, { type = "coop_event", kind = "evolved", from = "FIXMON_A", species = "FIXMON_C" })
 end
@@ -59,7 +59,7 @@ CoopManager.partner.contest = { active = true, secondsLeft = 200, at = (love and
 local now0 = CoopManager.partnerContestSecondsLeft
 CoopManager.partnerContestSecondsLeft = function() return 125 end
 local l1 = CoopFeed.contestLine(game)
-T.check(l1 and l1:find("02:05") and l1:find("TOBY"), "the partner's contest: their time left (" .. tostring(l1) .. ")")
+T.check(l1 and l1:find("02:05") and l1:find("DUKEY"), "the partner's contest: their time left (" .. tostring(l1) .. ")")
 CoopManager.partner.contest.species, CoopManager.partner.contest.score = "FIXMON_A", 312
 local l2 = CoopFeed.contestLine(game)
 T.check(l2 and l2:find("312"), "...and their best catch's score (" .. tostring(l2) .. ")")

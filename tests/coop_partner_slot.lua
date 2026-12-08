@@ -206,9 +206,9 @@ do
   local battle = hostCopy({ "FIXMON_C", "FIXMON_B" })
   local c = battle.coop
   CoopManager.partner = CoopManager.partner or {}
-  CoopManager.partner.name = "Toby"
+  CoopManager.partner.name = "Dukey"
   local plan = CoopBattle.partnerPlan(battle)
-  T.check(plan and plan[1] == "TOBY" and plan[2] and plan[2]:find("CHOOSING"), "before they choose: their name, still choosing")
+  T.check(plan and plan[1] == "DUKEY" and plan[2] and plan[2]:find("CHOOSING"), "before they choose: their name, still choosing")
   local ally = battle:battlerAt(P.PLAYER_RIGHT)
   local mv = ally.curMoves[1]
   c.partnerActions[c.turn] = { kind = "move", id = mv.id, slot = 1, target = P.OPPONENT_LEFT }

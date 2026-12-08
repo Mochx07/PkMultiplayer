@@ -19,7 +19,7 @@ return function(game)
   local Pokemon = require("src.pokemon.Pokemon")
   local CoopManager = require("src.coop.CoopManager")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local m = Pokemon.new(game.data, role == "host" and "SPECIES_155" or "SPECIES_158", 12)
   m.moves = { { id = "TACKLE", pp = 35 } }
   table.insert(save.party, m)

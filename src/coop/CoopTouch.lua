@@ -197,8 +197,9 @@ function T.targets(s)
       button(out, s, "ok", 8, 116, 64, 12, "a", "OK")
     elseif stage == "role" then
       local rows = s.roleRows and s:roleRows() or { {}, {} }
+      local pitch = #rows >= 5 and 11 or 12
       for n = 1, #rows do
-        add(out, "role:" .. n, 8, 44 + (n - 1) * 12, 144, 12,
+        add(out, "role:" .. n, 8, 44 + (n - 1) * pitch, 144, pitch,
           function() s.roleCursor = n T.action(s, "a") end)
       end
     elseif stage == "joinPick" then
@@ -441,7 +442,15 @@ function T.draw(s)
     if s.stage == "ipEntry" then clear(8, 68, 144, 40)
     elseif s.stage == "portEntry" then
       clear(8, 72, 144, 32)
-      g.setColor(0, 0, 0, 1) F.draw("TAP A DIGIT", 8, 92)
+      g.setColor(0, 0, 0, 1) F.draw("TAP A DIGIT", 8, s.errorMsg and 84 or 92)
+    end
+    -- the buttons took the bottom box the error is drawn in: it goes on the
+    -- last text row of the box above (y 96), in red
+    if s.errorMsg and s.stage ~= "ipEntry" then
+      clear(8, 96, 144, 8)
+      g.setColor(0.8, 0.1, 0.1, 1)
+      F.draw(i18n().fit(tostring(s.errorMsg), 18), 8, 96)
+      g.setColor(1, 1, 1, 1)
     end
   elseif s.touchKind == "team" or s.touchKind == "dex" then clear(8, 128, 144, 12)
   end

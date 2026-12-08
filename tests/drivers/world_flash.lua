@@ -38,7 +38,7 @@ return function(game)
   local CoopManager = require("src.coop.CoopManager")
   local CoopWorld = require("src.coop.CoopWorld")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   save.repelSteps = 500
   local function mon(n, moves)
     local id = ("SPECIES_%03d"):format(n)

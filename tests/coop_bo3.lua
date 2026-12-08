@@ -128,7 +128,7 @@ local function openMatch(A, B, best, fmt)
   local lsB = CoopLink.openLinkState(B, "battle", false, "L-match", fmt, best)
   local tB = lsB.net
   CoopLink.adapter = nil
-  CoopManager.partner.name, CoopManager.partner.id = "TOBY", B.save.coopId
+  CoopManager.partner.name, CoopManager.partner.id = "DUKEY", B.save.coopId
   side = "A"
   local lsA = CoopLink.openLinkState(A, "battle", true, "L-match", fmt, best)
   return lsA, lsB, lsA.net, tB
@@ -175,7 +175,7 @@ CoopReplay.forget()
 love.filesystem.remove(CoopRecord.FILE)
 CoopRecord.forget()
 
-local A, B = newGame("MOCHI", "id-aaa"), newGame("TOBY", "id-bbb")
+local A, B = newGame("MOCHI", "id-aaa"), newGame("DUKEY", "id-bbb")
 local lsA, lsB, tA, tB = openMatch(A, B, 3, CoopVS.FORMATS.lv50)
 local mA, mB = lsA.coopMatch, lsB.coopMatch
 T.check(mA and mB and mA.best == 3 and mB.best == 3 and mA.asker and not mB.asker, "both copies play a best of 3")
@@ -207,8 +207,8 @@ local recA = CoopRecord.against("id-aaa", "id-bbb")
 local recB = CoopRecord.against("id-bbb", "id-aaa")
 local fA, fB = recA and recA.formats.lv50, recB and recB.formats.lv50
 T.check(fA and fA.w == 1 and fA.l == 0 and fA.gw == 2 and fA.gl == 1, "MOCHI's record: a LEVEL 50 win, games 2-1")
-T.check(fB and fB.w == 0 and fB.l == 1 and fB.gw == 1 and fB.gl == 2, "TOBY's record: a LEVEL 50 loss, games 1-2")
-T.check(recA.name == "TOBY" and recB.name == "MOCHI", "each keeps the partner's name")
+T.check(fB and fB.w == 0 and fB.l == 1 and fB.gw == 1 and fB.gl == 2, "DUKEY's record: a LEVEL 50 loss, games 1-2")
+T.check(recA.name == "DUKEY" and recB.name == "MOCHI", "each keeps the partner's name")
 T.check(fA.elo == 1016 and fA.theirElo == 984 and fB.elo == 984 and fB.theirElo == 1016,
         "ELO 1000 each -> 1016 / 984, mirrored on both copies")
 
@@ -314,7 +314,7 @@ runUntil(A, B, lsA, lsB, tA, tB, both("battleRunning"))
 endBattles(A, B, "lose", "win")
 T.check(runUntil(A, B, lsA, lsB, tA, tB, both("matchOver"), 200), "one game: over after the first battle")
 local free = CoopRecord.against("id-bbb", "id-aaa").formats.free
-T.check(free and free.w == 1 and free.l == 0, "a free battle has its own record (TOBY 1-0)")
+T.check(free and free.w == 1 and free.l == 0, "a free battle has its own record (DUKEY 1-0)")
 T.check(free.elo == 1016 and CoopRecord.against("id-aaa", "id-bbb").formats.free.elo == 984,
         "...and its own ELO, mirrored")
 for _ = 1, 400 do frame(A, B, lsA, lsB, tA, tB) end
@@ -346,18 +346,18 @@ local idle = CoopManager.overworldIdle
 CoopManager.overworldIdle = function() return true end
 out = {}
 CoopLink.asked = nil
-CoopLink.onInvite(g, { id = "L5", mode = "battle", format = "lv50", best = 2, name = "TOBY" })
+CoopLink.onInvite(g, { id = "L5", mode = "battle", format = "lv50", best = 2, name = "DUKEY" })
 T.check(lastSent("coop_link_decline") and lastSent("coop_link_decline").reason == "rules",
         "a length this copy does not know is declined")
 out = {}
 CoopLink.asked = nil
-CoopLink.onInvite(g, { id = "L6", mode = "battle", format = "lv50", best = 3, name = "TOBY" })
+CoopLink.onInvite(g, { id = "L6", mode = "battle", format = "lv50", best = 3, name = "DUKEY" })
 local modal = CoopLink.asked
 T.check(modal and modal.lines[3] == "LEVEL 50 RULES" and modal.lines[4] == "BEST OF 3 GAMES",
         "the asked player sees the rules and BEST OF 3 GAMES")
 g.stack:pop()
 CoopLink.asked = nil
-CoopLink.onInvite(g, { id = "L7", mode = "battle", best = 1, name = "TOBY" })
+CoopLink.onInvite(g, { id = "L7", mode = "battle", best = 1, name = "DUKEY" })
 T.check(CoopLink.asked and CoopLink.asked.lines[4] == nil, "one game: no extra line")
 g.stack:pop()
 CoopLink.asked = nil
@@ -454,7 +454,7 @@ for _, lang in ipairs({ "en", "es" }) do
   T.check(ok, lang .. ": every new line translated and fits: " .. table.concat(bad, " / "))
 end
 I18n.forced = "es"
-T.eq(I18n.t("TOBY left\nthe match."), I18n.fitGlyphs("TOBY dejó\nla partida."), "es: the partner left")
+T.eq(I18n.t("DUKEY left\nthe match."), I18n.fitGlyphs("DUKEY dejó\nla partida."), "es: the partner left")
 T.eq(I18n.t("YELLOW WINS!"), I18n.fitGlyphs("¡GANA YELLOW!"), "es: the partner won")
 local wait = CoopMatch.statusLine({ stage = "matchWait" }, CoopMatch.new({ theirName = "YELLOWSTONE" }))
 T.check(len(I18n.t(wait)) <= 18, "es: the longest status line fits: " .. I18n.t(wait))

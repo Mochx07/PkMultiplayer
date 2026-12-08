@@ -16,7 +16,7 @@ return function(game)
   local me = GV.get()
   local CoopManager = require("src.coop.CoopManager")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   table.insert(save.party, require("src.pokemon.Pokemon").new(game.data, "PIKACHU", 10))
   U.teleport(game, "PALLET_TOWN", role == "host" and 5 or 8, 8, "down")
   if role == "host" then check(CoopManager.host(port), "hosting")

@@ -37,7 +37,16 @@ return function(game)
     U.wait(3)
     check(U.shot(game, dir .. "/" .. role .. "/" .. name .. ".png"), "screenshot " .. name)
   end
-  local function open() tapXY(140, 138) U.wait(3) return game.stack:top() end
+  -- the corner CO-OP opener is gone (nightly.4): a phone reaches the menu
+  -- through START > CO-OP ONLINE, which pushes this screen.  The driver
+  -- pushes it the same way and does everything after it by touch.
+  local function open()
+    if game.stack:top() == game.overworld then
+      game.stack:push(require("src.coop.CoopMenu").new(game))
+    end
+    U.wait(3)
+    return game.stack:top()
+  end
   local function row(label)
     local s = game.stack:top()
     if label == "READY" then label = require("src.coop.CoopI18n").t("READY") end
@@ -60,7 +69,7 @@ return function(game)
     for ch in text:gmatch(".") do tap(ch == " " and "space" or "key:" .. ch) end
   end
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local Pokemon = require("src.pokemon.Pokemon")
   for _, sp in ipairs({"PIKACHU", "BULBASAUR", "PIDGEY"}) do
     table.insert(save.party, Pokemon.new(game.data, sp, 20))

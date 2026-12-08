@@ -4,16 +4,16 @@
 --
 -- Both stand in CHERRYGROVE CITY by the MYSTIC WATER fisher (7,12).  The
 -- host (MOCHI) talks to him: his three pages, the gift, his goodbye.  The
--- guest (TOBY) stands next to them and:
+-- guest (DUKEY) stands next to them and:
 --   * reads the scene in the box over their own game, and turns its pages
 --     with their own A (it waits for them; they start late on purpose, so
 --     the pages they missed fold into "Skipped N pages");
---   * reacts with SELECT + UP: the host sees the bubble over TOBY and the
---     line "TOBY: WOW!";
---   * gets the gift in a box of their own, "TOBY received MYSTIC WATER!",
---     and the host's screen then reads "TOBY got one too!".
+--   * reacts with SELECT + UP: the host sees the bubble over DUKEY and the
+--     line "DUKEY: WOW!";
+--   * gets the gift in a box of their own, "DUKEY received MYSTIC WATER!",
+--     and the host's screen then reads "DUKEY got one too!".
 -- The host reacts too (SELECT + DOWN inside its own dialogue box) and its
--- handover page reads "MOCHI got MYSTIC WATER!", not "MOCHI & TOBY".
+-- handover page reads "MOCHI got MYSTIC WATER!", not "MOCHI & DUKEY".
 -- DUO_OLD=1 on the guest takes story.duo out of its caps (a partner without
 -- it): the old timed feed and "You got MYSTIC WATER too!" must come back.
 return function(game)
@@ -37,7 +37,7 @@ return function(game)
   if old and role == "guest" then CM.CAPS["story.duo"] = nil end
   local Pokemon = require("src.pokemon.Pokemon")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   table.insert(save.party, Pokemon.new(game.data, role == "host" and "SPECIES_155" or "SPECIES_158", 12))
   -- the host right above the fisher (he faces up), the guest a step away
   if role == "host" then
@@ -113,10 +113,10 @@ return function(game)
     U.log("host scene over after " .. pages .. " pages")
     check(handover ~= nil, "the handover page came up: " .. tostring(handover))
     if not old then
-      check(handover and handover:find("MOCHI got", 1, true) and not handover:find("TOBY", 1, true),
+      check(handover and handover:find("MOCHI got", 1, true) and not handover:find("DUKEY", 1, true),
             "...naming MOCHI alone on MOCHI's screen")
     else
-      check(handover and handover:find("TOBY", 1, true), "an old partner: the handover names both, as before")
+      check(handover and handover:find("DUKEY", 1, true), "an old partner: the handover names both, as before")
     end
     check((save.inventory[ITEM] or 0) == had + 1, "MOCHI has the MYSTIC WATER")
     -- the partner's reply
@@ -136,7 +136,7 @@ return function(game)
     U.wait(60 * 6)
     if not old then
       check(sawPartnerReact, "the partner's reaction showed over their avatar")
-      check(gotLine == "TOBY got one too!", "the host reads \"TOBY got one too!\" (" .. tostring(gotLine) .. ")")
+      check(gotLine == "DUKEY got one too!", "the host reads \"DUKEY got one too!\" (" .. tostring(gotLine) .. ")")
     else
       check(gotLine == nil, "an old partner sends no reply (" .. tostring(gotLine) .. ")")
     end
@@ -179,7 +179,7 @@ return function(game)
     else
       local first = feedText()
       watch(60 * 3)
-      check(feedText() == first, "the page waits for TOBY's A (" .. first .. ")")
+      check(feedText() == first, "the page waits for DUKEY's A (" .. first .. ")")
       -- a reaction: SELECT + UP
       game.input.state.select = true
       U.wait(3)
@@ -189,7 +189,7 @@ return function(game)
       game.input.state.select = false
       U.wait(8)
       U.shot(game, DIR .. "/2b_own_reaction.png")
-      check(CM.localEmote == "exclaim", "TOBY reacted (WOW)")
+      check(CM.localEmote == "exclaim", "DUKEY reacted (WOW)")
       -- turn the pages with A
       local turned, sawFold = 0, false
       for _ = 1, 40 do
@@ -209,7 +209,7 @@ return function(game)
           U.wait(1)
         end
       end
-      check(turned >= 2, "TOBY turned " .. turned .. " page(s) with A")
+      check(turned >= 2, "DUKEY turned " .. turned .. " page(s) with A")
       check(game.sawHostReact == true, "the host's reaction showed over MOCHI")
       check(ow.player and ow.player.cellX == 6 and ow.player.cellY == 12, "...and stayed put (A talked to nobody, SELECT+UP walked nowhere)")
       U.log("guest saw a fold: " .. tostring(sawFold))
@@ -229,12 +229,12 @@ return function(game)
       check(box == nil and CM.statusMessage and CM.statusMessage:find("You got MYSTIC WATER too!", 1, true),
             "old partner: \"You got MYSTIC WATER too!\" (" .. tostring(CM.statusMessage) .. ")")
     else
-      check(box ~= nil, "a gift box opened on TOBY's screen")
+      check(box ~= nil, "a gift box opened on DUKEY's screen")
       U.wait(70)
       U.shot(game, DIR .. "/4_gift_box.png")
       local txt = box and topText(box) or ""
       U.log("guest box: " .. txt)
-      check(txt:find("TOBY received", 1, true) and txt:find("MYSTIC WATER", 1, true), "\"TOBY received MYSTIC WATER!\"")
+      check(txt:find("DUKEY received", 1, true) and txt:find("MYSTIC WATER", 1, true), "\"DUKEY received MYSTIC WATER!\"")
       for _ = 1, 10 do
         if game.stack:top() ~= box then break end
         U.tap(game, "a")
@@ -242,7 +242,7 @@ return function(game)
       end
       check(game.stack:top() == ow, "A closes it")
     end
-    check((save.inventory[ITEM] or 0) == had + 1, "TOBY has the MYSTIC WATER too")
+    check((save.inventory[ITEM] or 0) == had + 1, "DUKEY has the MYSTIC WATER too")
     U.wait(60 * 4)
   end
   U.shot(game, DIR .. "/5_end.png")

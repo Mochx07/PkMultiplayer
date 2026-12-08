@@ -60,7 +60,7 @@ return function(game)
   local P = BattleState.POS
   local save = U.freshSave(game)
   -- seven letters: the longest name a player can give
-  save.player.name = role == "host" and "MOCHIXL" or "TOBYMON"
+  save.player.name = role == "host" and "MOCHIXL" or "DUKEYMN"
 
   local function speciesNamed(name)
     for id, def in pairs(game.data.pokemon) do

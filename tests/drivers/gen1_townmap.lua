@@ -13,7 +13,7 @@ return function(game)
   end
   local CoopManager = require("src.coop.CoopManager")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   table.insert(save.party, require("src.pokemon.Pokemon").new(game.data, "PIKACHU", 10))
   local MY = role == "host" and "PALLET_TOWN" or "VIRIDIAN_CITY"
   local THEIRS = role == "host" and "VIRIDIAN_CITY" or "PALLET_TOWN"

@@ -41,7 +41,7 @@ return function(game)
   end
 
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local lead = Pokemon.new(game.data, "MEWTWO", 70)
   table.insert(save.party, lead)
   Bag.add(save, "SILPH_SCOPE", 1, game.data)
@@ -220,7 +220,7 @@ return function(game)
           lastText = txt
           pages = pages + 1
           U.log("host Fuji page " .. pages .. ": " .. txt)
-          if normText(txt):find("MOCHI & TOBY", 1, true) then sawDuo = true end
+          if normText(txt):find("MOCHI & DUKEY", 1, true) then sawDuo = true end
           if txt:find("FLUTE", 1, true) and txt:find("received", 1, true) then sawHandover = txt end
           if pages == 1 then
             U.wait(70)
@@ -235,7 +235,7 @@ return function(game)
       end
       U.wait(2)
     end
-    check(sawDuo, "Mr. Fuji addresses MOCHI & TOBY on host screen")
+    check(sawDuo, "Mr. Fuji addresses MOCHI & DUKEY on host screen")
     check(sawHandover and sawHandover:find("MOCHI received", 1, true),
           "handover page names MOCHI alone: " .. tostring(sawHandover))
     check((save.inventory.POKE_FLUTE or 0) == 1 and save.flags.EVENT_GOT_POKE_FLUTE == true,
@@ -246,7 +246,7 @@ return function(game)
       if CM.statusMessage and CM.statusMessage:find("too!", 1, true) then gotToo = true break end
       U.wait(1)
     end
-    check(gotToo, "host sees 'TOBY got one too!' (" .. tostring(CM.statusMessage) .. ")")
+    check(gotToo, "host sees 'DUKEY got one too!' (" .. tostring(CM.statusMessage) .. ")")
     CM.sendChat("HOST_FLUTE_DONE")
     waitForChat("GUEST_FLUTE_DONE", 25)
   else
@@ -261,7 +261,7 @@ return function(game)
     local firstLine = normText((CoopStory.feed[1] and CoopStory.feed[1][1] or "") .. " "
                                .. (CoopStory.feed[1] and CoopStory.feed[1][2] or ""))
     U.log("guest first feed page: " .. firstLine)
-    check(firstLine:find("TOBY & MOCHI", 1, true), "guest's duo feed names TOBY & MOCHI first")
+    check(firstLine:find("DUKEY & MOCHI", 1, true), "guest's duo feed names DUKEY & MOCHI first")
 
     -- Keep turning feed pages with A while the host's scene is running or
     -- until the gift box pops up on the guest's stack
@@ -285,8 +285,8 @@ return function(game)
     U.shot(game, DIR .. "/4_duo_handover_guest.png")
     local gtxt = giftBox and topText(giftBox) or ""
     U.log("guest gift box: " .. gtxt)
-    check(gtxt:find("TOBY received", 1, true) and gtxt:find("FLUTE", 1, true),
-          "guest gift box reads 'TOBY received POKe FLUTE!'")
+    check(gtxt:find("DUKEY received", 1, true) and gtxt:find("FLUTE", 1, true),
+          "guest gift box reads 'DUKEY received POKe FLUTE!'")
     for _ = 1, 15 do
       if game.stack:top() ~= giftBox then break end
       U.tap(game, "a")

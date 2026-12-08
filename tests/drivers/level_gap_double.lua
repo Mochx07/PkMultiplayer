@@ -26,7 +26,7 @@ return function(game)
   local BattleState = require("src.battle.BattleState")
   local CoopBattle = require("src.coop.CoopBattle")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local level = role == "host" and 40 or 10
   for _, n in ipairs(role == "host" and { 157, 18, 65 } or { 158, 161, 163 }) do
     local m = Pokemon.new(game.data, ("SPECIES_%03d"):format(n), level)

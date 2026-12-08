@@ -30,7 +30,7 @@ local battle = BattleState.newTrainer(game, "OPP_FIX_YOUNGSTER", 1)
 game.stack:push(battle)
 CoopManager.net = { send = function() end, flush = function() end, isLinked = function() return true end }
 local partner = { CoopManager.wireMon(Pokemon.new(Data, "FIXMON_B", 30, function(a) return a end)) }
-CoopBattle.initBattle(battle, save.party, partner, { name = "TOBY" }, 77, "SCR")
+CoopBattle.initBattle(battle, save.party, partner, { name = "DUKEY" }, 77, "SCR")
 
 local foe = battle:battlerAt(P.OPPONENT_LEFT)
 local mine, theirs = battle:battlerAt(P.PLAYER_LEFT), battle:battlerAt(P.PLAYER_RIGHT)

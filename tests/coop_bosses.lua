@@ -84,7 +84,7 @@ local function link(caps)
   sent = {}
   CoopManager.connected = true
   CoopManager.isConnected = function() return true end
-  CoopManager.partner = { name = "TOBY", map = "ROUTE29", lastSeen = os.time() + 1e6, healthy = 3,
+  CoopManager.partner = { name = "DUKEY", map = "ROUTE29", lastSeen = os.time() + 1e6, healthy = 3,
                           caps = caps or { [CoopBoss.CAP] = true } }
   CoopManager.net = { send = function(_, m) sent[#sent + 1] = onWire(m) end,
                       isLinked = function() return true end, flush = function() end }

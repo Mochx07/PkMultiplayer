@@ -52,7 +52,7 @@
    - **`OverworldState:tryHiddenObject` & `OverworldState:tryCardKeyDoor`**: Wrapped with `CoopStory.recordAction`.
    - **`OverworldState:billsHouseBillExits`**: Shares `EVENT_USED_CELL_SEPARATOR_ON_BILL`, `EVENT_MET_BILL`, `EVENT_MET_BILL_2`, and `BILLSHOUSE_BILL1` visibility when Bill exits the Cell Separator.
    - **`OverworldState:engageTrainer`**: Wrapped with `CoopStory.beginLua` / `CoopStory.finishLua` in Gen 1 so trainer battles engaged via coordinate triggers (`SILPH_CO_11F.onStep`), sight (`checkTrainerSight`), or talk share their victory flags (`victories.lua`), `onVictory` scripts (`POKEMON_TOWER_7F.onVictory`), and `onDone` callbacks (`silphRocketsLeave`, Yellow's `ROCKETHIDEOUTB4F_ROCKET` Lift Key drop) with the partner.
-   - **`Font.split` / `Font.drawCode` / `Font.advanceOf`**: Added an 8x8 pixel fallback glyph for `"&"` when the active charmap has no `"&"` code (Gen 1's font charmap lacks `"&"`, which previously rendered `"MOCHI & TOBY"` as `"MOCHI   TOBY"` with a missing glyph warning).
+   - **`Font.split` / `Font.drawCode` / `Font.advanceOf`**: Added an 8x8 pixel fallback glyph for `"&"` when the active charmap has no `"&"` code (Gen 1's font charmap lacks `"&"`, which previously rendered `"MOCHI & DUKEY"` as `"MOCHI   DUKEY"` with a missing glyph warning).
 
 ---
 
@@ -77,8 +77,8 @@
    - Verified screenshots in `/tmp/pkm_six_tower/{host,guest}/`:
      - `1_marowak_begone.png` / `1_marowak_feed.png`: Host triggers Ghost Marowak at `POKEMON_TOWER_6F (10, 16)`; Guest reads `"Be gone... Intruders..."` in the `story.duo` feed and receives `EVENT_BEAT_GHOST_MAROWAK`.
      - `2_tower7f_fuji.png`: Both stand before Mr. Fuji on `POKEMON_TOWER_7F`, talk to him, set `EVENT_RESCUED_MR_FUJI`, hide `POKEMONTOWER7F_MR_FUJI`, and warp together to `MR_FUJIS_HOUSE`.
-     - `3_duo_scene_host.png` / `3_duo_scene_guest.png`: Duo scene in `MR_FUJIS_HOUSE` renders `"MR.FUJI: MOCHI & TOBY."` on Host and `"MR.FUJI: TOBY & MOCHI."` on Guest (with the new Gen 1 `"&"` glyph and `SELECT: REACT` tab).
-     - `4_duo_handover_host.png` / `4_duo_handover_guest.png`: Host reads `"MOCHI received a POKe FLUTE!"`, Guest turns their pages with A and gets their own `"TOBY received POKe FLUTE!"` box, and Host reads `"TOBY got one too!"`.
+     - `3_duo_scene_host.png` / `3_duo_scene_guest.png`: Duo scene in `MR_FUJIS_HOUSE` renders `"MR.FUJI: MOCHI & DUKEY."` on Host and `"MR.FUJI: DUKEY & MOCHI."` on Guest (with the new Gen 1 `"&"` glyph and `SELECT: REACT` tab).
+     - `4_duo_handover_host.png` / `4_duo_handover_guest.png`: Host reads `"MOCHI received a POKe FLUTE!"`, Guest turns their pages with A and gets their own `"DUKEY received POKe FLUTE!"` box, and Host reads `"DUKEY got one too!"`.
      - `5_snorlax_boss_menu.png`: Using `POKE_FLUTE` next to Route 12 Snorlax wakes it into `BATTLE MODE: CO-OP BOSS / SOLO BATTLE`.
 2. **`tests/drivers/six_silph_personal.lua`** (port `7922`, `red`, `PkN3_six_A` / `PkN3_six_B`):
    - Command:

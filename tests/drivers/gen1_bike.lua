@@ -44,7 +44,7 @@ return function(game)
   -- the guest plays in Spanish, so the shots show both languages
   if role == "guest" then require("src.coop.CoopI18n").forced = "es" end
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local m = Pokemon.new(game.data, game.data.pokemon.SPECIES_160 and "SPECIES_160" or next(game.data.pokemon), 40)
   save.party[1] = m
   save.visited = save.visited or {}

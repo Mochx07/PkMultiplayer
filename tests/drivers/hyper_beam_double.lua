@@ -30,7 +30,7 @@ return function(game)
   local save = U.freshSave(game)
   save.options = save.options or {}
   save.options.animations = true
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local m = Pokemon.new(game.data, role == "host" and "SPECIES_249" or "SPECIES_143", 60)
   m.moves = { { id = "HYPER_BEAM", pp = 30 } }
   table.insert(save.party, m)

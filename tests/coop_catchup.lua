@@ -33,7 +33,7 @@ CoopManager.connected = true
 CoopManager.isConnected = function() return true end
 CoopManager.storySync = true
 CoopManager.partner = CoopManager.partner or {}
-CoopManager.partner.name = "TOBY"
+CoopManager.partner.name = "DUKEY"
 CoopManager.partner.healthy = 3
 CoopManager.partner.lastSeen = math.huge
 CoopManager.partner.caps = { [CoopCatchUp.CAP] = true }
@@ -241,14 +241,14 @@ gA.save.flags.FOGBADGE = nil
 CoopCatchUp.sendInfo(gA)
 
 -- the other copy: one badge, in Violet
-local gB, owB = worldGame("TOBY", "VIOLET_CITY")
+local gB, owB = worldGame("DUKEY", "VIOLET_CITY")
 gB.save.flags.ZEPHYRBADGE = true
 CoopCatchUp.onInfo(sentOf("coop_catchup_info")[#sentOf("coop_catchup_info")])
 T.check(CoopCatchUp.behind(gB), "behind: one badge against the partner's three")
 local miss = CoopCatchUp.missing(gB)
 T.eq(table.concat(miss, ","), "HIVEBADGE,PLAINBADGE", "behind: the badges the partner has and you lack")
 local text = CoopCatchUp.describe(gB)
-T.check(text:find("TOBY has 2\nbadges you lack:", 1, true) and text:find("HIVE, PLAIN", 1, true),
+T.check(text:find("DUKEY has 2\nbadges you lack:", 1, true) and text:find("HIVE, PLAIN", 1, true),
         "the box says how many and which (" .. text:gsub("\n", "/"):gsub("\f", " | ") .. ")")
 for line in (text .. "\n"):gsub("\f", "\n"):gmatch("(.-)\n") do
   T.check(#line <= 18, "box line fits 18 columns: '" .. line .. "'")
@@ -320,7 +320,7 @@ TB.new = function(game, txt, onDone, opts) local b = { text = txt, onDone = onDo
 sent = {}
 T.check(CoopCatchUp.open(gB, owB) == true, "open: the box with the question")
 local box = boxes[#boxes]
-T.check(box and box.text:find("Meet TOBY in\nECRUTEAK CITY?", 1, true), "open: ...ends 'Meet TOBY in ECRUTEAK CITY?'")
+T.check(box and box.text:find("Meet DUKEY in\nECRUTEAK CITY?", 1, true), "open: ...ends 'Meet DUKEY in ECRUTEAK CITY?'")
 T.check(box and box.opts and box.opts.defaultNo == true, "open: the cursor starts on NO")
 T.check(#sentOf("coop_catchup_req") == 0, "open: nothing asked before YES")
 box.opts.choice(true)
@@ -329,7 +329,7 @@ T.check(req and req.town == "ECRUTEAK_CITY", "YES: the partner is asked")
 T.check(CoopCatchUp.request(gB, owB) == false, "a second request waits for the first answer")
 
 -- the partner's game: asked only when idle
-local gP, owP = worldGame("TOBY", "ECRUTEAK_CITY")
+local gP, owP = worldGame("DUKEY", "ECRUTEAK_CITY")
 gP.stack:push(owP)
 sent = {}
 gP.stack:push({ isTextBox = true })

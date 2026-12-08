@@ -39,7 +39,7 @@ return function(game)
   local CoopManager = require("src.coop.CoopManager")
   local CoopWorld = require("src.coop.CoopWorld")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   save.repelSteps = 500
   local function mon(n, moves, nick)
     local id = ("SPECIES_%03d"):format(n)
@@ -174,7 +174,7 @@ return function(game)
     local told = false
     for _ = 1, 60 * 20 do
       local st = CoopManager.statusMessage
-      if st and st:find("CUT", 1, true) and st:find("TOBY", 1, true) then told = true break end
+      if st and st:find("CUT", 1, true) and st:find("DUKEY", 1, true) then told = true break end
       U.wait(1)
     end
     check(told, "the host is told: " .. tostring(CoopManager.statusMessage))

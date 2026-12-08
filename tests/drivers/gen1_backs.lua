@@ -13,7 +13,7 @@ return function(game)
   local BattleState = require("src.battle.BattleState")
   local CoopBattle = require("src.coop.CoopBattle")
   local battle = BattleState.newWild(game, "PIDGEY", 5)
-  CoopBattle.initBattle(battle, { save.party[1] }, { Pokemon.new(game.data, b, 14) }, { name = "TOBY" }, 4242, nil)
+  CoopBattle.initBattle(battle, { save.party[1] }, { Pokemon.new(game.data, b, 14) }, { name = "DUKEY" }, 4242, nil)
   battle.coop.partnerLost = true
   battle.onFinish = function() end
   game.overworld:pushBattle(battle)

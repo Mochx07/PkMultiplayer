@@ -2043,12 +2043,12 @@ function CoopBattle.drawReconnecting(battle)
   love.graphics.setColor(1, 1, 1, 1)
   Font.drawBox(1, 5, 18, 7)
   love.graphics.setColor(0, 0, 0, 1)
-  Font.draw("RECONNECTING...", 16, 56)
-  Font.draw(name, 16, 72)
+  Font.draw("RECONNECTING...", 16, 50)
+  Font.draw(name, 16, 63)
   if c.linkLostAt then
-    Font.draw(string.format("AI IN %ds", math.max(0, math.ceil(CoopBattle.LINK_GRACE - c.linkLostAt))), 16, 88)
+    Font.draw(string.format("AI IN %ds", math.max(0, math.ceil(CoopBattle.LINK_GRACE - c.linkLostAt))), 16, 76)
   else
-    Font.draw("RESUMING...", 16, 88)
+    Font.draw("RESUMING...", 16, 76)
   end
   love.graphics.setColor(1, 1, 1, 1)
   return true

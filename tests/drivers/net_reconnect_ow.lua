@@ -88,7 +88,7 @@ return function(game)
   if role == "guest" then
     local bootId = CoopManager.net.identity
     -- ...and CONTINUE loads the real save (Game:loadGame replaces game.save)
-    playSave("TOBY", { 158, 161 })
+    playSave("DUKEY", { 158, 161 })
     U.log("guest: boot save id " .. tostring(bootId) .. ", playing save id " .. tostring(CoopManager.coopId()))
   end
   secs(8)

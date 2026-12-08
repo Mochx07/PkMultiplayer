@@ -292,7 +292,7 @@ end
 
 local function font() return i18n().font() end
 
--- "MOCHI      1" / "TOBY       0" under "GAME 2 OF 3"
+-- "MOCHI      1" / "DUKEY       0" under "GAME 2 OF 3"
 function CoopMatch.drawScore(m, y)
   local Font = font()
   local I = i18n()

@@ -708,10 +708,13 @@ function CoopNewGame:draw()
     local rows = self:roleRows()
     if self.roleCursor < 1 or self.roleCursor > #rows then self.roleCursor = 1 end
     Font.draw("SELECT ROLE:", 8, 32)
+    -- five rows (HOST, HOST ONLINE, JOIN, PORT, STORY SYNC) at 11 px end
+    -- at y 96, above the box's bottom border (104)
+    local pitch = #rows >= 5 and 11 or 12
     for i, r in ipairs(rows) do
-      Font.draw(fit(r.label, 16), 24, 44 + (i - 1) * 12)
+      Font.draw(fit(r.label, 16), 24, 44 + (i - 1) * pitch)
     end
-    Font.drawCode(CURSOR, 12, 44 + (self.roleCursor - 1) * 12)
+    Font.drawCode(CURSOR, 12, 44 + (self.roleCursor - 1) * pitch)
     footer = "A:SELECT  B:BACK"
 
   elseif self.stage == "joinPick" then
@@ -849,10 +852,13 @@ function CoopNewGame:draw()
     footer = self.quitAsk and "B AGAIN: QUIT" or "A:READY  B:QUIT"
   end
 
-  if footer then Font.draw(footer, 8, 120) end
   if self.errorMsg then
-    -- the reason in full, and what to do about it
-    require("src.coop.CoopMenu").drawError(self.errorMsg, self.port, 8, 128, 2)
+    -- the reason in full, and what to do about it: in the box's two text
+    -- rows (120 and 128) where the footer would be -- a third row at 136
+    -- is the border
+    require("src.coop.CoopMenu").drawError(self.errorMsg, self.port, 8, 120, 2)
+  elseif footer then
+    Font.draw(footer, 8, 120)
   end
   love.graphics.setColor(1, 1, 1, 1)
 end

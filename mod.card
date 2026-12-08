@@ -21,12 +21,12 @@ return {
     known = {
       "Gen 1 and Gen 2 games only; on other generations the mod does nothing",
       "emote bubbles are drawn pills: the cartridge's own bubble sheet is not imported by Gen2Recomped",
-      "both players need the same PkMultiplayer version (nightly.3+ uses link protocol 17)",
+      "both players need the same PkMultiplayer version (2.0 uses link protocol 18; 1.6.x uses 16)",
     },
   },
   credits = {
     { who = "UNDERdecodedHD / Cedric", for_ = "Gen2Recomped, the game this mod runs in" },
     { who = "bryanthaboi", for_ = "Gen1Recomp, Gen2Recomped's base" },
   },
-  compat = { engine = ">=0.7.6 <2.0.0", modApi = 2 },
+  compat = { engine = ">=0.8.62 <2.0.0", modApi = 2 },
 }

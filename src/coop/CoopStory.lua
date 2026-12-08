@@ -3,7 +3,7 @@
 -- partner too.  Standing on the same map, they live it with you (names,
 -- text, the warp); anywhere else, they just get its outcome.
 --
---   * Names.  While such a script runs, {PLAYER} reads "TOBY & MOCHX" in its
+--   * Names.  While such a script runs, {PLAYER} reads "DUKEY & MOCHX" in its
 --     text boxes (TextBox soft-wraps the longer line), on both screens.
 --   * Text.  Every line the script shows is sent to the partner, who reads it
 --     in a box over their own game -- without being frozen -- so both follow
@@ -565,7 +565,7 @@ function CoopStory.claim(ctx, class)
   return "ours"
 end
 
--- "TOBY & MOCHX" while a shared, non-personal script is on screen
+-- "DUKEY & MOCHX" while a shared, non-personal script is on screen
 function CoopStory.duoName()
   if CoopStory.renderDuo then return CoopStory.renderDuo end
   local st = CoopStory.current
@@ -574,9 +574,9 @@ function CoopStory.duoName()
 end
 
 -- EACH SCREEN NAMES ITS OWN PLAYER FIRST (1.20).  The partner used to get the
--- line already filled in on our side -- "MOCHI & TOBY" on TOBY's screen too,
+-- line already filled in on our side -- "MOCHI & DUKEY" on DUKEY's screen too,
 -- always second, the guest in someone else's story.  The line now also goes
--- over unfilled (`raw`), and each copy fills it in itself: "TOBY & MOCHI"
+-- over unfilled (`raw`), and each copy fills it in itself: "DUKEY & MOCHI"
 -- there.  A partner from before 1.20 reads `text`, as it always did.
 function CoopStory.localDuo(game)
   local CM = manager()
@@ -1600,7 +1600,7 @@ function CoopStory.onPartnerRewards(game, msg)
   local okD, CoopDuo = pcall(require, "src.coop.CoopDuo")
   if #gifts > 0 and here and okD and CoopDuo.on() then
     -- 1.20 duo: handed over in a box each, with the jingle, as the cartridge
-    -- does -- "TOBY received POTION!" -- once this player is free
+    -- does -- "DUKEY received POTION!" -- once this player is free
     CoopDuo.queueGifts(game, gifts, msg.eid)
   elseif #got > 0 then
     -- (the font has no "+": "TM34 +1" read "TM34 1", like a count)

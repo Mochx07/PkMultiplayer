@@ -107,9 +107,9 @@ local function use(name)
   active = name
   local c = copies[name].state
   MG.session, MG.pending, MG.asked = c.session, c.pending, c.asked
-  CoopManager.partner.name = name == "A" and "TOBY" or "MOCHI"
+  CoopManager.partner.name = name == "A" and "DUKEY" or "MOCHI"
   package.loaded["src.core.Game"] = copies[name].game
-  CoopManager.getLocalPlayerName = function() return name == "A" and "MOCHI" or "TOBY" end
+  CoopManager.getLocalPlayerName = function() return name == "A" and "MOCHI" or "DUKEY" end
 end
 local statuses = {}
 CoopManager.net = { send = function(_, m) queue[#queue + 1] = { from = active, m = m } return true end, flush = function() end }

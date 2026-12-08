@@ -70,6 +70,25 @@ local function upvalue(fn, wanted, depth)
   return nil
 end
 
+local GSC_MAGIKARP = {
+  start = 2,
+  rows = {
+    { 110, 1 }, { 310, 2 }, { 710, 4 }, { 2710, 20 }, { 7710, 50 },
+    { 17710, 100 }, { 32710, 150 }, { 47710, 150 }, { 57710, 100 },
+    { 62710, 50 }, { 64710, 20 }, { 65210, 5 }, { 65410, 2 }, { 65510, 1 },
+  },
+}
+
+local function magikarpTable()
+  local game = CoopMinigame.game or package.loaded["src.core.Game"]
+  local okT, RomTables = pcall(require, "src.import.Gen2RomTables")
+  if okT and RomTables and RomTables.get and game then
+    local ok, tbl = pcall(RomTables.get, game, "magikarp")
+    if ok and type(tbl) == "table" and tbl.rows and tbl.rows[1] then return tbl end
+  end
+  return GSC_MAGIKARP
+end
+
 -- (mon, otId) -> feet, inches; and (feet, inches) -> the cartridge's text
 function Karp.engine()
   if Karp.measureFn then return Karp.measureFn, Karp.textFn end
@@ -77,7 +96,12 @@ function Karp.engine()
   if not ok or type(Commands) ~= "table" then return nil end
   pcall(require, "src.script.Gen2Specials")
   local special = Commands.g2_magikarp_length
-  Karp.measureFn = upvalue(special, "magikarpLength", 0)
+  local rawMeasure = upvalue(special, "magikarpLength", 0)
+  -- Gen2Recomped 0.8.62+ takes the cartridge's MagikarpLengths table as arg 3;
+  -- older engines ignore the extra argument.
+  Karp.measureFn = rawMeasure and function(mon, otId, tbl)
+    return rawMeasure(mon, otId, tbl or magikarpTable())
+  end or nil
   Karp.textFn = upvalue(special, "lengthText", 0)
   return Karp.measureFn, Karp.textFn
 end

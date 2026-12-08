@@ -10,7 +10,7 @@
 - **Time Capsule:** Red/Blue/Yellow and Gold/Silver/Crystal can link to chat, emote and trade (under the game's own Time Capsule rules).
 - **Gold/Silver with Crystal (experimental):** rule G/S+C STORY, off by default; shares the story by translating 1159 events. Some scenes stay apart.
 - **More VPNs:** besides ZeroTier, Tailscale, Radmin VPN, Hamachi and WireGuard. The host screen lists every address (SELECT steps through them) and the code follows the one shown.
-- **Discord:** "Ask to Join" while hosting (a click dials in), "Co-op with TOBY", and **AFK** after 3 minutes (also a Zzz over your avatar on your partner's screen).
+- **Discord:** "Ask to Join" while hosting (a click dials in), "Co-op with DUKEY", and **AFK** after 3 minutes (also a Zzz over your avatar on your partner's screen).
 - **Red/Blue:** a Pokémon that follows you, with the cartridge's body-shape party icon.
 
 ### Changed
@@ -41,7 +41,7 @@
 - **Cápsula del Tiempo:** Rojo/Azul/Amarillo y Oro/Plata/Cristal pueden enlazarse para chatear, usar emotes e intercambiar (con las reglas de la Cápsula del propio juego).
 - **Oro/Plata con Cristal (experimental):** regla HISTORIA O/P+C, apagada de fábrica; comparte la historia traduciendo 1159 eventos. Algunas escenas siguen aparte.
 - **Más VPN:** además de ZeroTier, Tailscale, Radmin VPN, Hamachi y WireGuard. La pantalla de anfitrión enseña todas las direcciones (SELECT cambia) y el código sigue a la elegida.
-- **Discord:** «Pedir unirse» al hospedar (un clic conecta), «Co-op con TOBY», y **AFK** a los 3 minutos (también un Zzz sobre su avatar en la pantalla del compañero).
+- **Discord:** «Pedir unirse» al hospedar (un clic conecta), «Co-op con DUKEY», y **AFK** a los 3 minutos (también un Zzz sobre su avatar en la pantalla del compañero).
 - **Rojo/Azul:** el Pokémon que los sigue, con el icono de silueta del cartucho.
 
 ### Cambios

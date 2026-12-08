@@ -27,7 +27,7 @@ return function(game)
   I18n.forced = "es"
 
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
 
   -- Host party:
   -- 1. PIDGEY (Level 12, Normal/Flying)

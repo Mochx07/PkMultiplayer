@@ -291,7 +291,7 @@ do
   local mine = newGame("ME")
   mine.save.visited = { VIOLET_CITY = true }
   local p = CoopManager.partner
-  p.name = "TOBY"
+  p.name = "DUKEY"
   p.map, p.cx, p.cy, p.lastSeen = "VIOLET_CITY", 5, 6, 1e12
   p.inBattle, p.busy, p.inDialogue, p.surfing = false, false, false, false
   CoopManager.lastWarpAt = nil
@@ -349,7 +349,7 @@ do
   p.inBattle = false
 
   -- B's side: busy players are not asked; idle ones get a YES/NO box
-  local theirs = newGame("TOBY")
+  local theirs = newGame("DUKEY")
   local tow = overworld(theirs, "VIOLET_CITY")
   tow.game = theirs
   theirs.overworld = tow

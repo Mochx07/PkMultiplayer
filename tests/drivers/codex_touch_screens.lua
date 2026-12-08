@@ -49,7 +49,7 @@ return function(game)
     local f = io.open(dir.."/"..name,"r") if f then f:close() return true end return false
   end
   local save = U.freshSave(game)
-  save.player.name, save.player.rival = role == "host" and "MOCHI" or "TOBY", "GARY"
+  save.player.name, save.player.rival = role == "host" and "MOCHI" or "DUKEY", "GARY"
   save.flags = save.flags or {} save.flags.EVENT_CHOSE_SQUIRTLE = true
   local Pokemon = require("src.pokemon.Pokemon")
   for _, species in ipairs({"PIKACHU","BULBASAUR","PIDGEY","RATTATA","SQUIRTLE","CHARMANDER"}) do

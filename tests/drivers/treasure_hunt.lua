@@ -41,7 +41,7 @@ return function(game)
   local Treasure = require("src.coop.mg.Treasure")
   local Collision = require("src.world.Collision")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   save.repelSteps = 0
 
   local MAP

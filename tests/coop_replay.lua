@@ -17,7 +17,7 @@ CoopManager.net = { send = function(_, m) sent[#sent + 1] = m return true end, f
 -- --------------------------------------------- a battle through a tunnel
 local function battleThrough(asker)
   local t = CoopLink.newTunnel(asker and "L-ask" or "L-asked")
-  CoopReplay.start(t, { asker = asker, myName = "MOCHI", theirName = "TOBY", format = "lv50" })
+  CoopReplay.start(t, { asker = asker, myName = "MOCHI", theirName = "DUKEY", format = "lv50" })
   local myParty, theirParty = { { species = "SNORLAX", level = 40 } }, { { species = "PIDGEY", level = 10 } }
   t:send({ type = "hello", name = "MOCHI" })
   t:send({ type = "party", mons = myParty, seed = asker and 4242 or nil, forceLevel = asker and 50 or nil })
@@ -38,7 +38,7 @@ end
 local t = battleThrough(true)
 local r = CoopReplay.build(t.rec, "2026-11-02 21:30")
 T.check(r and r.v == 1 and r.date == "2026-11-02 21:30" and r.format == "lv50", "a battle builds a replay")
-T.check(r.me == "host" and r.hostName == "MOCHI" and r.guestName == "TOBY", "the asker is the host")
+T.check(r.me == "host" and r.hostName == "MOCHI" and r.guestName == "DUKEY", "the asker is the host")
 T.check(r.hostParty[1].species == "SNORLAX" and r.guestParty[1].species == "PIDGEY", "both parties, on their sides")
 T.check(r.hostParty[1].level == 40, "the parties are copies, taken when they were sent")
 T.check(r.seed == 4242 and r.forceLevel == 50, "the host's seed and level rule")
@@ -48,7 +48,7 @@ T.check(r.log[1].side == "host" and r.log[1].msg.slot == 1 and r.log[2].side == 
 
 local t2 = battleThrough(false)
 local r2 = CoopReplay.build(t2.rec, "2026-11-02 21:31")
-T.check(r2.me == "guest" and r2.hostName == "TOBY" and r2.guestName == "MOCHI", "on the asked copy the partner is the host")
+T.check(r2.me == "guest" and r2.hostName == "DUKEY" and r2.guestName == "MOCHI", "on the asked copy the partner is the host")
 T.check(r2.hostParty[1].species == "PIDGEY" and r2.guestParty[1].species == "SNORLAX" and r2.seed == 4242,
         "...with the partner's party and seed on the host side")
 T.check(r2.log[1].side == "guest" and r2.log[2].side == "host", "...and our actions on the guest side")
@@ -75,7 +75,7 @@ local back = CoopReplay.load(names[1])
 T.check(back and back.hostName == "MOCHI" and #back.log == 4 and back.seed == 4242, "...and it reads back the same")
 T.check(t.rec == nil, "the recording is dropped once written")
 local label, info = CoopReplay.describe(back, names[1])
-T.check(label:match("^VS TOBY %d%d%-%d%d$") and info[1] == "LEVEL 50" and info[3] == "A: WATCH",
+T.check(label:match("^VS DUKEY %d%d%-%d%d$") and info[1] == "LEVEL 50" and info[3] == "A: WATCH",
         "the list says who it was against, the day and the rules: " .. label)
 T.check(#label <= 16, "the label fits a menu row")
 T.check(CoopReplay.load("../../secrets.json") == nil and CoopReplay.load("nope.json") == nil,

@@ -21,7 +21,7 @@ return function(game)
   local CoopVS = require("src.coop.CoopVS")
   local I18n = require("src.coop.CoopI18n")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
 
   -- In Yellow, give valid teams
   table.insert(save.party, Pokemon.new(game.data, "PIKACHU", 25))

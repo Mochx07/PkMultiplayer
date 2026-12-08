@@ -4,12 +4,12 @@
 --   pair.sh <mod> duo_badge.lua <port> gold <host> <guest> <out>
 --
 -- Both stand in front of FALKNER in VIOLET GYM.  The host (MOCHI) talks to
--- him, picks CO-OP, the guest (TOBY) accepts the invite, and the two win the
+-- him, picks CO-OP, the guest (DUKEY) accepts the invite, and the two win the
 -- double.  Then each screen hands the ZEPHYRBADGE to its own player by name:
 --   * MOCHI's screen: Falkner's own line, "MOCHI received ZEPHYRBADGE."
---     (not "MOCHI & TOBY"), and later "TOBY got one too!";
---   * TOBY's screen: a box "TOBY received ZEPHYRBADGE." with the badge
---     fanfare, then the TM the scene handed over, "TOBY received TM31!".
+--     (not "MOCHI & DUKEY"), and later "DUKEY got one too!";
+--   * DUKEY's screen: a box "DUKEY received ZEPHYRBADGE." with the badge
+--     fanfare, then the TM the scene handed over, "DUKEY received TM31!".
 -- Every text the engine fills in is logged (substitute), so the prize money
 -- line of each battle shows whose name it carries.
 return function(game)
@@ -31,7 +31,7 @@ return function(game)
   local Badges = require("src.inventory.Badges")
   local Pokemon = require("src.pokemon.Pokemon")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local best
   for id, mv in pairs(game.data.moves or {}) do
     if mv.name == "PSYCHIC" then best = id break end
@@ -148,16 +148,16 @@ return function(game)
   U.log(("%s TM31 (%s) in bag: %s; deferred %d, waiting boxes %d"):format(role, tostring(tm),
         tostring(save.inventory[tm]), #require("src.coop.CoopStory").deferred, #CoopDuo.handovers))
   check(tm and (save.inventory[tm] or 0) >= 1, save.player.name .. " has TM31")
-  if role == "guest" then check(gifts >= 2, "the TM was handed to TOBY in a box too (" .. gifts .. " box(es))") end
+  if role == "guest" then check(gifts >= 2, "the TM was handed to DUKEY in a box too (" .. gifts .. " box(es))") end
   check(battles == 1 and lastBattle and lastBattle.coopDouble, "one battle, the co-op double vs FALKNER")
   check(lastBattle and lastBattle.result == "win", "won (" .. tostring(lastBattle and lastBattle.result) .. ")")
   check(Badges.has(save, { id = "ZEPHYRBADGE" }), save.player.name .. " holds the ZEPHYRBADGE")
   if role == "host" then
     check(shotBadge, "FALKNER's badge line came up on MOCHI's screen")
-    check(gotLine == "TOBY got one too!" or gotLine == "TOBY got them too!",
-          "MOCHI's screen reads that TOBY got it too (" .. tostring(gotLine) .. ")")
+    check(gotLine == "DUKEY got one too!" or gotLine == "DUKEY got them too!",
+          "MOCHI's screen reads that DUKEY got it too (" .. tostring(gotLine) .. ")")
   else
-    check(gifts >= 1, "the badge was handed to TOBY in a box of their own (" .. gifts .. " box(es))")
+    check(gifts >= 1, "the badge was handed to DUKEY in a box of their own (" .. gifts .. " box(es))")
   end
   U.wait(60 * 4)
   U.log(("%s done: %d failures"):format(role, fails))

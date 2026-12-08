@@ -18,7 +18,7 @@ return function(game)
   local Pokemon = require("src.pokemon.Pokemon")
   local CoopManager = require("src.coop.CoopManager")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   save.flags = save.flags or {}
   save.flags.EVENT_GOT_STARTER = true
   local GYM_LEVEL = {

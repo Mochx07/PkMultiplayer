@@ -17,7 +17,7 @@ return function(game)
   local CM = require("src.coop.CoopManager")
   local CoopStory = require("src.coop.CoopStory")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   for _, n in ipairs(role == "host" and { 157, 18, 65 } or { 160, 181, 130 }) do
     local m = Pokemon.new(game.data, ("SPECIES_%03d"):format(n), 50)
     m.moves = { { id = "TACKLE", pp = 35 } }

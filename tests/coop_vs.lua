@@ -129,7 +129,7 @@ T.check(started and started.mode == "battle" and started.isHost and started.leve
 local sent = {}
 CoopManager.net = { send = function(_, m) sent[#sent + 1] = m return true end, flush = function() end }
 CoopManager.connected = true
-CoopManager.partner.name = "TOBY"
+CoopManager.partner.name = "DUKEY"
 local function lastSent(kind) for i = #sent, 1, -1 do if sent[i].type == kind then return sent[i] end end end
 local function newStack()
   local s = { states = {} }
@@ -156,21 +156,21 @@ T.check(not CoopLink.invite(bad, "battle", F.lv50) and lastSent("coop_link_invit
 local overworldIdle = CoopManager.overworldIdle
 CoopManager.overworldIdle = function() return true end
 sent = {}
-CoopLink.onInvite(g, { id = "L1", mode = "battle", format = "cup-from-the-future", name = "TOBY" })
+CoopLink.onInvite(g, { id = "L1", mode = "battle", format = "cup-from-the-future", name = "DUKEY" })
 T.check(lastSent("coop_link_decline") and lastSent("coop_link_decline").reason == "rules",
         "a format this copy does not know is declined, not played free")
 sent = {}
-CoopLink.onInvite(bad, { id = "L2", mode = "battle", format = "lv50", name = "TOBY" })
+CoopLink.onInvite(bad, { id = "L2", mode = "battle", format = "lv50", name = "DUKEY" })
 T.check(lastSent("coop_link_decline") and lastSent("coop_link_decline").reason == "rules",
         "a team with nobody legal declines")
 sent = {}
 CoopLink.asked = nil
-CoopLink.onInvite(g, { id = "L3", mode = "battle", format = "little", name = "TOBY" })
+CoopLink.onInvite(g, { id = "L3", mode = "battle", format = "little", name = "DUKEY" })
 T.check(lastSent("coop_link_decline") and lastSent("coop_link_decline").reason == "rules",
         "LITTLE CUP with only last stages declines")
 sent = {}
 CoopLink.asked = nil
-CoopLink.onInvite(g, { id = "L4", mode = "battle", format = "lv50", name = "TOBY" })
+CoopLink.onInvite(g, { id = "L4", mode = "battle", format = "lv50", name = "DUKEY" })
 local modal = CoopLink.asked
 T.check(modal and modal.lines[3] == "LEVEL 50 RULES" and lastSent("coop_link_decline") == nil,
         "a legal team is asked, and the box names the rules")

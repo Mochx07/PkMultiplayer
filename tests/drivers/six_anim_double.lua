@@ -30,7 +30,7 @@ return function(game)
   local save = U.freshSave(game)
   save.options = save.options or {}
   save.options.animations = true
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local lead = role == "host" and (os.getenv("SIX_HOST") or "SPECIES_249")
                or (os.getenv("SIX_GUEST") or "SPECIES_143")
   local m = Pokemon.new(game.data, lead, 60)

@@ -4,10 +4,10 @@
 --
 -- Both stand in AZALEA TOWN by the Slowpoke Well, where the rival waits.
 -- The host (MOCHI, took TOTODILE, rival SILVER) steps onto the rival's tile;
--- the guest (TOBY, took CHIKORITA, rival KAMON) is on the map and accepts
+-- the guest (DUKEY, took CHIKORITA, rival KAMON) is on the map and accepts
 -- the CO-OP invite.  The battle must be two trainers on both screens:
 -- SILVER on the left with the team of the CHIKORITA he took from MOCHI's
--- story (OPP_RIVAL1 #4), KAMON on the right with TOBY's own rival team
+-- story (OPP_RIVAL1 #4), KAMON on the right with DUKEY's own rival team
 -- (#5, QUILAVA).  The "teamA:" / "teamB:" lines of the two logs must match,
 -- both named in the intro, and the double is won with no copy drifting.
 return function(game)
@@ -30,7 +30,7 @@ return function(game)
   local Pokemon = require("src.pokemon.Pokemon")
   local Gen2Flags = require("src.script.Gen2Flags")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   save.player.rival = role == "host" and "SILVER" or "KAMON"
   -- six foes in three turns: no move animations, fast text (pair.sh stops at 300 s)
   save.options = save.options or {}

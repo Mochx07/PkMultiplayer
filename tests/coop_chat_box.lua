@@ -21,9 +21,9 @@ require("src.coop.CoopLog").enabled = false
 local function letters(t) return select(2, t:gsub("[^\128-\191]", "")) end
 
 -- the rows: broken at spaces, four of them, 17 then 18 letters
-local rows = Box.layout("Hola Toby, ¿vamos a la Ruta 32 después de ganar? ¡Sí!")
+local rows = Box.layout("Hola Dukey ¿vamos a la Ruta 32 después de ganar? ¡Sí!")
 T.check(rows and #rows == 4, "a 52-letter message takes four rows")
-T.check(rows and rows[1]:find("^Hola Toby, ¿vamos") and rows[3]:find("^después"), "...broken at the spaces, not inside a word")
+T.check(rows and rows[1]:find("^Hola Dukey ¿vamos") and rows[3]:find("^después"), "...broken at the spaces, not inside a word")
 for _, r in ipairs(rows or {}) do T.check(letters(r) <= 18, "no row is wider than the box (" .. r .. ")") end
 T.check(Box.layout(string.rep("palabra ", 12)) == nil, "a message that needs a fifth row does not fit")
 
@@ -109,23 +109,23 @@ do
           "¿ is the ? glyph turned over in its own cell (" .. seq .. ")")
 
   -- the chat, as the box and the bubble draw it
-  CoopManager.chatLog = { { sender = "TOBYMON", text = "HOLA, ¿QUÉ TAL?" },
-                          { sender = "TOBYMON", text = "¡ESPÉRAME AQUÍ!" } }
+  CoopManager.chatLog = { { sender = "DUKEYMN", text = "HOLA, ¿QUÉ TAL?" },
+                          { sender = "DUKEYMN", text = "¡ESPÉRAME AQUÍ!" } }
   CoopManager.partnerTyping = nil
   local lines = table.concat(CoopManager.chatLines(18, 4), " / ")
-  T.check(lines == "TOBYMON: HOLA, / ¿QUE TAL? / TOBYMON: ¡ESPERAME / AQUI!",
+  T.check(lines == "DUKEYMN: HOLA, / ¿QUE TAL? / DUKEYMN: ¡ESPERAME / AQUI!",
           "the chat log keeps every letter and mark (" .. lines .. ")")
   local drawn, realRaw = {}, Font.draw
   Font.draw = function(text, ...) drawn[#drawn + 1] = text return realRaw(text, ...) end
-  CoopManager.activeChatMessage = { sender = "TOBYMON", text = "HOLA, ¿QUÉ TAL?", timer = 5 }
+  CoopManager.activeChatMessage = { sender = "DUKEYMN", text = "HOLA, ¿QUÉ TAL?", timer = 5 }
   CoopManager.drawChatBubble()
   Font.draw = realRaw
   CoopManager.activeChatMessage, CoopManager.chatLog = nil, {}
-  T.check(table.concat(drawn, " / ") == "TOBYMON: / HOLA, ¿QUE TAL?",
+  T.check(table.concat(drawn, " / ") == "DUKEYMN: / HOLA, ¿QUE TAL?",
           "the bubble too (" .. table.concat(drawn, " / ") .. ")")
   -- and the mod's own Spanish keeps its opening marks (UI-7)
   I18n.forced = "es"
-  T.check(I18n.t("TOBY is waiting for you!") == "¡TOBY te espera!", "¡%s te espera! keeps its ¡ (" .. I18n.t("TOBY is waiting for you!") .. ")")
+  T.check(I18n.t("DUKEY is waiting for you!") == "¡DUKEY te espera!", "¡%s te espera! keeps its ¡ (" .. I18n.t("DUKEY is waiting for you!") .. ")")
   T.check(I18n.t("WANT TO JOIN?") == "¿TE UNES?", "¿TE UNES? keeps its ¿")
   I18n.forced = nil
 end

@@ -22,7 +22,7 @@ local function sentOf(kind)
   for i = #sent, 1, -1 do if sent[i].type == kind then return sent[i] end end
 end
 local function hello(extra)
-  local m = { type = "coop_hello", proto = CoopManager.PROTOCOL, ver = "1.20.0", name = "TOBY",
+  local m = { type = "coop_hello", proto = CoopManager.PROTOCOL, ver = "1.20.0", name = "DUKEY",
               gen = require("src.core.GameVersion").generation(), timezone = { offsetSec = 0 } }
   for k, v in pairs(extra or {}) do m[k] = v end
   return m

@@ -44,7 +44,7 @@ end
 
 for _, run in ipairs({ "trade", "battle", "battle_egg" }) do
   local mode = run == "battle_egg" and "battle" or run
-  local A, B = newGame("TOBY", run == "battle_egg"), newGame("MOCHX", run == "battle_egg")
+  local A, B = newGame("DUKEY", run == "battle_egg"), newGame("MOCHX", run == "battle_egg")
   -- B (the one asked) opens first, as on the network; its hello is buffered
   local sentByB = {}
   CoopManager.net = { send = function(_, m) table.insert(sentByB, m) end, flush = function() end }
@@ -127,7 +127,7 @@ do
   asked.save.party = {}
   CoopManager.overworldIdle = CoopManager.overworldIdle or function() return true end
   sent = {}
-  CoopLink.onInvite(asked, { type = "coop_link_invite", id = "L1", mode = "battle", name = "TOBY" })
+  CoopLink.onInvite(asked, { type = "coop_link_invite", id = "L1", mode = "battle", name = "DUKEY" })
   T.check(sent[1] and sent[1].type == "coop_link_decline" and sent[1].reason == "no_mons",
           "an invite to a player with no POKeMON is declined (" .. tostring(sent[1] and sent[1].reason) .. ")")
   T.check(asked.stack:top().isOverworld, "...without opening anything on their screen")

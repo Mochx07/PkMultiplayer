@@ -297,14 +297,14 @@ do
     I18n.forced = lang
     for _, label in ipairs({ "CHOOSING...", "IN BAG...", "SWITCH TO", "SAME MOVE" }) do
       local shown = I18n.t(label)
-      CoopBattle.partnerPlan = function() return { "TOBY", shown } end
+      CoopBattle.partnerPlan = function() return { "DUKEY", shown } end
       drawn = {}
       CoopBattle.drawPartnerPlan(b)
       T.check(drawn[1] == shown:upper(), ("%s: %q is drawn whole (%s)"):format(lang, shown, tostring(drawn[1])))
     end
     for _, label in ipairs({ "SELF", "ALL FOES", "EVERYONE" }) do
       local shown = "> " .. I18n.t(label)
-      CoopBattle.partnerPlan = function() return { "TOBY", "TACKLE", shown } end
+      CoopBattle.partnerPlan = function() return { "DUKEY", "TACKLE", shown } end
       drawn = {}
       CoopBattle.drawPartnerPlan(b)
       T.check(drawn[2] == shown:upper(), ("%s: %q is drawn whole (%s)"):format(lang, shown, tostring(drawn[2])))

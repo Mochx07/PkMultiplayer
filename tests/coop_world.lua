@@ -67,7 +67,7 @@ local function boulder(ow, index, x, y)
 end
 
 local function partnerAt(mapId, x, y, caps)
-  CoopManager.partner = { name = "TOBY", map = mapId, cx = x, cy = y, lastSeen = CoopWorld.now(),
+  CoopManager.partner = { name = "DUKEY", map = mapId, cx = x, cy = y, lastSeen = CoopWorld.now(),
                           caps = caps or { [CoopWorld.CAP] = true } }
 end
 
@@ -124,9 +124,9 @@ do
   clear() status = nil
   local mon = ow:partyKnows("CUT")
   T.check(type(mon) == "table" and mon.nickname == "FERALIGATR" and mon.species == "FIXMON_C"
-          and mon.moves[1].id == "CUT" and mon.pkmLentBy == "TOBY",
+          and mon.moves[1].id == "CUT" and mon.pkmLentBy == "DUKEY",
           "8 steps away on the same map: CUT is the partner's FERALIGATR")
-  T.check(status == "TOBY lends you CUT", "the borrower is told (" .. tostring(status) .. ")")
+  T.check(status == "DUKEY lends you CUT", "the borrower is told (" .. tostring(status) .. ")")
   T.check(worldSent("lent") and worldSent("lent").move == "CUT", "...and so is the partner")
   clear()
   ow:partyKnows("CUT")
@@ -157,12 +157,12 @@ do
   I18n.forced = "es"
   CoopWorld.onHms({ hms = { WHIRLPOOL = { n = "KINGDRA", s = "FIXMON_A" } } })
   ow:partyKnows("WHIRLPOOL")
-  T.check(status == "TOBY te presta WHIRLPOOL", "in Spanish: " .. tostring(status))
+  T.check(status == "DUKEY te presta WHIRLPOOL", "in Spanish: " .. tostring(status))
   CoopWorld.onLent(ow, { move = "CUT" })
-  T.check(status == "TOBY usa tu CUT", "the lender, in Spanish: " .. tostring(status))
+  T.check(status == "DUKEY usa tu CUT", "the lender, in Spanish: " .. tostring(status))
   I18n.forced = "en"
   CoopWorld.onLent(ow, { move = "CUT" })
-  T.check(status == "TOBY borrows your CUT", "the lender is told: " .. tostring(status))
+  T.check(status == "DUKEY borrows your CUT", "the lender is told: " .. tostring(status))
 end
 
 -- ---------------------------------------- a partner without world.share
@@ -344,7 +344,7 @@ do
   status = nil
   T.check(CoopWorld.tickFlash(game, ow) == true and ow.dark == false and game.save.flashLit == true,
           "within 8 steps: their FLASH lights our cave")
-  T.check(status == "TOBY lights the area with FLASH", "...and says whose it was (" .. tostring(status) .. ")")
+  T.check(status == "DUKEY lights the area with FLASH", "...and says whose it was (" .. tostring(status) .. ")")
   T.check(CoopWorld.tickFlash(game, ow) == false and ow.setDarkCalls == 1, "lit once")
   local game2, ow2 = newCopy("DARK_CAVE", 5, 5, {}, {})
   ow2.dark = true

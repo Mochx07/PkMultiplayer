@@ -7,7 +7,7 @@
 -- way the engine's Strings() works, so an untranslated line simply shows in
 -- English.  Translation happens where text reaches the screen -- the status
 -- line, the mod's menus, boxes and text boxes, through the proxies below --
--- not at every literal: a line put together at run time ("TOBY is busy")
+-- not at every literal: a line put together at run time ("DUKEY is busy")
 -- is matched against templates in the catalog ("%s is busy"), and the
 -- pieces it was built from land in the translation in the same order.
 --

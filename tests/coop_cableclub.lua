@@ -39,8 +39,8 @@ gen1 = false
 check(CC.applies("any", {}) == false, "Gen 2/3: the engine's door")
 gen1 = true
 
-local rows = CC.rows("toby")
-check(rows[1] == "TOBY" and rows[2] == "OTHER", "rows: the partner's name first, then OTHER")
+local rows = CC.rows("dukey")
+check(rows[1] == "DUKEY" and rows[2] == "OTHER", "rows: the partner's name first, then OTHER")
 check(#CC.rows("AVERYLONGNAMEINDEED")[1] <= 10, "a long name fits the menu row")
 check(CC.rows(nil)[1] == "PARTNER", "no name: PARTNER")
 

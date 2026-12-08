@@ -35,7 +35,7 @@ return function(game)
     love.event.quit(1) return
   end
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local function mon(id, lvl, moves)
     check(data.pokemon[id] ~= nil, "species " .. id)
     local m = Pokemon.new(data, id, lvl)

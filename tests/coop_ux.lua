@@ -96,7 +96,7 @@ function game.stack:top() return self.states[#self.states] end
 game.input = { isDown = function(_, b) return b == "a" and held end,
                wasPressed = function(_, b) return b == "a" and pressedA end }
 local accepted, declined = 0, 0
-local modal = Invite.new(game, "TOBY", "FALKNER", function() accepted = accepted + 1 end,
+local modal = Invite.new(game, "DUKEY", "FALKNER", function() accepted = accepted + 1 end,
                          function() declined = declined + 1 end)
 game.stack:push(modal)
 pressedA = true
@@ -108,7 +108,7 @@ modal:update(0.05)
 pressedA = true
 modal:update(0.05)
 T.check(accepted == 1, "a new press after letting go joins")
-local m2 = Invite.new(game, "TOBY", "FALKNER", function() end, function() declined = declined + 1 end)
+local m2 = Invite.new(game, "DUKEY", "FALKNER", function() end, function() declined = declined + 1 end)
 m2.timeout = 1
 game.stack:push(m2)
 CoopManager.statusMessage = nil
@@ -205,10 +205,10 @@ CoopSummary.onFainted({ battle = b, battler = { isPlayer = true, mon = mine } })
 CoopSummary.onExpGained({ battle = b, mon = mine, gained = 120 })
 CoopSummary.onExpGained({ battle = b, mon = theirs, gained = 95 })
 CoopSummary.onExpGained({ battle = b, mon = mine, gained = 30 })
-local out = CoopSummary.lines(b, "win", "MOCHX", "TOBY")
+local out = CoopSummary.lines(b, "win", "MOCHX", "DUKEY")
 T.check(out[1] == "CO-OP WIN!", "the result says it was won")
 T.check(out[2] == "MOCHX 2KO 150XP", "our knockouts and experience: " .. tostring(out[2]))
-T.check(out[3] == "TOBY 1KO 95XP", "the partner's: " .. tostring(out[3]))
+T.check(out[3] == "DUKEY 1KO 95XP", "the partner's: " .. tostring(out[3]))
 T.check(out[4] == "MVP: QUILL", "the Pokemon that did the most")
 for _, l in ipairs(out) do T.check(#l <= 18, "fits the box: " .. l) end
 CoopSummary.finish(b, "win")
@@ -303,7 +303,7 @@ do
   local mapRead = 0
   local map = { update = function() mapRead = mapRead + 1; input:wasPressed("start") end }
   stack:push(map)
-  local wm = CoopWaitModal.new(game, "TOBY", function() end, 22)
+  local wm = CoopWaitModal.new(game, "DUKEY", function() end, 22)
   stack:push(wm)
   for _ = 1, 30 do stack:update(1 / 60) end
   T.check(mapRead == 0 and stack:top() == wm, "START, A and SELECT over the wait box never reach the map under it")

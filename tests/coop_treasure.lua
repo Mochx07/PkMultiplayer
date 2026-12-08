@@ -116,7 +116,7 @@ end
 local pressed = {}
 for _, name in ipairs({ "A", "B" }) do
   local ow = { map = name == "A" and map or copyB, player = { cellX = 1, cellY = 1, moving = false } }
-  local game = { data = Data, save = { player = { name = name == "A" and "MOCHI" or "TOBY" } }, overworld = ow }
+  local game = { data = Data, save = { player = { name = name == "A" and "MOCHI" or "DUKEY" } }, overworld = ow }
   game.stack = stackOf(ow)
   game.input = { isDown = function() return false end, wasPressed = function(_, b) return pressed[name] == b end }
   copies[name] = { game = game, ow = ow, state = {} }
@@ -131,10 +131,10 @@ local function use(name)
   active = name
   local c = copies[name].state
   MG.session, MG.pending, MG.asked = c.session, c.pending, c.asked
-  CoopManager.partner.name = name == "A" and "TOBY" or "MOCHI"
+  CoopManager.partner.name = name == "A" and "DUKEY" or "MOCHI"
   CoopManager.partner.map = copies[name == "A" and "B" or "A"].ow.map.id
   package.loaded["src.core.Game"] = copies[name].game
-  CoopManager.getLocalPlayerName = function() return name == "A" and "MOCHI" or "TOBY" end
+  CoopManager.getLocalPlayerName = function() return name == "A" and "MOCHI" or "DUKEY" end
 end
 CoopManager.net = { send = function(_, m) queue[#queue + 1] = { from = active, m = m } return true end, flush = function() end }
 CoopManager.isConnected = function() return true end

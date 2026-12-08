@@ -244,7 +244,7 @@ function CoopReplay.play(game, name)
   return true
 end
 
--- how a replay reads in the list: "VS TOBY 11-02", and its box
+-- how a replay reads in the list: "VS DUKEY 11-02", and its box
 function CoopReplay.describe(replay, name)
   local other = replay.me == "host" and replay.guestName or replay.hostName
   local I18n = require("src.coop.CoopI18n")

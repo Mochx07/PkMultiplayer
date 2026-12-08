@@ -27,7 +27,7 @@ return function(game)
   local Pokemon = require("src.pokemon.Pokemon")
   local CM = require("src.coop.CoopManager")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local best
   for id, mv in pairs(game.data.moves or {}) do
     if mv.name == "PSYCHIC" then best = id break end

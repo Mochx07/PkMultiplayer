@@ -27,7 +27,7 @@ return function(game)
   local Pokemon = require("src.pokemon.Pokemon")
   local CoopManager = require("src.coop.CoopManager")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local function species(n)
     local id = ("SPECIES_%03d"):format(n)
     return game.data.pokemon[id] and id or next(game.data.pokemon)
@@ -81,7 +81,7 @@ return function(game)
     U.wait(1)
   end
   check(seen, "the partner stands in New Bark Town")
-  CoopManager.sendChat(role == "host" and "HI TOBY!" or "HEY MOCHI")
+  CoopManager.sendChat(role == "host" and "HI DUKEY!" or "HEY MOCHI")
   U.wait(90)
   check(#(CoopManager.chatLog or {}) >= 1, "chat crossed the link")
   U.shot(game, DIR .. "/1_overworld.png")
@@ -135,7 +135,7 @@ return function(game)
       partnerMons[#partnerMons + 1] = Pokemon.new(game.data, species(n), 14)
     end
     local mine = { save.party[1], save.party[2], save.party[3] }
-    CoopBattle.initBattle(battle, mine, partnerMons, { name = "TOBY" }, 4242, nil)
+    CoopBattle.initBattle(battle, mine, partnerMons, { name = "DUKEY" }, 4242, nil)
     battle.coop.partnerLost = true
     battle.onFinish = function() end
     game.overworld:pushBattle(battle)

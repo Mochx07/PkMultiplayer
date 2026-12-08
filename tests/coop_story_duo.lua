@@ -8,8 +8,8 @@
 --     scene is never held up); pages left behind fold into one;
 --   * either can react (SELECT + a direction, or the number pad's 1-4): a
 --     bubble over their avatar and a short line on the other screen;
---   * the scene's gift reaches the partner in a box of its own, "TOBY
---     received POTION!" with its jingle, and the first screen reads "TOBY
+--   * the scene's gift reaches the partner in a box of its own, "DUKEY
+--     received POTION!" with its jingle, and the first screen reads "DUKEY
 --     got one too!"; the handover page on the first screen names its own
 --     player only; a badge won together is handed over the same way.
 -- A 1.6 partner (no caps) gets everything exactly as before.
@@ -32,7 +32,7 @@ CoopManager.connected = true
 CoopManager.isConnected = function() return true end
 CoopManager.storySync = true
 CoopManager.partner = CoopManager.partner or {}
-CoopManager.partner.name = "TOBY"
+CoopManager.partner.name = "DUKEY"
 CoopManager.partner.map = "ELMS_LAB"
 CoopManager.partner.emoteTimer = 0
 CoopManager.getLocalPlayerName = function(game)
@@ -102,16 +102,16 @@ do
   local game = newGame("MOCHX")
   local ctx = { game = game, overworld = game.overworld, save = game.save }
   CoopStory.begin(ctx)
-  T.check(CoopStory.duoName() == "MOCHX & TOBY", "a shared scene addresses both")
+  T.check(CoopStory.duoName() == "MOCHX & DUKEY", "a shared scene addresses both")
   duo(true)
-  T.check(TextBox.substitute(game, "Here, {PLAYER}!") == "Here, MOCHX & TOBY!", "an ordinary line still names both")
+  T.check(TextBox.substitute(game, "Here, {PLAYER}!") == "Here, MOCHX & DUKEY!", "an ordinary line still names both")
   T.check(TextBox.substitute(game, "{PLAYER} received\nTM24.") == "MOCHX received\nTM24.",
           "the handover page names this player alone: " .. tostring(TextBox.substitute(game, "{PLAYER} received\nTM24.")))
   local mixed = TextBox.substitute(game, "Take this, {PLAYER}!\f{PLAYER} got\nPOTION!")
-  T.check(mixed == "Take this, MOCHX & TOBY!\fMOCHX got\nPOTION!", "page by page: " .. tostring(mixed))
-  T.check(CoopStory.duoName() == "MOCHX & TOBY", "...and the duo is still there after it")
+  T.check(mixed == "Take this, MOCHX & DUKEY!\fMOCHX got\nPOTION!", "page by page: " .. tostring(mixed))
+  T.check(CoopStory.duoName() == "MOCHX & DUKEY", "...and the duo is still there after it")
   duo(false)
-  T.check(TextBox.substitute(game, "{PLAYER} received\nTM24.") == "MOCHX & TOBY received\nTM24.",
+  T.check(TextBox.substitute(game, "{PLAYER} received\nTM24.") == "MOCHX & DUKEY received\nTM24.",
           "a 1.6 partner: the handover names both, as before")
   -- the scene's end goes to the partner only with the duo
   CoopStory.finish(ctx)
@@ -137,34 +137,34 @@ end
 -- the partner's screen: their line, filled in here
 -- ---------------------------------------------------------------------
 do
-  local game = newGame("TOBY")
+  local game = newGame("DUKEY")
   CoopManager.partner.name = "MOCHX"
   CoopStory.feed = {}
   duo(true)
-  CoopStory.onPartnerText(game, { map = "ELMS_LAB", text = "MOCHX & TOBY got\nPOTION!",
+  CoopStory.onPartnerText(game, { map = "ELMS_LAB", text = "MOCHX & DUKEY got\nPOTION!",
                                   raw = "{PLAYER} got\nPOTION!", speaker = "MOCHX" })
   local p = CoopStory.feed[1]
   T.check(p and p[1] == "MOCHX got" and p[2] == "POTION!",
           "the handover page names the one who got it: " .. tostring(p and p[1]))
   CoopStory.feed = {}
-  CoopStory.onPartnerText(game, { map = "ELMS_LAB", text = "Here, MOCHX & TOBY!", raw = "Here, {PLAYER}!", speaker = "MOCHX" })
+  CoopStory.onPartnerText(game, { map = "ELMS_LAB", text = "Here, MOCHX & DUKEY!", raw = "Here, {PLAYER}!", speaker = "MOCHX" })
   p = CoopStory.feed[1]
-  T.check(p and p[1]:gsub("%s+$", "") == "Here, TOBY &", "an ordinary line puts this player first: " .. tostring(p and p[1]))
+  T.check(p and p[1]:gsub("%s+$", "") == "Here, DUKEY &", "an ordinary line puts this player first: " .. tostring(p and p[1]))
   CoopStory.feed = {}
   duo(false)
-  CoopStory.onPartnerText(game, { map = "ELMS_LAB", text = "MOCHX & TOBY got\nPOTION!",
+  CoopStory.onPartnerText(game, { map = "ELMS_LAB", text = "MOCHX & DUKEY got\nPOTION!",
                                   raw = "{PLAYER} got\nPOTION!", speaker = "MOCHX" })
   p = CoopStory.feed[1]
-  T.check(p and p[1]:find("TOBY &", 1, true) == 1, "without the duo: the 1.20 duo fill, as before (" .. tostring(p and p[1]) .. ")")
+  T.check(p and p[1]:find("DUKEY &", 1, true) == 1, "without the duo: the 1.20 duo fill, as before (" .. tostring(p and p[1]) .. ")")
   CoopStory.feed = {}
-  CoopManager.partner.name = "TOBY"
+  CoopManager.partner.name = "DUKEY"
 end
 
 -- ---------------------------------------------------------------------
 -- pages turned with this player's A
 -- ---------------------------------------------------------------------
 do
-  local game = newGame("TOBY")
+  local game = newGame("DUKEY")
   CoopManager.partner.name = "MOCHX"
   duo(false)
   CoopStory.feed = { { "one", "" }, { "two", "" } }
@@ -214,7 +214,7 @@ do
   CoopDuo.onInputStep(game)
   T.check(CoopStory.feed[1] == nil and #game.input.pressQueue == 0, "L as A turns it as well")
   game.input.buttonAlias = nil
-  CoopManager.partner.name = "TOBY"
+  CoopManager.partner.name = "DUKEY"
 end
 
 -- ---------------------------------------------------------------------
@@ -243,7 +243,7 @@ do
           "in Spanish: " .. CoopDuo.skippedPage(3)[1])
   I18n.forced = nil
   -- the live path: a partner scene of nine pages, read by nobody
-  local game = newGame("TOBY")
+  local game = newGame("DUKEY")
   duo(true)
   CoopStory.feed = {}
   for i = 1, 9 do
@@ -258,7 +258,7 @@ end
 -- reactions
 -- ---------------------------------------------------------------------
 do
-  local game = newGame("TOBY")
+  local game = newGame("DUKEY")
   CoopManager.partner.name = "MOCHX"
   duo(true)
   CoopDuo.lastReact = nil
@@ -294,7 +294,7 @@ do
   CoopStory.feed = {}
   CoopDuo.partnerScene = nil
   local host = newGame("MOCHX")
-  CoopManager.partner.name = "TOBY"
+  CoopManager.partner.name = "DUKEY"
   local ctx = { game = host, overworld = host.overworld, save = host.save }
   CoopStory.begin(ctx)
   host.stack:push({ isTextBox = true })
@@ -315,14 +315,14 @@ do
   CoopManager.statusMessage = nil
   CoopManager.dispatch(nil, { type = "coop_emote", emote = "question", react = true })
   T.check(CoopManager.partner.emote == "question", "a reaction puts the bubble over the partner")
-  T.check(CoopManager.statusMessage == "TOBY: HUH?", "...and a line: " .. tostring(CoopManager.statusMessage))
+  T.check(CoopManager.statusMessage == "DUKEY: HUH?", "...and a line: " .. tostring(CoopManager.statusMessage))
   CoopManager.statusMessage = nil
   CoopManager.dispatch(nil, { type = "coop_emote", emote = "heart" })
   T.check(CoopManager.statusMessage == nil, "a plain emote has no line, as before")
   I18n.forced = "es"
   CoopManager.dispatch(nil, { type = "coop_emote", emote = "exclaim", react = true })
-  T.check(CoopManager.statusMessage == I18n.t("TOBY: WOW!") and CoopManager.statusMessage:find("TOBY", 1, true) == 1
-          and CoopManager.statusMessage ~= "TOBY: WOW!", "in Spanish: " .. tostring(CoopManager.statusMessage))
+  T.check(CoopManager.statusMessage == I18n.t("DUKEY: WOW!") and CoopManager.statusMessage:find("DUKEY", 1, true) == 1
+          and CoopManager.statusMessage ~= "DUKEY: WOW!", "in Spanish: " .. tostring(CoopManager.statusMessage))
   I18n.forced = nil
   CoopManager.statusMessage = nil
 end
@@ -336,7 +336,7 @@ do
   Bag.add = function(save, id, n) save.inventory[id] = (save.inventory[id] or 0) + n return true end
   local realIdle = CoopManager.overworldIdle
   CoopManager.overworldIdle = function(g, ow) return g.stack:top() == (ow or g.overworld) end
-  local game = newGame("TOBY")
+  local game = newGame("DUKEY")
   local potion
   for id, def in pairs(Data.items) do if def.name == "POTION" then potion = id break end end
   potion = potion or next(Data.items)
@@ -375,11 +375,11 @@ do
   local box = game.stack:top()
   T.check(box ~= game.overworld and box.coopGift, "then it opens")
   local shown = box.pages and box.pages[1] and table.concat(box.pages[1], "\n") or ""
-  T.check(shown:find("TOBY received", 1, true) and shown:find(pname, 1, true),
-          "\"TOBY received " .. pname .. "!\", this player's own name: " .. shown:gsub("\n", " / "))
+  T.check(shown:find("DUKEY received", 1, true) and shown:find(pname, 1, true),
+          "\"DUKEY received " .. pname .. "!\", this player's own name: " .. shown:gsub("\n", " / "))
   T.check(box.auto and box.auto.sound and box.auto.wait, "with the jingle, then A, like give_item's box")
   local got = lastOf("coop_story_got")
-  T.check(got and got.eid == "x:2" and got.name == "TOBY" and got.n == 1, "the partner is told it was handed over")
+  T.check(got and got.eid == "x:2" and got.name == "DUKEY" and got.n == 1, "the partner is told it was handed over")
   game.stack:pop()
 
   -- two things: two boxes, one reply
@@ -407,24 +407,24 @@ do
   I18n.forced = "es"
   CoopDuo.handovers = {}
   CoopDuo.queueGifts(game, { { name = "POTION", count = 1 } }, "x:5")
-  T.check(CoopDuo.handovers[1].text == I18n.fitGlyphs("¡TOBY recibió\nPOTION!"), "en español: " .. CoopDuo.handovers[1].text:gsub("\n", " / "))
+  T.check(CoopDuo.handovers[1].text == I18n.fitGlyphs("¡DUKEY recibió\nPOTION!"), "en español: " .. CoopDuo.handovers[1].text:gsub("\n", " / "))
   I18n.forced = nil
   CoopDuo.handovers = {}
 
-  -- the screen that played it: "TOBY got one too!"
-  CoopManager.partner.name = "TOBY"
+  -- the screen that played it: "DUKEY got one too!"
+  CoopManager.partner.name = "DUKEY"
   CoopManager.statusMessage = nil
-  CoopManager.dispatch(nil, { type = "coop_story_got", eid = "x:2", name = "TOBY", n = 1 })
-  T.check(CoopManager.statusMessage == "TOBY got one too!", "\"TOBY got one too!\" (" .. tostring(CoopManager.statusMessage) .. ")")
-  CoopManager.dispatch(nil, { type = "coop_story_got", name = "TOBY", n = 2 })
-  T.check(CoopManager.statusMessage == "TOBY got them too!", "several: \"TOBY got them too!\"")
+  CoopManager.dispatch(nil, { type = "coop_story_got", eid = "x:2", name = "DUKEY", n = 1 })
+  T.check(CoopManager.statusMessage == "DUKEY got one too!", "\"DUKEY got one too!\" (" .. tostring(CoopManager.statusMessage) .. ")")
+  CoopManager.dispatch(nil, { type = "coop_story_got", name = "DUKEY", n = 2 })
+  T.check(CoopManager.statusMessage == "DUKEY got them too!", "several: \"DUKEY got them too!\"")
   I18n.forced = "es"
-  CoopManager.dispatch(nil, { type = "coop_story_got", name = "TOBY", n = 1 })
-  T.check(CoopManager.statusMessage == I18n.fitGlyphs("¡TOBY también recibió una!"), "en español: " .. tostring(CoopManager.statusMessage))
+  CoopManager.dispatch(nil, { type = "coop_story_got", name = "DUKEY", n = 1 })
+  T.check(CoopManager.statusMessage == I18n.fitGlyphs("¡DUKEY también recibió una!"), "en español: " .. tostring(CoopManager.statusMessage))
   I18n.forced = nil
   duo(false)
   CoopManager.statusMessage = nil
-  CoopManager.dispatch(nil, { type = "coop_story_got", name = "TOBY", n = 1 })
+  CoopManager.dispatch(nil, { type = "coop_story_got", name = "DUKEY", n = 1 })
   T.check(CoopManager.statusMessage == nil, "without the duo the reply is ignored")
   duo(true)
 
@@ -435,7 +435,7 @@ do
   CoopStory.tick(0.1, game)
   box = game.stack:top()
   shown = box.pages and box.pages[1] and table.concat(box.pages[1], "\n") or ""
-  T.check(shown == "TOBY received\nZEPHYRBADGE.", "the badge, to this player by name: " .. shown:gsub("\n", " / "))
+  T.check(shown == "DUKEY received\nZEPHYRBADGE.", "the badge, to this player by name: " .. shown:gsub("\n", " / "))
   T.check(lastOf("coop_story_got") and lastOf("coop_story_got").badge == "ZEPHYRBADGE", "...and the partner hears of it")
   game.stack:pop()
 
@@ -454,7 +454,7 @@ do
   BattleState.newTrainer = function() return {} end
   CoopBattle.initBattle = function() end
   CoopBattle.useRuleset = function() end
-  local game = newGame("TOBY", "VIOLET_GYM")
+  local game = newGame("DUKEY", "VIOLET_GYM")
   game.overworld.pushBattle = function(_, b) game.lastBattle = b end
   local Badges = require("src.inventory.Badges")
   local function run(on)
@@ -471,7 +471,7 @@ do
           "1.6: the badge on the status line (" .. tostring(CoopManager.statusMessage) .. ")")
   run(true)
   T.check(#CoopDuo.handovers == 1 and CoopDuo.handovers[1].sound == "Get_Badge"
-          and CoopDuo.handovers[1].text == "TOBY received\nZEPHYRBADGE.",
+          and CoopDuo.handovers[1].text == "DUKEY received\nZEPHYRBADGE.",
           "the duo: a box with the badge's fanfare, to this player by name")
   T.check(Badges.has(game.save, { id = "ZEPHYRBADGE" }), "...and the badge is theirs")
   BattleState.newTrainer = realNew

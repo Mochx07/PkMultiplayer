@@ -20,7 +20,7 @@ return function(game)
   local CoopMenu = require("src.coop.CoopMenu")
   local CoopLink = require("src.coop.CoopLink")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
 
   table.insert(save.party, Pokemon.new(game.data, "SPECIES_016", 20))
   table.insert(save.party, Pokemon.new(game.data, "SPECIES_019", 20))

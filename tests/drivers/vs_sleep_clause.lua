@@ -45,7 +45,7 @@ return function(game)
   local save = U.freshSave(game)
   save.options = save.options or {}
   save.options.animations = false
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local moves = game.data.moves
   check(moves.SPORE and moves.SPORE.effect == "SLEEP_EFFECT" and moves.SLASH ~= nil,
         "SPORE is a sleep move in this game (" .. tostring(moves.SPORE and moves.SPORE.effect) .. ")")

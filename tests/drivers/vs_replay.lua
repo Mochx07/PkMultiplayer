@@ -30,7 +30,7 @@ return function(game)
   local save = U.freshSave(game)
   save.options = save.options or {}
   save.options.animations = false
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local team = role == "host" and { { "SPECIES_143", 40 }, { "SPECIES_019", 20 } }
                or { { "SPECIES_016", 10 }, { "SPECIES_161", 12 } }
   for _, t in ipairs(team) do table.insert(save.party, Pokemon.new(game.data, t[1], t[2])) end

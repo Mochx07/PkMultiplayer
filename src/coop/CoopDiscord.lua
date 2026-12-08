@@ -6,7 +6,7 @@
 --     src/coop/CoopNet.lua), with its own kind ("c") so the engine leaves the
 --     click to this mod; a friend who clicks it while in their game is
 --     dialled straight in.  Linked, the party shows 2/2.
---   * The activity says with whom: "Co-op with TOBY" (battle / exploring
+--   * The activity says with whom: "Co-op with DUKEY" (battle / exploring
 --     stays the engine's), and "AFK" after 3 minutes without a key or a
 --     button.
 --   * AFK reaches the partner too ("afk", capability): a Zzz stays over your

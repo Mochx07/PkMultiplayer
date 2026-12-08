@@ -30,7 +30,7 @@ return function(game)
   local CoopManager = require("src.coop.CoopManager")
   local CoopVisit = require("src.coop.CoopVisit")
   local save = U.freshSave(game)
-  local names = { host = "MOCHI", guest = "TOBY", visitor = "ASH" }
+  local names = { host = "MOCHI", guest = "DUKEY", visitor = "ASH" }
   save.player.name = names[role]
   table.insert(save.party, Pokemon.new(game.data, "SPECIES_025", 10))
   local x = ({ host = 10, guest = 12, visitor = 14 })[role]

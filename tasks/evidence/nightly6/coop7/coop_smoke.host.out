@@ -191,7 +191,7 @@
 [driver]	ok   host: patched src.world.BugContest
 [driver]	ok   host: patched src.world.OverworldController
 [driver]	ok   host: hosting on 7966
-[driver]	ok   host: linked with TOBY
+[driver]	ok   host: linked with DUKEY
 [driver]	ok   host: the partner stands in New Bark Town
 [driver]	ok   host: chat crossed the link
 [info] [PkMultiplayer] patched src.ui.Menu: 1 functions (0 under another mod's wrapper, 1 from the cache), 0 locals

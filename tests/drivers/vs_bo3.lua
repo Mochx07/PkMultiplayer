@@ -39,7 +39,7 @@ return function(game)
   local save = U.freshSave(game)
   save.options = save.options or {}
   save.options.animations = false
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   table.insert(save.party, Pokemon.new(game.data, "SPECIES_019", 20))
   U.teleport(game, "ROUTE29", role == "host" and 10 or 12, 8, "down")
   os.remove(DIR .. "/summary.txt")
@@ -248,7 +248,7 @@ return function(game)
     check(f and f.w == 0 and f.l == 1 and f.gw == 1 and f.gl == 2 and f.elo == 984 and f.theirElo == 1016,
           "record: LEVEL 50 lost 1, games 1-2, ELO 984 vs 1016")
   end
-  check(rec and rec.name == (role == "host" and "TOBY" or "MOCHI"), "...under the partner's name")
+  check(rec and rec.name == (role == "host" and "DUKEY" or "MOCHI"), "...under the partner's name")
 
   -- ...and in the menu: VS > RECORD
   menu = CoopMenu.new(game)

@@ -16,7 +16,7 @@ return function(game)
   local CoopManager = require("src.coop.CoopManager")
   local MAP = "PALLET_TOWN"
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   save.flags = save.flags or {}
   save.flags[role == "host" and "EVENT_CHOSE_SQUIRTLE" or "EVENT_CHOSE_BULBASAUR"] = true
   save.player.rival = role == "host" and "GARY" or "BLUE"

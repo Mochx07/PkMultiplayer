@@ -16,7 +16,7 @@ return function(game)
   local CoopMenu = require("src.coop.CoopMenu")
   local CoopHub = require("src.coop.CoopHub")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   table.insert(save.party, Pokemon.new(game.data, role == "host" and "SQUIRTLE" or "BULBASAUR", 10))
   U.teleport(game, "PALLET_TOWN", role == "host" and 5 or 8, 8, "down")
   local menu = CoopMenu.new(game)

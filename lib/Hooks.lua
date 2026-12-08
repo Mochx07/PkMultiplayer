@@ -425,7 +425,7 @@ Hooks.modules["src.render.TextBox"] = function(TextBox)
     end
   end)
   -- 1.20 duo: in a shared scene, the page that hands something over names
-  -- the one who gets it -- "MOCHI received POTION!", not "MOCHI & TOBY"
+  -- the one who gets it -- "MOCHI received POTION!", not "MOCHI & DUKEY"
   -- (src/coop/CoopDuo.lua); the partner gets their own box
   wrap(TextBox, "TextBox", "substitute", function(substitute)
     return function(game, text, ...)
@@ -545,7 +545,7 @@ Hooks.modules["src.render.Font"] = function(Font)
   -- glyph for them they take a code of their own, drawn as the font's own ?
   -- or ! rotated half a turn in the same cell, and measured as that glyph.
   -- Gen 1's font also has no "&" in its charmap (Gen 2's does), so "MOCHI &
-  -- TOBY" drew a blank space; give "&" an 8x8 pixel glyph when missing.
+  -- DUKEY" drew a blank space; give "&" an 8x8 pixel glyph when missing.
   local INVERTED = { ["\194\161"] = { code = -0x7FA1, mark = "!" },   -- ¡
                      ["\194\191"] = { code = -0x7FBF, mark = "?" } }  -- ¿
   local INVERTED_CODE = {}

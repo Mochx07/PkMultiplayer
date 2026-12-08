@@ -124,13 +124,16 @@ end
 -- CoopManager.drawUI: over the map, top right, under the status line
 function CoopFeed.draw(game, top)
   if not (love and love.graphics) then return end
+  -- the UI pass's width, as the HUD takes it (the world view grows with the zoom)
+  local renderer = game and game.renderer
+  local vw = (renderer and renderer.uiSize and select(1, renderer:uiSize())) or 160
   local t = clock()
   local cards = CoopFeed.cards(t)
   local contest = CoopFeed.contestLine(game)
   if contest then
     local MicroFont = require("src.render.MicroFont")
     local w = MicroFont.width(contest) + 8
-    local x = 160 - w - 1
+    local x = vw - w - 1
     local y0 = (top or 0) + 2
     if CoopManager.drawPill then CoopManager.drawPill(x, y0, w, 9) end
     love.graphics.setColor(0, 0, 0, 1)
@@ -157,6 +160,9 @@ function CoopFeed.draw(game, top)
           b = b == "" and word or (b .. " " .. word)
         end
       end
+      -- (a second line that is still too long is cut, never left to run past the card)
+      while #b > 2 and MicroFont.width(b) > maxW do b = b:sub(1, -2) end
+      if b ~= "" and MicroFont.width(b) > maxW then b = b:sub(1, 1) end
       lines = { a, b }
     end
     local w = 0
@@ -165,7 +171,7 @@ function CoopFeed.draw(game, top)
     local h = #lines * 7 + 4
     local age = t - e.at
     local slide = math.max(0, math.min(1, age / 0.2, (CoopFeed.SHOW - age) / 0.2))
-    local x = math.floor(160 - (w + 2) * slide)
+    local x = math.floor(vw - (w + 2) * slide)
     if CoopManager.drawPill then CoopManager.drawPill(x, y, w, h) end
     g.setColor(col[1] / 255, col[2] / 255, col[3] / 255, 1)
     g.rectangle("fill", x + 3, y + 3, 4, h - 6)

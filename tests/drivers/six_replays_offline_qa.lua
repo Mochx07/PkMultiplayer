@@ -47,7 +47,7 @@ return function(game)
   local save = U.freshSave(game)
   save.options = save.options or {}
   save.options.animations = false
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
 
   -- Host: Level 60 Mewtwo with Psychic
   -- Guest: Level 3 Caterpie with Tackle

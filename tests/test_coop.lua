@@ -876,15 +876,15 @@ do
   CoopManager.partner.map = "ELMS_LAB"
   local CoopStory = require("src.coop.CoopStory")
   local ow = { map = { id = "ELMS_LAB" } }
-  local game = { data = { tokens = nil }, save = { player = { name = "TOBY" }, flags = {} } }
+  local game = { data = { tokens = nil }, save = { player = { name = "DUKEY" }, flags = {} } }
   local ctx = { game = game, overworld = ow, save = game.save }
   CoopStory.begin(ctx)
   check(ctx.coopStory ~= nil, "a script with the partner on the map is shared")
-  check(CoopStory.duoName() == "TOBY & MOCHX", "the player is addressed as both of them")
+  check(CoopStory.duoName() == "DUKEY & MOCHX", "the player is addressed as both of them")
   local TextBox = require("src.render.TextBox")
-  check(TextBox.substitute(game, "Hello {PLAYER}!") == "Hello TOBY & MOCHX!", "text boxes use both names")
+  check(TextBox.substitute(game, "Hello {PLAYER}!") == "Hello DUKEY & MOCHX!", "text boxes use both names")
   CoopStory.onText(ctx, "Here, {PLAYER}!")
-  check(net:lastOf("coop_story_text") and net:lastOf("coop_story_text").text == "Here, TOBY & MOCHX!", "the line is sent expanded")
+  check(net:lastOf("coop_story_text") and net:lastOf("coop_story_text").text == "Here, DUKEY & MOCHX!", "the line is sent expanded")
   check(net:lastOf("coop_story_text").raw == "Here, {PLAYER}!", "...and unfilled, for the partner to fill with their own name first")
   ctx.lastCheck = true
   CoopStory.observe(ctx, "give_item", { "give_item", "POTION", 1 })
@@ -1111,20 +1111,20 @@ do
   check(not CoopStory.repairSave(early), "a save before Falkner is left alone")
   V.set(wasVersion)
   CoopStory.feed = {}
-  CoopStory.onPartnerText(recvGame, { map = "ELMS_LAB", text = "Here, TOBY & MOCHX!" })
+  CoopStory.onPartnerText(recvGame, { map = "ELMS_LAB", text = "Here, DUKEY & MOCHX!" })
   check(#CoopStory.feed >= 1, "partner's lines are queued to read")
   CoopStory.onPartnerText(recvGame, { map = "ROUTE_29", text = "far away" })
   check(#CoopStory.feed == 1, "lines from another map are ignored")
   CoopStory.feed = {}
   -- 1.20: the partner's screen names its own player first
   local wasName = CoopManager.partner.name
-  CoopManager.partner.name = "TOBY"
+  CoopManager.partner.name = "DUKEY"
   local wasLocal = CoopManager.getLocalPlayerName
   CoopManager.getLocalPlayerName = function() return "MOCHX" end
-  CoopStory.onPartnerText(recvGame, { map = "ELMS_LAB", text = "Here, TOBY & MOCHX!", raw = "Here, {PLAYER}!" })
+  CoopStory.onPartnerText(recvGame, { map = "ELMS_LAB", text = "Here, DUKEY & MOCHX!", raw = "Here, {PLAYER}!" })
   local page = CoopStory.feed[1]
   check(page and page[1]:gsub("%s+$", "") == "Here, MOCHX &", "the line is filled in here, this player first: " .. tostring(page and page[1]))
-  check(page and page[2] == "TOBY!", "...then the partner")
+  check(page and page[2] == "DUKEY!", "...then the partner")
   check(CoopStory.duoName() == nil, "filling it in leaves no duo behind")
   CoopStory.feed = {}
   CoopStory.onPartnerText(recvGame, { map = "ELMS_LAB", text = "Old partner line" })
@@ -1204,7 +1204,7 @@ do
   CoopManager.partner.name = "MOCHX"
   CoopManager.partner.map = "VIOLET_GYM"
   CoopManager.partner.lastSeen = clock
-  local save = { flags = {}, inventory = {}, party = { { hp = 20, species = "A" } }, player = { name = "TOBY" } }
+  local save = { flags = {}, inventory = {}, party = { { hp = 20, species = "A" } }, player = { name = "DUKEY" } }
   check(CoopManager.isBigBattleClass("OPP_LEADER", save), "Falkner is a big battle")
   check(CoopManager.isBigBattleClass("OPP_RIVAL1", save), "the rival is a big battle")
   check(not CoopManager.isBigBattleClass("OPP_YOUNGSTER", save), "a youngster is not")
@@ -1263,7 +1263,7 @@ do
   -- the guest side: invite -> ready -> go
   local net2 = freshManager(false)
   CoopManager.connected = true
-  CoopManager.partner.name = "TOBY"
+  CoopManager.partner.name = "DUKEY"
   local gow, ggame = fakeOw("VIOLET_GYM")
   package.loaded["src.core.Game"] = ggame
 

@@ -13,11 +13,11 @@
 --     once the scene is over only its last pages stay.
 --   * BOTH CAN REACT.  During a shared scene, SELECT + a direction (or the
 --     number pad's 1-4) puts one of four bubbles over your avatar on both
---     screens, and the other screen reads a short line: "TOBY: WOW!".
+--     screens, and the other screen reads a short line: "DUKEY: WOW!".
 --   * WHAT THE SCENE GIVES IS HANDED OVER, AS THE CARTRIDGE DOES.  The one
 --     playing it reads "MOCHI received POTION!" -- their own name, not "MOCHI
---     & TOBY" -- and the partner gets a box of their own, "TOBY received
---     POTION!" with the item's jingle; the first screen then reads "TOBY got
+--     & DUKEY" -- and the partner gets a box of their own, "DUKEY received
+--     POTION!" with the item's jingle; the first screen then reads "DUKEY got
 --     one too!".  A badge won in a co-op big battle is handed over the same
 --     way, on each screen to its own player, with the badge's fanfare.
 --
@@ -432,7 +432,7 @@ function CoopDuo.show(game, h)
   return box
 end
 
--- the partner got theirs: "TOBY got one too!"
+-- the partner got theirs: "DUKEY got one too!"
 function CoopDuo.onGot(msg)
   if type(msg) ~= "table" or not CoopDuo.on() then return end
   local CM = manager()

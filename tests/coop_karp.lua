@@ -80,7 +80,7 @@ local function stackOf()
 end
 for _, name in ipairs({ "A", "B" }) do
   local game = { data = Data, stack = stackOf(), overworld = lake,
-                 save = { inventory = { OLD_ROD = 1 }, player = { name = name == "A" and "MOCHI" or "TOBY", id = name == "A" and 0 or 4660 } } }
+                 save = { inventory = { OLD_ROD = 1 }, player = { name = name == "A" and "MOCHI" or "DUKEY", id = name == "A" and 0 or 4660 } } }
   game.input = { isDown = function() return false end, wasPressed = function() return false end }
   copies[name] = { game = game, state = {} }
 end
@@ -93,10 +93,10 @@ local function use(name)
   active = name
   local c = copies[name].state
   MG.session, MG.pending, MG.asked = c.session, c.pending, c.asked
-  CoopManager.partner.name = name == "A" and "TOBY" or "MOCHI"
+  CoopManager.partner.name = name == "A" and "DUKEY" or "MOCHI"
   package.loaded["src.core.Game"] = copies[name].game
   MG.game = copies[name].game   -- the frame's "this copy's game" (one per process in a real run)
-  CoopManager.getLocalPlayerName = function() return name == "A" and "MOCHI" or "TOBY" end
+  CoopManager.getLocalPlayerName = function() return name == "A" and "MOCHI" or "DUKEY" end
 end
 CoopManager.net = { send = function(_, m) queue[#queue + 1] = { from = active, m = m } return true end, flush = function() end }
 CoopManager.isConnected = function() return true end

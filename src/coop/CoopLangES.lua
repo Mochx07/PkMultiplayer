@@ -1,7 +1,7 @@
 -- src/coop/CoopLangES.lua
 -- The mod's words in Spanish (src/coop/CoopI18n.lua).  The key is the
 -- English line exactly as the mod writes it; %s and %d stand for the pieces
--- filled in at run time ("TOBY", a number) and go into the translation in
+-- filled in at run time ("DUKEY", a number) and go into the translation in
 -- the same order.  Lines the help boxes read together are one key, joined
 -- by \n.  Box widths: a menu row 16 letters, a box line 18, the status line
 -- two lines of 18.  A line missing here shows in English.

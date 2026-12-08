@@ -3,10 +3,10 @@
 --   pair.sh <mod> gym_team.lua <port> gold <host> <guest> <out>
 --
 -- Both stand in front of FALKNER in VIOLET GYM.  The host (MOCHI, three
--- MEWTWO at 60) talks to him, picks CO-OP, the guest (TOBY, three at 20)
+-- MEWTWO at 60) talks to him, picks CO-OP, the guest (DUKEY, three at 20)
 -- accepts.  FALKNER (cartridge: PIDGEY 7, PIDGEOTTO 9) must come out with
 -- four: two more of his type (HOOTHOOT, SPEAROW) before his ace, the whole
--- team a level above TOBY's 20 -- PIDGEY 21, HOOTHOOT 21, SPEAROW 21,
+-- team a level above DUKEY's 20 -- PIDGEY 21, HOOTHOOT 21, SPEAROW 21,
 -- PIDGEOTTO 23 -- the same on both copies (the "team:" lines of the two
 -- logs must match), and the double is won with no copy drifting.
 return function(game)
@@ -32,7 +32,7 @@ return function(game)
   local Badges = require("src.inventory.Badges")
   local Pokemon = require("src.pokemon.Pokemon")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   -- no move animations, fast text: the badge scene must end before pair.sh's 300 s
   save.options = save.options or {}
   save.options.animations = false
@@ -149,7 +149,7 @@ return function(game)
           "without story.gyms: BALANCED FOES' copies, as before (" .. table.concat(t, " ") .. ")")
   else
     check(table.concat(t, " ") == "PIDGEY21 HOOTHOOT21 SPEAROW21 PIDGEOTTO23",
-          "FALKNER brings four for two, a level above TOBY (" .. table.concat(t, " ") .. ")")
+          "FALKNER brings four for two, a level above DUKEY (" .. table.concat(t, " ") .. ")")
     check(shotNew == true, "a new one of his type came out (on screen: 2_new_foe.png)")
   end
   check(battle and battle.result == "win", "won (" .. tostring(battle and battle.result) .. ")")

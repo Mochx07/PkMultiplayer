@@ -33,7 +33,7 @@ return function(game)
   local BattleState = require("src.battle.BattleState")
   local P = BattleState.POS
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local team = role == "host" and { 155, 16, 19 } or { 158, 161, 21 }
   for _, n in ipairs(team) do
     local m = Pokemon.new(game.data, ("SPECIES_%03d"):format(n), 30)

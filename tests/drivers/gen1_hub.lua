@@ -19,7 +19,7 @@ return function(game)
   local CoopHub = require("src.coop.CoopHub")
   local MAP = "PALLET_TOWN"
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   table.insert(save.party, Pokemon.new(game.data, role == "host" and "SQUIRTLE" or "BULBASAUR", 10))
   U.teleport(game, MAP, role == "host" and 5 or 8, 8, "down")
   check(CoopHub.available(), "the game has its link ladder")
@@ -57,7 +57,7 @@ return function(game)
   end
   U.log(("%s: hub state %s, status %s, error %s"):format(role, tostring(CoopHub.state), tostring(CoopHub.status), tostring(CoopHub.error)))
   check(linked, "linked as a co-op pair, both in " .. MAP)
-  check(CoopManager.partner.name == (role == "host" and "TOBY" or "MOCHI"), "partner's name: " .. tostring(CoopManager.partner.name))
+  check(CoopManager.partner.name == (role == "host" and "DUKEY" or "MOCHI"), "partner's name: " .. tostring(CoopManager.partner.name))
   check(CoopManager.net and CoopManager.net.adopted == true, "the co-op link is the adopted connection")
   -- the link carries the co-op traffic: a chat line both ways
   CoopManager.sendChat("HI FROM " .. save.player.name)

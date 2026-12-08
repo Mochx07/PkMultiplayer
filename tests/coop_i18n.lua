@@ -29,7 +29,7 @@ I18n.forced = "en"
 T.check(I18n.t("Partner is busy") == "Partner is busy", "ENGLISH: lines stay as written")
 I18n.forced = "es"
 T.check(I18n.t("Partner is busy") == "Tu compañero está ocupado", "ESPAÑOL: a whole line")
-T.check(I18n.t("Linked with TOBY!") == "¡Enlazado con TOBY!", "a line built at run time, by its template")
+T.check(I18n.t("Linked with DUKEY!") == "¡Enlazado con DUKEY!", "a line built at run time, by its template")
 T.check(I18n.t("WARP (4:05)") == "IR (4:05)", "numbers keep their zeros")
 -- the guest's box while the host picks who goes in: what is happening, not
 -- an order to the one waiting (and never "usted")
@@ -39,7 +39,7 @@ T.check(I18n.t("MISTY's STARMIE joins your DAY-CARE") == "STARMIE de MISTY entra
         "pieces go in the Spanish order")
 T.check(I18n.t("STORY SYNC ON (partner)") == "HIST. COMÚN SÍ (compañero)", "the mod's own words inside a line too")
 T.check(I18n.t("SAD is busy") == "SAD está ocupado", "a player called like a word keeps their name")
-T.check(I18n.t("You swapped with\nTOBY today.\fCome back\ntomorrow!") == "Ya cambiaste con\nTOBY hoy.\f¡Vuelve\nmañana!",
+T.check(I18n.t("You swapped with\nDUKEY today.\fCome back\ntomorrow!") == "Ya cambiaste con\nDUKEY hoy.\f¡Vuelve\nmañana!",
         "pages and lines in one text box")
 local help = I18n.lines({ "STORY EVENTS ONE", "OF YOU SEES COUNT", "FOR BOTH OF YOU." })
 T.check(#help == 3 and help[1] == "LO QUE UNO VIVE EN", "a help box is translated as one block")
@@ -48,7 +48,7 @@ T.check(I18n.t("this line is nowhere") == "this line is nowhere", "a line with n
 -- the font has no Spanish letters (no glyph mod)
 fontWith(false)
 T.check(I18n.t("Partner is busy") == "Tu companero esta ocupado", "without the glyphs the accents go, not the letters")
-T.check(I18n.t("Linked with TOBY!") == "Enlazado con TOBY!", "...and ¿ ¡ are left out")
+T.check(I18n.t("Linked with DUKEY!") == "Enlazado con DUKEY!", "...and ¿ ¡ are left out")
 T.check(I18n.fit("Partner is busy", 6) == "Tu com", "fit cuts letters, not bytes")
 fontWith(true)
 T.check(I18n.fit("Partner is busy", 6) == "Tu com", "...also with accents drawn")
@@ -68,8 +68,8 @@ package.loaded["src.translation.Service"] = nil
 
 -- the status line speaks it
 I18n.forced = "es"
-CoopManager.showStatus("TOBY didn't answer", 2)
-T.check(CoopManager.statusMessage == "TOBY no respondió", "the status line is translated")
+CoopManager.showStatus("DUKEY didn't answer", 2)
+T.check(CoopManager.statusMessage == "DUKEY no respondió", "the status line is translated")
 
 -- the status box wraps an accented line by letters, not bytes
 local w = CoopManager.wrap("¡Tu compañero se fue! Juega la IA.", 18, 2)

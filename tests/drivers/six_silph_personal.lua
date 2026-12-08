@@ -38,7 +38,7 @@ return function(game)
   end
 
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local lead = Pokemon.new(game.data, "MEWTWO", 100)
   table.insert(save.party, lead)
   Bag.add(save, "CARD_KEY", 1, game.data)

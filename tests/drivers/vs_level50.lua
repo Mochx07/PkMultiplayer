@@ -25,7 +25,7 @@ return function(game)
   local CoopLink = require("src.coop.CoopLink")
   local CoopVS = require("src.coop.CoopVS")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local team = role == "host" and { { "SPECIES_249", 60 }, { "SPECIES_143", 40 }, { "SPECIES_143", 35 } }
                or { { "SPECIES_016", 10 }, { "SPECIES_016", 12 }, { "SPECIES_150", 70 } }
   for _, t in ipairs(team) do table.insert(save.party, Pokemon.new(game.data, t[1], t[2])) end

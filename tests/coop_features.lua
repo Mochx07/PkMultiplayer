@@ -15,7 +15,7 @@ CoopManager.net = { send = function(_, m) sent[#sent + 1] = m return true end,
                     update = function() end, poll = function() return {} end }
 CoopManager.connected = true
 CoopManager.linkSerial = 1
-CoopManager.partner.name = "TOBY"
+CoopManager.partner.name = "DUKEY"
 
 local function newStack()
   local s = { states = {} }
@@ -101,7 +101,7 @@ do
   CoopManager.linkSerial = 3
   CoopManager.update(nil, 1 / 60)
   local link = save.coopLink
-  T.check(link and link.role == "guest" and link.ip == "10.147.17.5" and link.partner == "TOBY",
+  T.check(link and link.role == "guest" and link.ip == "10.147.17.5" and link.partner == "DUKEY",
     "a link is written into the save")
 
   local join, idleFn = CoopManager.join, CoopManager.overworldIdle
@@ -278,7 +278,7 @@ do
   storyGame.save.inventory = {}
   CoopManager.storySync = true
   local function event(eid)
-    return { type = "coop_story_rewards", backlog = true, eid = eid, speaker = "TOBY",
+    return { type = "coop_story_rewards", backlog = true, eid = eid, speaker = "DUKEY",
              rewards = { { kind = "item", id = "FIX_POTION", count = 1 } } }
   end
   CoopStory.onPartnerRewards(storyGame, event("P:1"))
@@ -288,7 +288,7 @@ do
 
   -- both of us talked to the same NPC: theirs lands while ours is talking
   running = true
-  CoopStory.onPartnerRewards(storyGame, { type = "coop_story_rewards", eid = "P:2", speaker = "TOBY",
+  CoopStory.onPartnerRewards(storyGame, { type = "coop_story_rewards", eid = "P:2", speaker = "DUKEY",
     rewards = { { kind = "set_flag", id = "EVENT_FIX_GIFT" }, { kind = "item", id = "FIX_POTION", count = 1 } } })
   T.check(storyGame.save.inventory.FIX_POTION == 1 and not storyGame.save.flags.EVENT_FIX_GIFT,
           "an event that arrives mid-script waits for the script")
@@ -393,8 +393,8 @@ do
   local menu = setmetatable({ game = game }, { __index = PokegearMenu })
   save.g2Phone = nil
   local list = menu:contacts()
-  T.check(list[1] and list[1].coopPartner and list[1].name == "TOBY", "the partner heads the phone book")
-  T.check(list[2] and list[2].name ~= "TOBY", "...above the usual numbers")
+  T.check(list[1] and list[1].coopPartner and list[1].name == "DUKEY", "the partner heads the phone book")
+  T.check(list[2] and list[2].name ~= "DUKEY", "...above the usual numbers")
   T.check(not PokegearMenu.canDeleteContact(list[1]), "the partner's number can't be deleted")
   local opened
   local openChat = CoopManager.openChat
@@ -539,7 +539,7 @@ do
   local out = {}
   local peer = { send = function(_, s) out[#out + 1] = s end }
   CoopVisit.server = { visitors = { [peer] = { id = 1, name = "ASH" } }, enetHost = {} }
-  CoopManager.onChatReceived("TOBY", "HEY", false)
+  CoopManager.onChatReceived("DUKEY", "HEY", false)
   T.check(#out == 1 and out[1]:find("HEY"), "a chat line goes on to the visitors")
   CoopVisit.relaying = true
   CoopManager.onChatReceived("ASH", "MINE", false)

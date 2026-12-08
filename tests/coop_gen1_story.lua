@@ -33,7 +33,7 @@ local realIsConnected = CoopManager.isConnected
 CoopManager.isConnected = function() return true end
 CoopManager.storySync = true
 CoopManager.partner = CoopManager.partner or {}
-CoopManager.partner.name = "TOBY"
+CoopManager.partner.name = "DUKEY"
 CoopManager.partner.healthy = 3
 CoopManager.partner.map = "PALLET_TOWN"
 CoopManager.partner.game = "yellow"
@@ -49,7 +49,7 @@ end
 local function newGame(name)
   local save = SaveData.newGame()
   save.player.name = name
-  save.coopPartner = "TOBY"
+  save.coopPartner = "DUKEY"
   save.money = 3000
   return { data = Data, save = save, stack = newStack(),
            input = { wasPressed = function() return false end, isDown = function() return false end } }
@@ -130,7 +130,7 @@ check(not find(r, "take_item", "id", "POTION"), "not with the potion used in bat
 check(CoopStory.current == nil, "the context is closed")
 
 -- the partner's game takes it once
-local guest = newGame("TOBY")
+local guest = newGame("DUKEY")
 guest.overworld = { map = { id = "PEWTER_CITY" } }
 CoopStory.onPartnerRewards(guest, ev)
 check(guest.save.flags.EVENT_BEAT_BROCK == true, "the partner has beaten BROCK")
@@ -174,7 +174,7 @@ check(find(r, "set_flag", "id", "EVENT_GOT_DOME_FOSSIL"), "with the flag that cl
 check(find(r, "toggle", "obj", "MTMOONB2F_DOME_FOSSIL") and find(r, "toggle", "obj", "MTMOONB2F_HELIX_FOSSIL"),
       "with both fossils gone from the floor")
 check(not find(r, "item", "id", "HELIX_FOSSIL"), "not with the other fossil")
-local mate = newGame("TOBY")
+local mate = newGame("DUKEY")
 mate.overworld = { map = { id = "ROUTE_3" } }
 for _, m in ipairs(sent) do
   if m.type == "coop_story_rewards" then CoopStory.onPartnerRewards(mate, m) end
@@ -395,7 +395,7 @@ end
 -- 1. S.S. Anne: Bill's ticket, 2F rival, Captain's HM01 Cut, and ship departure
 do
   local p1 = newGame("MOCHI")
-  local p2 = newGame("TOBY")
+  local p2 = newGame("DUKEY")
   p2.overworld = { map = { id = "BILLS_HOUSE" } }
   CoopManager.partner.map = "BILLS_HOUSE"
   sent = {}
@@ -464,7 +464,7 @@ end
 -- 2. Pokemon Tower: 6F Marowak ghost gate, 7F Rockets, Mr. Fuji rescue, Poke Flute
 do
   local p1 = newGame("MOCHI")
-  local p2 = newGame("TOBY")
+  local p2 = newGame("DUKEY")
   p1.save.inventory.SILPH_SCOPE = 1
   p1.save.inventory.POKE_DOLL = 1
   p2.save.inventory.SILPH_SCOPE = 1
@@ -561,7 +561,7 @@ end
 -- 3. Rocket Hideout: Poster, Lift Key (Red & Yellow), Giovanni, Silph Scope item balls
 do
   local p1 = newGame("MOCHI")
-  local p2 = newGame("TOBY")
+  local p2 = newGame("DUKEY")
   CoopManager.partner.map = "ROCKET_HIDEOUT_B4F"
 
   -- Red/Blue Rocket 3 after battle drops Lift Key
@@ -647,7 +647,7 @@ end
 -- 4. Silph Co.: Card Key door unlock, 7F Lapras PERSONAL, 11F Giovanni & Master Ball
 do
   local p1 = newGame("MOCHI")
-  local p2 = newGame("TOBY")
+  local p2 = newGame("DUKEY")
   CoopManager.partner.map = "SILPH_CO_5F"
 
   -- Card Key door unlock via CoopStory.recordAction updates partner's live map doors
@@ -745,7 +745,7 @@ end
 -- 5. Safari Zone: gate admission/exit PERSONAL, Surf and Gold Teeth / Strength shared
 do
   local p1 = newGame("MOCHI")
-  local p2 = newGame("TOBY")
+  local p2 = newGame("DUKEY")
   CoopManager.partner.map = "SAFARI_ZONE_GATE"
   local gateOw = {
     map = { id = "SAFARI_ZONE_GATE", warpAtCell = function() return nil end },
@@ -821,7 +821,7 @@ do
   local ItemEffects = require("src.inventory.ItemEffects")
   local CoopBoss = require("src.coop.CoopBoss")
   local p1 = newGame("MOCHI")
-  local p2 = newGame("TOBY")
+  local p2 = newGame("DUKEY")
   p1.save.inventory.POKE_FLUTE = 1
   for _, route in ipairs({
     { map = "ROUTE_12", obj = "ROUTE12_SNORLAX", flag = "EVENT_BEAT_ROUTE12_SNORLAX" },
@@ -860,7 +860,7 @@ end
 
 -- 7. Gen 1 Hall of Fame partner warp arms save.pendingHallOfFame
 do
-  local p2 = newGame("TOBY")
+  local p2 = newGame("DUKEY")
   local warpedMap, armedAtWarp
   p2.overworld = {
     map = { id = "CHAMPIONS_ROOM" },

@@ -24,14 +24,14 @@ local last = shown[#shown]
 T.check(last and last.kind == "coop" and last.code == CoopNet.inviteCode("100.101.7.9", 7777) and last.size == 1,
         "hosting: the invite code is offered on Discord, party 1/2")
 CoopManager.connected = true
-CoopManager.partner.name = "TOBY"
+CoopManager.partner.name = "DUKEY"
 CoopManager.partner.caps = { afk = true }
 CD.refresh(false)
 T.check(shown[#shown].size == 2, "linked: the party shows 2/2")
 
 local act = { details = "ROUTE 29", state = "Exploring the overworld", assets = { large_image = "logo" } }
 CoopManager.discordDecorate(act, {})
-T.check(act.state == "Co-op with TOBY", "the activity says with whom (" .. act.state .. ")")
+T.check(act.state == "Co-op with DUKEY", "the activity says with whom (" .. act.state .. ")")
 CD.lastInput = -1000
 sent = {}
 CD.setAfk(true)
@@ -97,11 +97,11 @@ do
   T.check(hAct.state == "Hosting co-op (1 visitor)", "hosting with 1 visitor (" .. tostring(hAct.state) .. ")")
 
   CoopManager.connected = true
-  CoopManager.partner.name = "TOBY"
+  CoopManager.partner.name = "DUKEY"
   CoopVisit.server = { visitors = { a = { name = "ASH" }, b = { name = "MISTY" } } }
   local cAct = { assets = {} }
   CoopManager.discordDecorate(cAct, {})
-  T.check(cAct.state == "Co-op with TOBY (+2 visitors)", "co-op with 2 visitors (" .. tostring(cAct.state) .. ")")
+  T.check(cAct.state == "Co-op with DUKEY (+2 visitors)", "co-op with 2 visitors (" .. tostring(cAct.state) .. ")")
 
   -- leaving visitor mode clears visitor status
   CoopVisit.server, CoopVisit.client = nil, nil

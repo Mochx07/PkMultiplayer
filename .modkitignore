@@ -230,3 +230,9 @@ tasks/evidence/nightly6/version-final.log
 tasks/evidence/nightly6/zip-final.log
 tasks/evidence/nightly6/commit-final.log
 tasks/evidence/nightly6/zip-repack.log
+
+# 2.0.0 release preparation (development only)
+tasks/release-2.0.0.md
+tests/drivers/showcase_200.lua
+docs/img/catch-2v1.png
+docs/img/roulette.png

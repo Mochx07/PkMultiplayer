@@ -34,7 +34,7 @@ return function(game)
   local Pokemon = require("src.pokemon.Pokemon")
   local CoopManager = require("src.coop.CoopManager")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   save.player.id = role == "host" and 12345 or 4660
   local m = Pokemon.new(game.data, "SPECIES_155", 20)
   m.moves = { { id = "TACKLE", pp = 35 } }

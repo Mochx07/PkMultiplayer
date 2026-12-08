@@ -17,7 +17,7 @@ return function(game)
   local CoopManager = require("src.coop.CoopManager")
   local MAP = "VIRIDIAN_POKECENTER"
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   save.flags = save.flags or {}
   save.flags.EVENT_GOT_STARTER, save.flags.EVENT_GOT_POKEDEX = true, true
   table.insert(save.party, Pokemon.new(game.data, role == "host" and "SQUIRTLE" or "BULBASAUR", 10))
@@ -49,7 +49,7 @@ return function(game)
     check(asked, "the receptionist asks who to link with")
     U.shot(game, DIR .. "/1_link_with.png")
     local t = top()
-    check(t and t.items and t.items[1] and t.items[1].label == "TOBY", "first row is the partner: " .. tostring(t and t.items and t.items[1] and t.items[1].label))
+    check(t and t.items and t.items[1] and t.items[1].label == "DUKEY", "first row is the partner: " .. tostring(t and t.items and t.items[1] and t.items[1].label))
     U.tap(game, "a") U.wait(20)
     U.shot(game, DIR .. "/2_which_room.png")
     U.tap(game, "a")   -- TRADE CENTER

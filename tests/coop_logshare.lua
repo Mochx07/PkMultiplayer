@@ -61,14 +61,14 @@ local tmp = os.tmpname()
 os.remove(tmp)
 CoopLogShare.FILE = tmp
 CoopManager.partner = CoopManager.partner or {}
-CoopManager.partner.name = "TOBY"
+CoopManager.partner.name = "DUKEY"
 CoopLogShare.lastWriter = nil
 CoopManager.handlers.coop_log(nil, { type = "coop_log", lines = { "[a] [INFO] [X] one", "[b] [WARN] [Y] two" }, dropped = 3 })
 local f = io.open(tmp, "r")
 local text = f and f:read("*a") or ""
 if f then f:close() end
 os.remove(tmp)
-T.check(text:find("TOBY's coop.log") and text:find("one\n") and text:find("two\n"), "the partner's lines land in coop-partner.log, under their name")
+T.check(text:find("DUKEY's coop.log") and text:find("one\n") and text:find("two\n"), "the partner's lines land in coop-partner.log, under their name")
 T.check(text:find("3 older lines"), "...with a note when some did not fit")
 
 T.finish("co-op log shared with the partner")

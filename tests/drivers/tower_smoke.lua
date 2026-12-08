@@ -31,7 +31,7 @@ return function(game)
   local Pokemon = require("src.pokemon.Pokemon")
   local CoopManager = require("src.coop.CoopManager")
   local save = U.freshSave(game)
-  save.player.name = role == "host" and "MOCHI" or "TOBY"
+  save.player.name = role == "host" and "MOCHI" or "DUKEY"
   local team = role == "host" and { { 157, 20 }, { 160, 20 } } or { { 249, 50 }, { 154, 20 }, { 181, 18 } }
   for _, t in ipairs(team) do
     table.insert(save.party, Pokemon.new(game.data, ("SPECIES_%03d"):format(t[1]), t[2]))

@@ -427,6 +427,64 @@ do
   check(h.state == CoopNet.STATE.LISTENING and g.closed, "without a waiting battle the window closes at RECONNECT_MAX")
 end
 
+-- PROTOCOL 18 (2.0.0): the seat is guarded from the first coop_resume.
+check(CoopNet.PROTOCOL == 18, "2.0.0 speaks link protocol 18")
+
+-- a hello sent again replaces the one still waiting: three tries over a
+-- flapping link leave one of each in the outbox, not three
+do
+  local h, g = pair(7785, "SAVE-H5", "SAVE-G5")
+  goSilent(currentLink(g))
+  for _ = 1, 3 do g:send({ type = "coop_hello", name = "G" }) g:send({ type = "coop_welcome", name = "G" }) end
+  local hellos, welcomes = 0, 0
+  for _, e in ipairs(g.outbox) do
+    if e.type == "coop_hello" then hellos = hellos + 1 end
+    if e.type == "coop_welcome" then welcomes = welcomes + 1 end
+  end
+  check(hellos == 1 and welcomes == 1, "three hellos over a dying link leave one hello and one welcome queued (" .. hellos .. "/" .. welcomes .. ")")
+  g:close(); h:close()
+  run(0.2)
+end
+
+-- another protocol never touches a live session, and is told why by name
+do
+  local Json = require("src.link.Json")
+  local h, g = pair(7786, "SAVE-H6", "SAVE-G6")
+  chat(h, "keep-me")
+  run(0.3)
+  local session, peerId = h.peerSession, h.peerId
+  local s6 = track(CoopNet.new(), "old7786"); s6.identity = "SAVE-OLD"
+  s6.sendResume = function(self, peer)
+    peer:send(Json.encode({ type = "coop_resume", proto = 17, session = self.localSession,
+                            ack = 0, id = self.identity, ver = "2.0.0-nightly.6" }))
+  end
+  assert(s6:join("127.0.0.1", 7786))
+  run(1)
+  check(s6.closed and tostring(s6.error):find("^PARTNER HAS V") ~= nil,
+        "a protocol-17 dialer is told which version this is (" .. tostring(s6.error) .. ")")
+  check(h:isLinked() and g:isLinked() and h.peerSession == session and h.peerId == peerId,
+        "...and the live session is untouched")
+  g:close(); h:close()
+  run(0.2)
+end
+
+-- the seat a host keeps for its partner is kept even when the partner's id
+-- was never learned: only the same session takes it back
+do
+  local h, g = pair(7787, "SAVE-H7", "SAVE-G7")
+  h.peerId = nil
+  g.address = "127.0.0.1:1"          -- the real partner cannot get through for now
+  dropBoth(g)
+  run(0.5)
+  local s7 = track(CoopNet.new(), "boot7787"); s7.identity = "BOOT-SAVE"
+  assert(s7:join("127.0.0.1", 7787))
+  run(1)
+  check(s7.closed and s7.error == "HOST IS BUSY", "a stranger cannot take a seat held for a partner with no id (" .. tostring(s7.error) .. ")")
+  check(h.state == CoopNet.STATE.RECONNECTING and h.peerSession ~= nil, "...the host is still waiting for its own partner")
+  g:close(); h:close()
+  run(0.2)
+end
+
 print(string.format("%d/%d checks passed%s  (co-op session layer)", total - fails, total,
                     fails > 0 and (", " .. fails .. " FAILURES") or ""))
 if fails > 0 then os.exit(1) end

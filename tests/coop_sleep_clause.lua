@@ -43,7 +43,7 @@ T.check(not F.free.rules, "FREE BATTLE has no rules, so no clause")
 for _, id in ipairs({ "lv50", "lv100", "little", "mono" }) do
   T.check(F[id].rules and F[id].rules.sleep, id .. " plays under the sleep clause")
 end
-CoopManager.partner = { name = "TOBY", caps = {} }
+CoopManager.partner = { name = "DUKEY", caps = {} }
 T.check(not CoopSleepClause.agreed(F.lv50), "a partner without the clause: it stays off")
 CoopManager.partner.caps = { [CoopSleepClause.CAP] = true }
 T.check(CoopSleepClause.agreed(F.lv50), "both copies have it: LEVEL 50 is under the clause")
@@ -57,7 +57,7 @@ local function newGame(party)
 end
 local g = newGame({ mon("FIXMON_A", 20) })
 local t = CoopLink.newTunnel("L-sleep")
-CoopReplay.start(t, { asker = true, myName = "MOCHI", theirName = "TOBY", format = "lv50" })
+CoopReplay.start(t, { asker = true, myName = "MOCHI", theirName = "DUKEY", format = "lv50" })
 CoopVS.attach(t, g, F.lv50)
 T.check(t.sleepClause and t.rec.sleepClause, "a LEVEL 50 tunnel and its recording are under the clause")
 t.closed = true
